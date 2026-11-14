@@ -1,7 +1,7 @@
 #!/bin/sh
 # Go 컴파일러의 프로파일 기반 최적화(PGO)에 쓸 default.pgo를 만든다.
 # INITEX로 plain 포맷을 만들 때와, tex.web을 weave한 본문을 여덟 번 되풀이한 3911쪽
-# 문서를 조판할 때의 CPU 프로파일을 합친다. 꾸러미 디렉터리에 default.pgo가 있으면
+# 문서를 조판할 때의 CPU 프로파일을 합친다. 패키지 디렉터리에 default.pgo가 있으면
 # go build가 저절로 그것을 쓴다.
 #
 #   tests/pgo.sh
