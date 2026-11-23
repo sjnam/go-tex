@@ -27,8 +27,8 @@ cp "$DIST/trip.tex" .
 
 # 2. 테스트용 INITEX를 만든다. tripman의 지시대로 상수 몇 개를 바꾸고, 키워 둔
 #    bufSize와 dviBufSize는 tex.web의 처음 값으로 되돌린다.
-cp "$TOP/tex.w" "$TOP/go.mod" .
-gtangle tex.w >/dev/null 2>&1
+cp "$TOP/tex.gw" "$TOP/go.mod" .
+gtangle tex.gw >/dev/null 2>&1
 perl -0pi -e '
   s/(\n\tmemMax\s*=\s*)5000000/${1}3000/      or die "memMax";
   s/(\n\tmemMin\s*=\s*)0 /${1}1 /             or die "memMin";

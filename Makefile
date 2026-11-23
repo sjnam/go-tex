@@ -1,13 +1,13 @@
-# 한글 GWEB으로 옮긴 TeX (tex.w)
+# 한글 GWEB으로 옮긴 TeX (tex.gw)
 #
 #   make            프로그램(build/tex)과 문서(tex.pdf)를 만든다
-#   make build      tex.w에서 Go 소스를 뽑아(gtangle) build/tex를 만든다
-#   make pdf        tex.w를 조판해(gweave, luatex 두 번) tex.pdf를 만든다
+#   make build      tex.gw에서 Go 소스를 뽑아(gtangle) build/tex를 만든다
+#   make pdf        tex.gw를 조판해(gweave, luatex 두 번) tex.pdf를 만든다
 #   make check      tex.pdf의 조판 경고와 조용히 깨진 조판을 센다(둘 다 0이어야 한다)
 #   make fmt        build/plain.fmt를 만든다(INITEX로 plain.tex를 읽고 \dump)
 #   make story      story.tex를 조판해 진짜 TeX의 DVI와 비교한다
 #   make trip       커누스의 TRIP 테스트를 돌린다
-#   make vet        tex.w에서 뽑은 Go 소스를 go vet으로 살핀다
+#   make vet        tex.gw에서 뽑은 Go 소스를 go vet으로 살핀다
 #   make test       vet, story, trip을 모두 돌린다
 #   make clean      만든 것을 모두 지운다
 #   make distclean  clean에 더해 CTAN에서 받아 둔 TRIP 파일(tests/trip/)까지 지운다
@@ -23,8 +23,8 @@ BUILD = build
 
 all: build pdf
 
-tex.go: tex.w
-	gtangle tex.w
+tex.go: tex.gw
+	gtangle tex.gw
 
 $(BUILD)/tex: tex.go go.mod
 	@mkdir -p $(BUILD)
@@ -34,11 +34,11 @@ build: $(BUILD)/tex
 
 # 절 번호 참조(\secref)를 맞추려면 luatex를 두 번 돌려야 한다.
 # gweave는 차례를 맨 끝에 두므로, qpdf로 차례를 맨 앞으로 옮긴다. 차례가 몇 쪽인지는
-# tex.w의 \topofcontents가 로그에 적어 둔 "TOC begins after page B"로 안다:
+# tex.gw의 \topofcontents가 로그에 적어 둔 "TOC begins after page B"로 안다:
 # B+1쪽부터 끝까지가 차례다.
 # $(1)은 조판할 .tex 파일의 이름(곧 \jobname), $(2)는 바꿈 파일이다.
 define weave
-	$(if $(2),mkdir -p $(BUILD) && gweave -o $(BUILD) tex.w $(2) && mv $(BUILD)/tex.tex $(1).tex,gweave tex.w)
+	$(if $(2),mkdir -p $(BUILD) && gweave -o $(BUILD) tex.gw $(2) && mv $(BUILD)/tex.tex $(1).tex,gweave tex.gw)
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	$(call movetoc,$(1))
@@ -53,7 +53,7 @@ define movetoc
 	mv $(1)-toc.pdf $(1).pdf
 endef
 
-tex.pdf: tex.w texlion.pdf
+tex.pdf: tex.gw texlion.pdf
 	$(call weave,tex)
 
 pdf: tex.pdf
@@ -80,7 +80,7 @@ trip:
 test: vet story trip
 
 # 액자를 두른 판은 tex-deco.pdf로 따로 만들어 tex.pdf를 건드리지 않는다
-tex-deco.pdf: tex.w tex-deco.ch texlion.pdf decoframe.pdf
+tex-deco.pdf: tex.gw tex-deco.ch texlion.pdf decoframe.pdf
 	$(call weave,tex-deco,tex-deco.ch)
 
 deco: tex-deco.pdf
@@ -97,7 +97,7 @@ GTWILL ?= gtwill
 GTWILL_REFSORT ?= gtwill-refsort
 
 define twill
-	mkdir -p $(BUILD) && $(GTWILL) -o $(BUILD) tex.w $(2) && mv $(BUILD)/tex.tex $(1).tex
+	mkdir -p $(BUILD) && $(GTWILL) -o $(BUILD) tex.gw $(2) && mv $(BUILD)/tex.tex $(1).tex
 	rm -f $(1).smref
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
@@ -107,13 +107,13 @@ define twill
 	$(call movetoc,$(1))
 endef
 
-tex-twill.pdf: tex.w tex.bux texlion.pdf
+tex-twill.pdf: tex.gw tex.bux texlion.pdf
 	$(call twill,tex-twill)
 
 twill: tex-twill.pdf
 
 # 액자도 두르려면 tex-deco.ch를 그대로 쓴다. 거기서 \twillbackground를 \FrameBG로 둔다.
-tex-twill-deco.pdf: tex.w tex.bux tex-deco.ch texlion.pdf decoframe.pdf
+tex-twill-deco.pdf: tex.gw tex.bux tex-deco.ch texlion.pdf decoframe.pdf
 	$(call twill,tex-twill-deco,tex-deco.ch)
 
 twill-deco: tex-twill-deco.pdf
@@ -122,8 +122,8 @@ twill-deco: tex-twill-deco.pdf
 # 바로 뒤에 찍는다. tex.bux의 절 번호가 맞는지, 미니 색인에 `???'로 나올 이름이 없는지를
 # 쪽 나누기에 가려지기 전에 여기서 확인한다. 쪽 배치는 신경 쓰지 않은 판이므로 Underfull
 # 경고가 나도 상관없다. \secref 때문에 luatex는 두 번 돈다.
-tex-proof.pdf: tex.w tex.bux texlion.pdf
-	mkdir -p $(BUILD) && $(GTWILL) -P -o $(BUILD) tex.w && mv $(BUILD)/tex.tex tex-proof.tex
+tex-proof.pdf: tex.gw tex.bux texlion.pdf
+	mkdir -p $(BUILD) && $(GTWILL) -P -o $(BUILD) tex.gw && mv $(BUILD)/tex.tex tex-proof.tex
 	luatex --interaction=nonstopmode tex-proof.tex >/dev/null
 	luatex --interaction=nonstopmode tex-proof.tex >/dev/null
 
