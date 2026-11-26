@@ -31,17 +31,19 @@ W=$TOP/build/regress
 OURS=$TOP/build/tex
 REF=$W/ref/tex
 
-# 1. 기준 판의 tex.w로 기준 TeX과 기준 TRIP 결과를 만든다
+# 1. 기준 판의 웹으로 기준 TeX과 기준 TRIP 결과를 만든다. 기준 판의 trip.sh가 그 판의 이름으로
+#    웹을 찾으므로 이름은 기준 판이 쓰던 대로 둔다(faithful 판은 .gw로 바꾸기 전이라 tex.w다).
 rm -rf "$W"; mkdir -p "$W/ref/tests"
-git -C "$TOP" show "$BASE:tex.w" > "$W/ref/tex.w"
+web=tex.gw; git -C "$TOP" cat-file -e "$BASE:$web" 2>/dev/null || web=tex.w
+git -C "$TOP" show "$BASE:$web" > "$W/ref/$web"
 git -C "$TOP" show "$BASE:tests/trip.sh" > "$W/ref/tests/trip.sh"; chmod +x "$W/ref/tests/trip.sh"
 cp "$TOP/go.mod" "$W/ref/"
 cp -r "$TOP/tests/trip" "$W/ref/tests/"
 # 기준 TeX에는 빠르기와 상관없는 수정 둘(문자 대응과 메모리 크기)을 입힌다. TRIP용은 trip.sh가 따로 만든다.
-(cd "$W/ref" && gtangle tex.w >/dev/null 2>&1 && "$TOP/tests/refpatch.sh" tex.go && go build -o tex . && tests/trip.sh >/dev/null 2>&1)
+(cd "$W/ref" && gtangle "$web" >/dev/null 2>&1 && "$TOP/tests/refpatch.sh" tex.go && go build -o tex . && tests/trip.sh >/dev/null 2>&1)
 
 bad=0
-# 메모리를 쓰는 순서가 기준 판과 달라졌으므로(tex.w의 크기별 빈 노드 목록), 그 순서에 달린 통계 셋,
+# 메모리를 쓰는 순서가 기준 판과 달라졌으므로(tex.gw의 크기별 빈 노드 목록), 그 순서에 달린 통계 셋,
 # 곧 아직 손대지 않은 낱말의 수와 포맷에 내보낸 낱말의 수와 쓴 낱말의 최댓값은 가리고 견준다.
 mask() {
   sed -e 's/still untouched: [0-9]*/still untouched: N/' \

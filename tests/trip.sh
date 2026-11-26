@@ -27,8 +27,8 @@ cp "$DIST/trip.tex" .
 
 # 2. 테스트용 INITEX를 만든다. tripman의 지시대로 상수 몇 개를 바꾸고, 키워 둔
 #    bufSize와 dviBufSize는 tex.web의 처음 값으로 되돌린다.
-cp "$TOP/tex.w" "$TOP/go.mod" .
-gtangle tex.w >/dev/null 2>&1
+cp "$TOP/tex.gw" "$TOP/go.mod" .
+gtangle tex.gw >/dev/null 2>&1
 perl -0pi -e '
   s/(\n\tmemMax\s*=\s*)5000000/${1}3000/      or die "memMax";
   s/(\n\tmemMin\s*=\s*)0 /${1}1 /             or die "memMin";
@@ -45,7 +45,7 @@ go build -o triptex .
 # 무엇이 잘못되면 기록 파일이 끝없이 커질 수 있으므로 파일 크기를 제한한다
 ulimit -f 100000
 export TEXFONTS=. TEXINPUTS=.
-# TRIP은 오류 메시지의 문맥까지 원본과 견주므로, 토큰을 읽지 않고 들여다보는 지름길은 끈다(tex.w의 peekUnexpandable).
+# TRIP은 오류 메시지의 문맥까지 원본과 견주므로, 토큰을 읽지 않고 들여다보는 지름길은 끈다(tex.gw의 peekUnexpandable).
 # 그 지름길을 켠 채로 돌려 보려면 TEXPEEK=on을 준다.
 export TEXPEEK=${TEXPEEK:-off}
 

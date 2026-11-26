@@ -2,7 +2,7 @@
 
 도널드 커누스(Donald E. Knuth)의 조판 프로그램 TeX의 문학적 프로그램 `tex.web`(판 3.141592653)을
 한글과 Go로 옮긴 것이다. 원본은 영어 설명과 Pascal 코드로 되어 있는데, 이 번역은 설명을 한글로,
-코드를 Go로 바꾸어 GWEB(Go로 쓰는 WEB)의 `.w` 파일 하나(`tex.w`)에 담았다.
+코드를 Go로 바꾸어 GWEB(Go로 쓰는 WEB)의 `.gw` 파일 하나(`tex.gw`)에 담았다.
 
 옮긴 목적은 TeX을 온전히 이해하는 것, 특히 그 안에 담긴 알고리즘들을 깊이 읽는 것이다.
 그래서 원본에 될 수 있는 대로 충실하게 옮겼다.
@@ -12,10 +12,10 @@
 - 문서는 커누스가 처음부터 GWEB과 Go로 쓴 것처럼 서술했다. Pascal에만 해당하는 설명은 걷어 내고,
   Go로 옮기면서 달라진 점은 따로 떼지 않고 해당하는 절의 설명에 녹여 넣었다. TeX의 역사와
   커누스의 농담은 그대로 두었다.
-- 같은 `tex.w`에서 사람이 읽을 문서(`tex.pdf`, 약 880쪽)와 실제로 돌아가는 프로그램(`build/tex`)이
+- 같은 `tex.gw`에서 사람이 읽을 문서(`tex.pdf`, 약 880쪽)와 실제로 돌아가는 프로그램(`build/tex`)이
   함께 나온다. 이 프로그램은 실제 TeX처럼 작동하고, 커누스의 TRIP 테스트도 통과한다(아래 참조).
 - 이 `go-native` 가지의 프로그램은 Go의 기능(고루틴과 통로, `unsafe`로 흉내 낸 공용체 따위)을
-  아낌없이 써서 빠르게 했다(`tex.w`의 2절). 원본을 충실히 옮긴 판은 `main` 가지에 있다. 조판 결과(DVI)와 로그는 원본을 충실히 옮긴 판(꼬리표 `faithful`)과 같고, 메모리를 쓰는 순서에 달린 통계 숫자와
+  아낌없이 써서 빠르게 했다(`tex.gw`의 2절). 원본을 충실히 옮긴 판은 `main` 가지에 있다. 조판 결과(DVI)와 로그는 원본을 충실히 옮긴 판(꼬리표 `faithful`)과 같고, 메모리를 쓰는 순서에 달린 통계 숫자와
   오류 메시지의 문맥만 다를 수 있다. `tex.web`의 본문을 여덟 번 되풀이한 3911쪽 문서가 2.12초에서 1.21초로 줄어, TeX Live의
   `tex`(1.55초)보다 빠르다.
 
@@ -23,7 +23,7 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| `tex.w` | 번역 본문. 모든 것이 여기서 나온다 |
+| `tex.gw` | 번역 본문. 모든 것이 여기서 나온다 |
 | `lion.pdf` | `tex.pdf` 1쪽의 왼쪽 아래에 넣는 사자 그림 |
 | `tex-deco.ch` | 쪽마다 액자를 두르는 바꿈 파일(`make deco`, `make twill-deco`) |
 | `decoframe.pdf` | `tex-deco.ch`가 쪽마다 까는 액자 그림 |
@@ -119,10 +119,10 @@
 
 ```sh
 make            # build/tex와 tex.pdf를 만든다
-make build      # 프로그램만: tex.w → tex.go(gtangle) → build/tex(go build)
-make pdf        # 문서만: tex.w → tex.tex(gweave) → tex.pdf(luatex 두 번, qpdf로 차례를 맨 앞에)
-make deco       # 쪽마다 액자를 두른 판: tex.w + tex-deco.ch → tex-deco.pdf(tex.pdf는 그대로 둔다)
-make twill      # 쪽마다 미니 색인을 붙인 판: tex.w + tex.bux → tex-twill.pdf(gtwill, luatex 세 번)
+make build      # 프로그램만: tex.gw → tex.go(gtangle) → build/tex(go build)
+make pdf        # 문서만: tex.gw → tex.tex(gweave) → tex.pdf(luatex 두 번, qpdf로 차례를 맨 앞에)
+make deco       # 쪽마다 액자를 두른 판: tex.gw + tex-deco.ch → tex-deco.pdf(tex.pdf는 그대로 둔다)
+make twill      # 쪽마다 미니 색인을 붙인 판: tex.gw + tex.bux → tex-twill.pdf(gtwill, luatex 세 번)
 make twill-deco # 미니 색인과 액자를 함께 붙인 판: tex-twill-deco.pdf
 make proof      # 교정용 판: 절마다 미니 색인 항목을 바로 뒤에 찍는다 → tex-proof.pdf
 make check      # 조판 경고(Overfull, Underfull 따위)와 조용히 깨진 조판의 수를 센다. 둘 다 0이어야 한다
@@ -220,9 +220,9 @@ make regress BASE=main      # 다른 가지나 커밋과 견준다(tests/regress
 ```
 
 이 가지의 프로그램은 원본에 충실하게 옮긴 판(`main` 가지)에서 갈라져 나와, 이식성 대신 Go의 기능을
-마음껏 써서 빠르게 한 것이다(`tex.w`의 2절). 처음에는 무엇을 고치든 출력이 한 바이트도 달라져서는 안 된다는 조건을 두었다가 2026년 11월 14일에 풀었다.
+마음껏 써서 빠르게 한 것이다(`tex.gw`의 2절). 처음에는 무엇을 고치든 출력이 한 바이트도 달라져서는 안 된다는 조건을 두었다가 2026년 11월 14일에 풀었다.
 지금까지 일부러 달라지게 둔 것은 메모리 통계 셋(아직 손대지 않은 낱말의 수, 포맷에 내보낸 낱말의 수, 쓴 낱말의
-최댓값)과 오류 메시지의 문맥(아래의 토큰 들여다보기)이고, 견줄 때는 통계를 가리고 들여다보기를 끈다. 나머지가 같은지 보려고 갈라지기 직전의 충실한 판에 꼬리표 `faithful`을 붙여 두고 그 커밋의 `tex.w`로 기준 TeX을 따로 만들어 출력을
+최댓값)과 오류 메시지의 문맥(아래의 토큰 들여다보기)이고, 견줄 때는 통계를 가리고 들여다보기를 끈다. 나머지가 같은지 보려고 갈라지기 직전의 충실한 판에 꼬리표 `faithful`을 붙여 두고 그 커밋의 `tex.w`(`.gw`로 이름을 바꾸기 전이다)로 기준 TeX을 따로 만들어 출력을
 견준다. 견주는 것은 TRIP 테스트가 남기는 파일 일곱 개, plain 포맷을 만들 때의 터미널 출력과 로그,
 그리고 세 문서(`story.tex`, `orig/tex.web`을 weave한 536쪽 문서, 그 본문을 여덟 번 되풀이한
 3911쪽 문서)의 DVI와 로그와 터미널 출력이다. `-t`를 주면 걸린 시간도 견준다.
@@ -264,7 +264,7 @@ TeX은 쪽을 내보낼 때 상자를 훑는 일은 본체에서 하고, DVI 바
 ### 토큰 들여다보기
 
 TeX은 토큰을 하나 읽어 보고 바라던 것이 아니면 되돌려 놓는 일을 자주 한다. 이 가지의 프로그램은 될 수 있으면 읽지 않고
-들여다보기만 한다(`tex.w`의 `peekUnexpandable`). 조판 결과는 같지만, 되돌린 토큰이 입력 스택에 따로 쌓이지 않으므로
+들여다보기만 한다(`tex.gw`의 `peekUnexpandable`). 조판 결과는 같지만, 되돌린 토큰이 입력 스택에 따로 쌓이지 않으므로
 오류 메시지의 문맥에서 `<to be read again>` 줄이 빠질 수 있다. 환경 변수 `TEXPEEK=off`를 주면 이 지름길을 끈다.
 `tests/trip.sh`와 차등 퍼징의 주된 실행은 문맥까지 견주려고 끄고 돌리며, 켠 채로는 DVI와 쓴 파일을 견준다.
 
@@ -282,8 +282,8 @@ TRIP은 커누스가 TeX의 구현을 검증하려고 만든 "고문 테스트"�
    `trip.log`, `trip.typ` 따위)을 CTAN에서 `tests/trip/`로 받는다.
 2. `trip.pl`을 `pltotf`로 `trip.tfm`으로 바꾼다.
 3. tripman이 요구하는 상수로 테스트용 INITEX를 만든다. `memMin=memBot=1`, `memTop=memMax=3000`,
-   `errorLine=64`, `halfErrorLine=32`, `maxPrintLine=72`이다. `tex.w`에서 뽑은 `tex.go`의 상수만 바꾸므로
-   `tex.w`는 건드리지 않는다.
+   `errorLine=64`, `halfErrorLine=32`, `maxPrintLine=72`이다. `tex.gw`에서 뽑은 `tex.go`의 상수만 바꾸므로
+   `tex.gw`는 건드리지 않는다.
 4. 첫 실행(`\input trip`)으로 `tripin.log`를 만들고, 둘째 실행(` &trip  trip `)으로 `trip.log`,
    `trip.dvi`, `tripos.tex`를 만든다.
 5. `trip.dvi`를 `dvitype`으로 `trip.typ`로 바꾸고, 결과들을 원본과 비교한다.
@@ -302,7 +302,7 @@ TRIP은 커누스가 TeX의 구현을 검증하려고 만든 "고문 테스트"�
 ## 저작권과 이름
 
 원본 `tex.web`의 저작권은 커누스에게 있다(1982). 원본 머리말은 원본을 고치는 것을 허락하되,
-고친 파일의 이름이 `tex.web`이 아니어야 한다고 정해 두었다. 이 번역은 `tex.w`라는 별개의 파일이다.
+고친 파일의 이름이 `tex.web`이 아니어야 한다고 정해 두었다. 이 번역은 `tex.gw`라는 별개의 파일이다.
 
 원본 §2는 프로그램을 고치면 문제가 생겼을 때 어느 판인지 알 수 있도록 배너를 바꾸라고 하고,
 고친 시스템은 그냥 ‘TeX’이라고 부르지 말라고 한다. 그 이름은 TRIP 테스트로 호환성을 확인한
