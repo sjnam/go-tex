@@ -9,17 +9,18 @@
 #   make trip       커누스의 TRIP 테스트를 돌린다
 #   make vet        tex.gw에서 뽑은 Go 소스를 go vet으로 살핀다
 #   make test       vet, story, trip을 모두 돌린다
-#   make clean      만든 것을 모두 지운다
+#   make clean      만든 것을 지운다(저장소에 두는 PDF는 남긴다)
 #   make distclean  clean에 더해 CTAN에서 받아 둔 TRIP 파일(tests/trip/)까지 지운다
 #   make deco       테두리에 액자를 두른 문서(tex-deco.pdf)를 만든다
 #   make twill      쪽마다 미니 색인을 붙인 문서(tex-twill.pdf)를 gtwill로 만든다
 #   make twill-deco 미니 색인과 액자를 함께 붙인 문서(tex-twill-deco.pdf)를 만든다
 #   make proof      절마다 미니 색인 항목을 붙인 교정용 문서(tex-proof.pdf)를 만든다
+#   make pdfs       저장소에 두는 PDF 네 가지를 모두 새로 만든다(tex.gw를 고쳤으면 커밋 전에)
 #   make help       이 목록을 찍는다
 
 BUILD = build
 
-.PHONY: all build pdf check fmt vet story trip test clean distclean deco twill twill-deco proof help
+.PHONY: all build pdf check fmt vet story trip test clean distclean deco twill twill-deco proof pdfs help
 
 all: build pdf
 
@@ -118,6 +119,14 @@ tex-twill-deco.pdf: tex.gw tex.bux tex-deco.ch texlion.pdf decoframe.pdf
 
 twill-deco: tex-twill-deco.pdf
 
+# 결과물 PDF 네 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
+# 지키지 않으므로 make가 낡았는지 알 수 없다. 그래서 늘 처음부터 다시 만든다.
+PDFS = tex.pdf tex-deco.pdf tex-twill.pdf tex-twill-deco.pdf
+
+pdfs:
+	rm -f $(PDFS)
+	$(MAKE) $(PDFS)
+
 # 교정용 문서. gtwill -P는 쪽을 펼침면으로 짜지 않고, 절마다 그 절이 미니 색인에 보탤 항목을
 # 바로 뒤에 찍는다. tex.bux의 절 번호가 맞는지, 미니 색인에 `???'로 나올 이름이 없는지를
 # 쪽 나누기에 가려지기 전에 여기서 확인한다. 쪽 배치는 신경 쓰지 않은 판이므로 Underfull
@@ -133,10 +142,10 @@ help:
 	@sed -n 's/^#   //p' $(firstword $(MAKEFILE_LIST))
 
 clean:
-	rm -rf $(BUILD) tex.go tex.tex tex.log tex.pdf tex.toc tex.ref tex.idx tex.scn\
-	  tex-deco.tex tex-deco.log tex-deco.pdf tex-deco.toc tex-deco.ref\
-	  tex-twill.tex tex-twill.log tex-twill.pdf tex-twill.toc tex-twill.ref tex-twill.mref tex-twill.smref\
-	  tex-twill-deco.tex tex-twill-deco.log tex-twill-deco.pdf tex-twill-deco.toc tex-twill-deco.ref\
+	rm -rf $(BUILD) tex.go tex.tex tex.log tex.toc tex.ref tex.idx tex.scn\
+	  tex-deco.tex tex-deco.log tex-deco.toc tex-deco.ref\
+	  tex-twill.tex tex-twill.log tex-twill.toc tex-twill.ref tex-twill.mref tex-twill.smref\
+	  tex-twill-deco.tex tex-twill-deco.log tex-twill-deco.toc tex-twill-deco.ref\
 	  tex-twill-deco.mref tex-twill-deco.smref\
 	  tex-proof.tex tex-proof.log tex-proof.pdf tex-proof.toc tex-proof.ref tex-proof.mref
 
