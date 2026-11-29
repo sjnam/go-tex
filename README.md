@@ -24,6 +24,8 @@
 | 파일 | 내용 |
 | --- | --- |
 | `tex.gw` | 번역 본문. 모든 것이 여기서 나온다 |
+| `tex.pdf` | 조판한 번역 문서. 빌드하지 않고 바로 읽을 수 있게 저장소에 둔다 |
+| `tex-deco.pdf`, `tex-twill.pdf`, `tex-twill-deco.pdf` | 모양이 다른 판(아래 빌드) |
 | `lion.pdf` | `tex.pdf` 1쪽의 왼쪽 아래에 넣는 사자 그림 |
 | `tex-deco.ch` | 쪽마다 액자를 두르는 바꿈 파일(`make deco`, `make twill-deco`) |
 | `decoframe.pdf` | `tex-deco.ch`가 쪽마다 까는 액자 그림 |
@@ -45,7 +47,7 @@
 
 ### 문서의 모양
 
-`make pdf`로 만든 `tex.pdf`를 읽으면 된다. 원본처럼 55부(part)로 되어 있고, 각 부는 번호 붙은
+저장소에 있는 `tex.pdf`를 읽으면 된다. 빌드할 필요가 없다. 원본처럼 55부(part)로 되어 있고, 각 부는 번호 붙은
 절(section)로 이루어진다. 절마다 설명(TeX 부분)과 코드(Go 부분)가 함께 있다. 코드 안의
 `⟨…⟩`는 다른 절에 정의된 코드 조각을 그 자리에 끼워 넣는다는 뜻이고, 그 정의가 있는 절 번호가
 함께 찍힌다.
@@ -125,11 +127,18 @@ make deco       # 쪽마다 액자를 두른 판: tex.gw + tex-deco.ch → tex-d
 make twill      # 쪽마다 미니 색인을 붙인 판: tex.gw + tex.bux → tex-twill.pdf(gtwill, luatex 세 번)
 make twill-deco # 미니 색인과 액자를 함께 붙인 판: tex-twill-deco.pdf
 make proof      # 교정용 판: 절마다 미니 색인 항목을 바로 뒤에 찍는다 → tex-proof.pdf
+make pdfs       # 저장소에 두는 PDF 네 가지(tex.pdf와 액자판, 미니 색인판 둘)를 처음부터 모두 새로 만든다
 make check      # 조판 경고(Overfull, Underfull 따위)와 조용히 깨진 조판의 수를 센다. 둘 다 0이어야 한다
 make test       # make vet, make story, make trip(아래 테스트)을 함께 돌린다
 make help       # 규칙 목록을 찍는다
-make clean      # 만든 것을 지운다(make distclean은 CTAN에서 받아 둔 tests/trip/까지 지운다)
+make clean      # 만든 것을 지운다(저장소에 두는 PDF는 남긴다. make distclean은 CTAN에서 받아 둔 tests/trip/까지 지운다)
 ```
+
+`tex.pdf`, `tex-deco.pdf`, `tex-twill.pdf`, `tex-twill-deco.pdf` 네 가지는 빌드하지 않고 읽을 수 있게
+저장소에 둔다. 그러니 `tex.gw`와 어긋나지 않아야 한다. `tex.gw`나 그것을 조판하는 데 쓰는 파일(`tex-deco.ch`,
+`tex.bux` 따위)을 고쳤으면, 커밋하기 전에 `make pdfs`로 모두 새로 만들어 함께 커밋한다. git은 파일의 시각을
+지키지 않아 make가 PDF가 낡았는지 알 수 없으므로, `make pdfs`는 늘 처음부터 다시 만든다. 교정용
+`tex-proof.pdf`는 저장소에 두지 않는다.
 
 미니 색인을 붙인 판은 커누스가 CTWILL로 *TeX: The Program*을 찍은 방식을 따른다. 펼친 두 쪽마다
 그 두 쪽에 나오는 식별자가 어디서 무엇으로 정의되었는지를 모아 붙인다. 정의에서 의미를 읽어 낼
