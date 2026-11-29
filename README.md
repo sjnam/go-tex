@@ -1,5 +1,7 @@
 # TeX: 한글 GWEB 판
 
+[English](README.en.md)
+
 도널드 커누스(Donald E. Knuth)의 조판 프로그램 TeX의 문학적 프로그램 `tex.web`(판 3.141592653)을
 한글과 Go로 옮긴 것이다. 원본은 영어 설명과 Pascal 코드로 되어 있는데, 이 번역은 설명을 한글로,
 코드를 Go로 바꾸어 GWEB(Go로 쓰는 WEB)의 `.gw` 파일 하나(`tex.gw`)에 담았다.
