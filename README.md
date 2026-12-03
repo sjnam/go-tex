@@ -1,58 +1,59 @@
-# TeX: 한글 GWEB 판
+# TeX: the Korean GWEB edition
 
-[English](README.en.md)
+[한국어](README.ko.md)
 
-도널드 커누스의 `tex.web`(판 3.141592653)을 한글과 Go로 옮긴 문학적 프로그램이다.
-설명과 코드가 모두 `tex.gw` 한 파일에 있고, 여기서 읽을 문서(`tex.pdf`)와 실행 파일(`build/tex`)이
-함께 나온다. 이 TeX은 커누스의 TRIP 테스트를 통과한다.
+This is Donald Knuth's `tex.web` (version 3.141592653) translated into Korean and Go as a literate program.
+Commentary and code live in one file, `tex.gw`, which yields both a document to read (`tex.pdf`) and
+an executable (`build/tex`). This TeX passes Knuth's TRIP test.
 
-`main` 가지는 원본을 충실히 옮긴 판이고, 이 `go-native` 가지는 그것을 Go답게 고쳐 빠르게 한 판이다.
-3911쪽 문서를 조판하는 데 충실한 판은 2.12초, 이 판은 1.21초, TeX Live의 `tex`는 1.55초 걸린다.
-조판 결과(DVI)는 같다.
+The `main` branch is a faithful translation of the original; this `go-native` branch reworks it in idiomatic Go
+for speed. A 3911-page document takes 2.12 s with the faithful version, 1.21 s with this one, and 1.55 s with
+TeX Live's `tex`. The typeset output (DVI) is the same.
 
-## 읽기
+## Reading
 
-빌드하지 않고 [tex.pdf](tex.pdf)를 바로 읽으면 된다. 쪽마다 [액자를 두른 판](tex-deco.pdf),
-[미니 색인을 붙인 판](tex-twill.pdf), [둘 다 한 판](tex-twill-deco.pdf)도 있다.
+Just open [tex.pdf](tex.pdf); there is no need to build it. There are also editions with
+[a frame around every page](tex-deco.pdf), [mini-indexes](tex-twill.pdf), and [both](tex-twill-deco.pdf).
 
-부와 절의 짜임새는 원본을 따르므로 *TeX: The Program*과 나란히 놓고 읽을 수 있다. 다만 긴 절을 나눈 탓에
-절 번호는 다르니, 절 이름 대응표 [orig/names.tsv](orig/names.tsv)로 맞추어 본다. 식별자는 `get_next`를
-`getNext`로 쓰는 식으로 바꾸었다.
+The commentary is in Korean, but the code keeps the original's structure and names (`get_next` becomes
+`getNext`), so you can follow it alongside *TeX: The Program*. Section numbers differ because long sections
+were split; [orig/names.tsv](orig/names.tsv) pairs the English section names with the Korean ones.
 
-알고리즘부터 보고 싶다면 수식 조판은 34–36부, 정렬은 37부, 줄 나누기는 38–39부,
-하이픈 넣기는 40–43부, 쪽 나누기는 44–45부에 있다.
+To go straight to the algorithms: math typesetting is in parts 34–36, alignment in 37, line breaking in 38–39,
+hyphenation in 40–43, and page breaking in 44–45.
 
-## 빌드와 실행
+## Building and running
 
-Go 1.27.2 이상, GWEB(`gtangle`, `gweave`), TeX Live가 필요하다. 문서를 조판하려면 `qpdf`도 있어야 하고,
-미니 색인에는 [gtwill](https://github.com/sjnam/gtwill)을 쓴다.
+You need Go 1.27.2 or later, GWEB (`gtangle`, `gweave`), and TeX Live. Typesetting the document also takes
+`qpdf`, and the mini-indexes take [gtwill](https://github.com/sjnam/gtwill).
 
 ```sh
-make                                      # build/tex와 tex.pdf
+make                                      # build/tex and tex.pdf
 make fmt                                  # build/plain.fmt
 cd build && ./tex '&plain' story '\end'   # story.dvi
 ```
 
-첫 인자로 `-ini`를 주면 INITEX가 된다. 나머지 인자는 원본 TeX처럼 첫 입력 줄로 읽으므로,
-`-interaction=` 같은 TeX Live의 옵션은 쓸 수 없다.
+With `-ini` as the first argument it runs as INITEX. All other arguments are read as the first input line, as in
+the original TeX, so TeX Live options such as `-interaction=` do not work.
 
-`tex` 명령으로 쓰려면 `make install`로 `~/.local/bin`에 설치한다(`PREFIX`로 바꿀 수 있다).
-이 디렉터리가 PATH에서 TeX Live보다 앞에 있어야 한다.
+To use it as the `tex` command, run `make install`, which installs into `~/.local/bin` (change it with `PREFIX`).
+That directory must come before TeX Live's in your PATH.
 
-## 고치기
+## Making changes
 
 ```sh
-make test       # go vet, story.tex를 진짜 TeX과 비교, TRIP 테스트
-make regress    # 충실한 판(꼬리표 faithful)과 출력 비교
-make fuzz       # 같은 비교를 무작위 입력으로
-make check      # 조판 경고 수(0이어야 한다)
-make pdfs       # 저장소에 둔 PDF 네 가지를 새로 만든다
+make test       # go vet, story.tex against the real TeX, the TRIP test
+make regress    # compare output with the faithful version (tag faithful)
+make fuzz       # the same comparison on random inputs
+make check      # count typesetting warnings (must be 0)
+make pdfs       # rebuild the four PDFs kept in the repository
 ```
 
-조판에 쓰는 파일(`tex.gw`, `tex-deco.ch`, `tex.bux` 따위)을 고쳤으면 커밋하기 전에 `make pdfs`를 돌려
-PDF도 함께 커밋한다. 나머지 규칙은 `make help`에, 테스트의 자세한 내용은 `tests/`의 스크립트 주석에 있다.
+If you change a file used in typesetting (`tex.gw`, `tex-deco.ch`, `tex.bux`, and so on), run `make pdfs` before
+committing and commit the PDFs too. `make help` lists the other rules, and the comments in the `tests/` scripts
+describe the tests in detail (both in Korean).
 
-## 저작권과 이름
+## Copyright and name
 
-원본 `tex.web`의 저작권은 커누스에게 있다. 커누스는 고친 파일에 `tex.web`이라는 이름을 쓰지 말고,
-고친 프로그램은 배너를 바꾸라고 했다. 그래서 이 파일은 `tex.gw`이고, 배너에는 `(GWEB)`이 붙는다.
+The copyright of the original `tex.web` belongs to Knuth. He asked that modified files not be called `tex.web`
+and that modified programs change their banner. So this file is `tex.gw`, and its banner says `(GWEB)`.
