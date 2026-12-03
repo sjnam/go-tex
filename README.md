@@ -1,7 +1,5 @@
 # TeX: the Korean GWEB edition
 
-[한국어](README.ko.md)
-
 This is Donald Knuth's `tex.web` (version 3.141592653) translated into Korean and Go as a literate program.
 Commentary and code live in one file, `tex.gw`, which yields both a document to read (`tex.pdf`) and
 an executable (`build/tex`). This TeX passes Knuth's TRIP test.
