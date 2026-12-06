@@ -10,7 +10,7 @@ Initialize table entries (done by \.{INITEX} only)	표의 항목들을 초기화
 Basic printing procedures	기본 인쇄 프로시저
 Error handling procedures	오류 처리 프로시저
 Check the ``constant'' values for consistency	``상수'' 값들이 서로 맞는지 검사한다
-Report overflow of the input buffer, and abort	입력 버퍼의 넘침을 알리고 그만둔다
+Report overflow of the input buffer, and abort	입력 버퍼의 오버플로를 알리고 그만둔다
 Make the first 256 strings	처음 256개의 문자열을 만든다
 Character |k| cannot be printed	문자 |k|를 찍을 수 없다
 Read the other strings from the \.{TEX.POOL} file and return |true|, or give an error message and return |false|	나머지 문자열을 |poolLiterals|에서 넣고 |true|나 |false|를 돌려준다
@@ -20,7 +20,7 @@ Character |s| is the current new-line character	문자 |s|가 현재의 줄바�
 Set variable |c| to the current escape character	변수 |c|를 현재의 탈출 문자로 놓는다
 Initialize the print |selector| based on |interaction|	|interaction|에 따라 찍기 |selector|를 초기화한다
 Get user's advice and |return|	사용자의 조언을 얻고 |return|한다
-Put help message on the transcript file	도움말을 기록 파일에 넣는다
+Put help message on the transcript file	도움말을 로그 파일에 넣는다
 Interpret code |c| and |return| if done	코드 |c|를 해석하고, 끝났으면 |return|한다
 Delete \(c)|c-"0"| tokens and |goto continue|	토큰 |c-"0"|개를 지우고 |continue|
 Print the help information and |goto continue|	도움말 정보를 찍고 |continue|
@@ -78,7 +78,7 @@ Show equivalent |n|, in region 3	등가물 |n|을 보인다, 영역 3
 Show equivalent |n|, in region 4	등가물 |n|을 보인다, 영역 4
 Show equivalent |n|, in region 5	등가물 |n|을 보인다, 영역 5
 Show equivalent |n|, in region 6	등가물 |n|을 보인다, 영역 6
-Put each of \TeX's primitives into the hash table	\TeX의 원시 명령을 저마다 해시 표에 넣는다
+Put each of \TeX's primitives into the hash table	\TeX의 원시 명령을 저마다 해시 테이블에 넣는다
 Cases of |print_cmd_chr| for symbolic printing of primitives	원시 명령의 이름을 찍는 |printCmdChr|의 경우들
 Show the font identifier in |eqtb[n]|	|eqtb[n]|의 글꼴 식별자를 보인다
 Show the halfword code in |eqtb[n]|	|eqtb[n]|의 하프워드 코드를 보인다
@@ -136,7 +136,7 @@ Terminate the current conditional and skip to \.{\\fi}	현재 조건문을 끝�
 Initiate or terminate input from a file	파일에서 입력을 시작하거나 끝낸다
 Complain about an undefined macro	정의되지 않은 매크로를 불평한다
 Complain about missing \.{\\endcsname}	\.{\\endcsname}이 빠졌다고 불평한다
-Look up the characters of list |r| in the hash table, and set |cur_cs|	목록 |r|의 문자들을 해시 표에서 찾아 |curCs|를 정한다
+Look up the characters of list |r| in the hash table, and set |cur_cs|	목록 |r|의 문자들을 해시 테이블에서 찾아 |curCs|를 정한다
 Show the text of the macro being expanded	펼치는 매크로의 텍스트를 보인다
 Scan the parameters and make |link(r)| point to the macro body; but |return| if an illegal \.{\\par} is detected	매개변수들을 훑고 |link(r)|이 매크로 몸체를 가리키게 한다
 Feed the macro body and its parameters to the scanner	매크로 몸체와 그 매개변수들을 훑개에 먹인다
@@ -217,7 +217,7 @@ Select the appropriate case and |return| or |goto common_ending|	알맞은 경�
 Test if two macro texts match	두 매크로 텍스트가 맞는지 검사한다
 Declare the function called |open_fmt_file|	|openFmtFile|이라는 함수를 선언한다
 Scan file name in the buffer	버퍼에서 파일 이름을 훑는다
-Try to get a different log file name	다른 기록 파일 이름을 얻어 본다
+Try to get a different log file name	다른 로그 파일 이름을 얻어 본다
 Print the banner line, including the date and time	날짜와 시각을 포함해서 머리줄을 찍는다
 Read the first line of the new file	새 파일의 첫 줄을 읽는다
 Read and check the font data; |abort| if the \.{TFM} file is malformed; ...	글꼴 자료를 읽고 검사한다
@@ -634,8 +634,8 @@ Undump a couple more things and the closing check word	몇 가지 더와 마무�
 Dump regions 1 to 4 of |eqtb|	|eqtb|의 영역 1--4를 덤프한다
 Dump regions 5 and 6 of |eqtb|	|eqtb|의 영역 5와 6을 덤프한다
 Undump regions 1 to 6 of |eqtb|	|eqtb|의 영역 1--6을 언덤프한다
-Dump the hash table	해시 표를 덤프한다
-Undump the hash table	해시 표를 언덤프한다
+Dump the hash table	해시 테이블을 덤프한다
+Undump the hash table	해시 테이블을 언덤프한다
 Dump the array info for internal font number |k|	내부 글꼴 번호 |k|의 배열 정보를 덤프한다
 Undump the array info for internal font number |k|	내부 글꼴 번호 |k|의 배열 정보를 언덤프한다
 Last-minute procedures	마지막 순간의 프로시저들
@@ -658,4 +658,4 @@ Expand macros in the token list and make |link(def_ref)| point to the result	토
 Recover from an unbalanced write command	균형이 맞지 않는 쓰기 명령에서 회복한다
 Do some work that has been queued up for \.{\\write}	\.{\\write}를 위해 미루어 둔 일을 한다
 (added) terminate last terminal line	터미널의 마지막 줄을 끝내고 출력 버퍼를 비운다
-(added) interrupt signal	끼어들기 신호를 받으면 |interrupt|를 놓게 한다
+(added) interrupt signal	인터럽트 신호를 받으면 |interrupt|를 놓게 한다
