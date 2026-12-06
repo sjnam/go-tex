@@ -42,7 +42,7 @@ perl -0pi -e '
 ' tex.go
 go build -o triptex .
 
-# 무엇이 잘못되면 기록 파일이 끝없이 커질 수 있으므로 파일 크기를 제한한다
+# 무엇이 잘못되면 로그 파일이 끝없이 커질 수 있으므로 파일 크기를 제한한다
 ulimit -f 100000
 export TEXFONTS=. TEXINPUTS=.
 
