@@ -42,7 +42,7 @@ perl -0pi -e '
 ' tex.go
 go build -o triptex .
 
-# 무엇이 잘못되면 기록 파일이 끝없이 커질 수 있으므로 파일 크기를 제한한다
+# 무엇이 잘못되면 로그 파일이 끝없이 커질 수 있으므로 파일 크기를 제한한다
 ulimit -f 100000
 export TEXFONTS=. TEXINPUTS=.
 # TRIP은 오류 메시지의 문맥까지 원본과 견주므로, 토큰을 읽지 않고 들여다보는 지름길은 끈다(tex.gw의 peekUnexpandable).

@@ -1,12 +1,12 @@
 #!/bin/sh
 # 지금의 TeX(build/tex)이 기준 판의 TeX과 똑같은 결과를 내는지 본다. 기준은 BASE로 정하는
-# 커밋이고, 기본값은 꼬리표 faithful, 곧 원본 tex.web을 충실히 옮긴 판(go-native가 갈라지기
+# 커밋이고, 기본값은 태그 faithful, 곧 원본 tex.web을 충실히 옮긴 판(go-native가 갈라지기
 # 직전)이다. TeX Live의 tex가 아니라 고치기 전의 이 프로그램과 견준다. 2026년 11월 14일부터는
 # 출력이 바이트까지 같아야 한다는 조건을 풀었으므로, 일부러 달라지게 둔 것(메모리 통계)은 가리고 견준다.
 #
 #   tests/regress.sh            요약만 찍는다
 #   tests/regress.sh -t         같은 문서를 여러 번 조판해 걸린 시간도 견준다
-#   BASE=main tests/regress.sh  다른 커밋이나 가지와 견준다
+#   BASE=main tests/regress.sh  다른 커밋이나 브랜치와 견준다
 #
 # 견주는 것:
 #   - TRIP 테스트가 남기는 파일 일곱 개 (tests/trip.sh가 만든 build/trip과)
@@ -16,7 +16,7 @@
 #   - INITEX로 plain 포맷을 만들 때의 로그(시간을 잴 때는 ini로 적는다)
 #   - story.tex(배포판에서 찾는다), tex.web을 weave한 문서(536쪽), 그 본문을 여덟 번 되풀이한 문서(3911쪽),
 #     쪽을 내보내는 도중에 \write에서 치명적인 오류가 나는 문서(fatal),
-#     536쪽 문서를 추적을 모두 켜고 조판해 기록 파일이 65MB쯤 되는 문서(trace),
+#     536쪽 문서를 추적을 모두 켜고 조판해 로그 파일이 65MB쯤 되는 문서(trace),
 #     2만 자가 넘는 줄로 입력 버퍼를 넘치게 하는 문서(longline)의
 #     DVI(dvitype으로 풀어서, 날짜 주석은 빼고)와 로그(날짜가 든 첫 줄은 빼고)와 터미널 출력
 #   - 536쪽 문서를 쪽 내보내기를 동기식으로 못 박고(TEXDVI=sync) 조판한 결과

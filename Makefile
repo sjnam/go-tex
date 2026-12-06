@@ -87,8 +87,8 @@ trip:
 
 test: vet story trip
 
-# make regress와 make fuzz가 견줄 기준 판. 꼬리표 faithful은 원본 tex.web을 충실히 옮긴 판,
-# 곧 go-native가 갈라지기 직전의 커밋이다. 다른 커밋이나 가지와 견주려면 BASE=main처럼 준다.
+# make regress와 make fuzz가 견줄 기준 판. 태그 faithful은 원본 tex.web을 충실히 옮긴 판,
+# 곧 go-native가 갈라지기 직전의 커밋이다. 다른 커밋이나 브랜치와 견주려면 BASE=main처럼 준다.
 BASE = faithful
 
 regress: $(BUILD)/tex trip
@@ -99,8 +99,8 @@ pgo: tex.go
 
 # 차등 퍼징의 기준: 기준 판의 웹으로 만든 TeX. 웹의 이름은 기준 판이 쓰던 대로 둔다(faithful 판은
 # .gw로 이름을 바꾸기 전이라 tex.w다). 기준마다 디렉터리를 따로 두므로 BASE를
-# 바꾸면 새로 만든다. 가지 이름을 주었다면 그 가지가 움직여도 저절로 다시 만들지는 않으니
-# build/ref-가지이름을 지운다.
+# 바꾸면 새로 만든다. 브랜치 이름을 주었다면 그 브랜치가 움직여도 저절로 다시 만들지는 않으니
+# build/ref-브랜치이름을 지운다.
 # 기준 판에는 빠르기와 상관없는 수정 둘(문자 대응과 메모리 크기)을 입혀서 만든다(tests/refpatch.sh).
 REF = $(BUILD)/ref-$(BASE)
 $(REF)/tex:
