@@ -10,8 +10,8 @@ TeX Live's `tex`. The typeset output (DVI) is the same.
 
 ## Reading
 
-Just open [tex.pdf](tex.pdf); there is no need to build it. There are also editions with
-[a frame around every page](tex-deco.pdf), [mini-indexes](tex-twill.pdf), and [both](tex-twill-deco.pdf).
+Just open [tex.pdf](tex.pdf); there is no need to build it. There is also an edition with
+[mini-indexes](tex-twill.pdf), and one with [mini-indexes and a frame around every page](tex-twill-deco.pdf).
 
 The commentary is in Korean, but the code keeps the original's structure and names (`get_next` becomes
 `getNext`), so you can follow it alongside *TeX: The Program*. Section numbers differ because long sections

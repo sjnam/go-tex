@@ -16,17 +16,16 @@
 #   make uninstall  make install로 설치한 것을 지운다
 #   make clean      만든 것을 지운다(저장소에 두는 PDF는 남긴다)
 #   make distclean  clean에 더해 CTAN에서 받아 둔 TRIP 파일(tests/trip/)까지 지운다
-#   make deco       테두리에 액자를 두른 문서(tex-deco.pdf)를 만든다
 #   make twill      쪽마다 미니 색인을 붙인 문서(tex-twill.pdf)를 gtwill로 만든다
 #   make twill-deco 미니 색인과 액자를 함께 붙인 문서(tex-twill-deco.pdf)를 만든다
 #   make proof      절마다 미니 색인 항목을 붙인 교정용 문서(tex-proof.pdf)를 만든다
-#   make pdfs       저장소에 두는 PDF 네 가지를 모두 새로 만든다(tex.gw를 고쳤으면 커밋 전에)
+#   make pdfs       저장소에 두는 PDF 세 가지를 모두 새로 만든다(tex.gw를 고쳤으면 커밋 전에)
 #   make help       이 목록을 찍는다
 
 BUILD = build
 
 .PHONY: all build pdf check fmt vet story trip test regress pgo fuzz install uninstall clean distclean\
-  deco twill twill-deco proof pdfs help
+  twill twill-deco proof pdfs help
 
 all: build pdf
 
@@ -44,9 +43,9 @@ build: $(BUILD)/tex
 # gweave는 차례를 맨 끝에 두므로, qpdf로 차례를 맨 앞으로 옮긴다. 차례가 몇 쪽인지는
 # tex.gw의 \topofcontents가 로그에 적어 둔 "TOC begins after page B"로 안다:
 # B+1쪽부터 끝까지가 차례다.
-# $(1)은 조판할 .tex 파일의 이름(곧 \jobname), $(2)는 바꿈 파일이다.
+# $(1)은 조판할 .tex 파일의 이름(곧 \jobname)이다.
 define weave
-	$(if $(2),mkdir -p $(BUILD) && gweave -o $(BUILD) tex.gw $(2) && mv $(BUILD)/tex.tex $(1).tex,gweave tex.gw)
+	gweave tex.gw
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	$(call movetoc,$(1))
@@ -139,12 +138,6 @@ uninstall:
 	rm -f $(BINDIR)/tex
 	rm -rf $(TEXDIR)
 
-# 액자를 두른 판은 tex-deco.pdf로 따로 만들어 tex.pdf를 건드리지 않는다
-tex-deco.pdf: tex.gw tex-deco.ch lion.pdf decoframe.pdf
-	$(call weave,tex-deco,tex-deco.ch)
-
-deco: tex-deco.pdf
-
 # 미니 색인을 붙인 판은 커누스가 TWILL로 TeX: The Program을 찍은 방식을 따른다. 도구는
 # gtwill(https://github.com/sjnam/gtwill)이고, 미니 색인을 정렬하는 gtwill-refsort와
 # 매크로 gtwimac.tex가 함께 깔려 있어야 한다(gtwill 저장소에서 make install).
@@ -172,15 +165,15 @@ tex-twill.pdf: tex.gw tex.bux lion.pdf
 
 twill: tex-twill.pdf
 
-# 액자도 두르려면 tex-deco.ch를 그대로 쓴다. 거기서 \twillbackground를 \FrameBG로 둔다.
+# 액자를 두르는 바꿈 파일은 tex-deco.ch다. 거기서 \twillbackground를 \FrameBG로 둔다.
 tex-twill-deco.pdf: tex.gw tex.bux tex-deco.ch lion.pdf decoframe.pdf
 	$(call twill,tex-twill-deco,tex-deco.ch)
 
 twill-deco: tex-twill-deco.pdf
 
-# 결과물 PDF 네 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
+# 결과물 PDF 세 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
 # 지키지 않으므로 make가 낡았는지 알 수 없다. 그래서 늘 처음부터 다시 만든다.
-PDFS = tex.pdf tex-deco.pdf tex-twill.pdf tex-twill-deco.pdf
+PDFS = tex.pdf tex-twill.pdf tex-twill-deco.pdf
 
 pdfs:
 	rm -f $(PDFS)
@@ -202,7 +195,6 @@ help:
 
 clean:
 	rm -rf $(BUILD) tex.go tex.tex tex.log tex.toc tex.ref tex.idx tex.scn\
-	  tex-deco.tex tex-deco.log tex-deco.toc tex-deco.ref\
 	  tex-twill.tex tex-twill.log tex-twill.toc tex-twill.ref tex-twill.mref tex-twill.smref\
 	  tex-twill-deco.tex tex-twill-deco.log tex-twill-deco.toc tex-twill-deco.ref\
 	  tex-twill-deco.mref tex-twill-deco.smref\

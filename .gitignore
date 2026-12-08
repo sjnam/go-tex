@@ -2,20 +2,14 @@
 tex.go
 build/
 
-# make pdf: gweave와 luatex가 만든 것. 결과물 PDF(tex.pdf, tex-deco.pdf, tex-twill.pdf,
-# tex-twill-deco.pdf)는 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs). 교정용 tex-proof.pdf는 두지 않는다.
+# make pdf: gweave와 luatex가 만든 것. 결과물 PDF(tex.pdf, tex-twill.pdf, tex-twill-deco.pdf)는
+# 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs). 교정용 tex-proof.pdf는 두지 않는다.
 tex.tex
 tex.log
 tex.toc
 tex.ref
 tex.idx
 tex.scn
-
-# make deco: 액자를 두른 판
-tex-deco.tex
-tex-deco.log
-tex-deco.toc
-tex-deco.ref
 
 # make twill, make twill-deco: gtwill이 미니 색인을 붙인 판
 tex-twill.tex
