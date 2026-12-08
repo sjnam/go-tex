@@ -1,7 +1,7 @@
 Compiler directives	컴파일러 지시문
 Labels in the outer block	전역 레이블
 Constants in the outer block	전역 상수
-Types in the outer block	전역 형
+Types in the outer block	전역 타입
 Global variables	전역 변수
 Local variables for initialization	초기화를 위한 지역 변수
 Initialize whatever \TeX\ might access	\TeX이 건드릴 만한 것은 무엇이든 초기화한다

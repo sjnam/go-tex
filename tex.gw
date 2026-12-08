@@ -8383,7 +8383,7 @@ func setCurInput(r inStateRecord) {
 }
 
 @ 이제 \TeX이 어떤 파일이나 사용자의 터미널에서 문자 줄을 읽고 있다고 하고, 제어 변수들
-(|state|,~|index|,~|start|,~|loc|,~|limit|,~|name|)을 더 자세히 살펴보자. 배열 |buffer|는 지금 파일에서 읽고 있는
+(|state|, |index|, |start|, |loc|, |limit|, |name|)을 더 자세히 살펴보자. 배열 |buffer|는 지금 파일에서 읽고 있는
 모든 문자 줄의 스택 노릇을 한다. 입력 스택의 아래 수준에서 아직 다 읽지 않은 줄들도 모두 여기 들어 있다. \TeX은
 지금의 입력 파일을 다 읽으면 그 줄들로 돌아간다.
 
