@@ -310,7 +310,7 @@ import (
 
 @<전역 레이블@>
 @<전역 상수@>
-@<전역 형@>
+@<전역 타입@>
 @<전역 변수@>
 @<정의@>
 
@@ -627,7 +627,7 @@ Interchange'')를 그대로 품고 있다. 문자는 읽어 들이는 즉시 내
 이름일 뿐이어서, 다른 정수와 아무 거리낌 없이 섞어 쓸 수 있다. 그 대신 값이 0과 255 사이에
 있는지는 형이 지켜 주지 않으므로 프로그램이 스스로 지켜야 한다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!asciiCode = int32 // 8비트 수
 
 @ 이 \TeX\ 명세는 텍스트 파일이 64가지보다 많은 문자를 구별할 수 있다고 보고 쓴 것이다.
@@ -790,7 +790,7 @@ for i = 0; i <= 0o176; i++ {
 현재 원소를 언제든 들여다볼 수 있다. 파일을 인자로 받는 프로시저에는 파일을 가리키는 포인터를
 넘긴다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!eightBits = int32 // 부호 없는 한 바이트짜리 양
 type @!alphaFile struct { // 텍스트 자료를 담은 파일
 	f *os.File
@@ -946,7 +946,7 @@ func externalName() string {
 표를 한 장씩 만들기 때문이다. 표들을 하나로 합치면 그만큼 시간이 더 드니 그대로 둔다. 찾을 때는
 표들을 조각의 순서대로 보면 된다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!texmfElt struct { // 검색 경로의 원소 하나
 	dir    string // 디렉터리
 	deep   bool   // 그 아래 디렉터리까지 모두 뒤지는가?
@@ -1529,7 +1529,7 @@ if cmd := strings.Join(args, " "); len(cmd) > 0 && first+int32(len(cmd)) < bufSi
 빠뜨리지 않고 썼는지 하나하나 확인해 준다.
 @^system dependencies@>
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!poolPointer = int32 // |strPool|을 가리키는 변수를 위해; |0 .. poolSize|
 type @!strNumber = int32 // |strStart|를 가리키는 변수를 위해; |0 .. maxStrings|
 type @!packedASCIICode = uint8 // 배열 |strPool|의 원소
@@ -2888,7 +2888,7 @@ func half(x int32) int32 {
 정수 |unity|$=2^{16}=65536$이 1.0을 나타내고, 이를테면 32768은 0.5를, $-98304$는 $-1.5$를
 나타낸다.
 
-@<전역 형@>=
+@<전역 타입@>=
 const (
 	unity = 0o200000 // $2^{16}$, 1.00000을 나타낸다
 	two = 0o400000 // $2^{17}$, 2.00000을 나타낸다
@@ -3133,7 +3133,7 @@ func badness(t, s scaled) halfword { // |t>=0|일 때 나쁨을 계산한다
 정수 상수를 실수로 바꾼다. 글루 비율 필드를 0.0이나 1.0으로 놓을 때는 |setGlueSet(p,0.0)|처럼
 그 필드에 쓰는 함수를 부른다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!glueRatio = float64 // 글루 늘이기 비율의 한 낱말짜리 표현
 
 func float(x glueRatio) float64 { return x } // |glueRatio|를 |float64|로 바꾼다
@@ -3266,7 +3266,7 @@ func ho(x halfword) int32 { return x - minHalfword } // 16비트 항목을 하�
 
 이진 파일과 마찬가지로 낱말 파일에도 현재 원소를 담는 필드 |buf|를 둔다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!quarterword = int32 // 낱말의 1/4; |minQuarterword..maxQuarterword|
 type @!halfword = int32 // 낱말의 1/2; |minHalfword..maxHalfword|
 type @!twoHalves struct {
@@ -4283,7 +4283,7 @@ func setLeaderPtr(p pointer, v pointer) { setRlink(p, v) }
 |fill|, |filll|)인지 담는다. 이를테면 \.{\\hskip 3pt plus 1fil minus 2pt}는 |width|가 3\,pt,
 |stretch|가 |unity|, |stretchOrder|가 |fil|, |shrink|가 2\,pt, |shrinkOrder|가 |normal|인 명세가 된다.
 
-@<전역 형@>=
+@<전역 타입@>=
 const (
 	@!glueSpecSize = 4 // 글루 명세에 할당할 낱말 수
 	@!fil = 1 // 1차 무한대
@@ -5733,7 +5733,7 @@ func printMode(m int32) { // |m|이 나타내는 모드를 찍는다
 |prevGraf|, |aux|, |modeLine| 값이 레코드 |listStateRecord|로 묶여 쌓인다. 현재 수준의 정보는 전역 변수
 |mode|, |head|, |tail|, |prevGraf|, |aux|, |modeLine|에 들어 있다.
 
-@<전역 형@>=
+@<전역 타입@>=
 const @!ignoreDepth = -65536000 // 무시하는 |prevDepth| 값
 
 type @!listStateRecord struct {
@@ -7692,7 +7692,7 @@ const (
 이 그룹은 짝이 맞는 `\.\$'로 끝나야 한다. 마찬가지로 \.{\\left}로 시작한 그룹은 \.{\\right}로, \.{\\begingroup}으로
 시작한 그룹은 \.{\\endgroup}으로 끝나야 한다. 짝이 맞지 않으면 \TeX은 그룹 코드를 보고 알맞은 오류 메시지를 낸다.
 
-@<전역 형@>=
+@<전역 타입@>=
 const (
 	@!bottomLevel = 0 // 바깥 세계의 그룹 코드
 	@!simpleGroup = 1 // 지역 구조만을 위한 그룹 코드
@@ -8350,7 +8350,7 @@ func showCurCmdChr() {
 \TeX의 입력 장치의 상태는 입력 스택에 들어 있다. 그 항목들은 |state|, |index|, |start|, |loc|, |limit|, |name|이라는
 여섯 필드를 가진 레코드다. 이 스택은 관례~(1)로 관리하므로 다음과 같이 선언한다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!inStateRecord struct {
 	@!stateField, @!indexField quarterword
 	@!startField, @!locField, @!limitField, @!nameField halfword
@@ -13909,7 +13909,7 @@ const (
 더하면, 언제나 그 글꼴을 고르는 ``얼린'' 제어 시퀀스의 |eqtb| 위치가 된다. 사용자가 \.{\\f}를 다시 정의하더라도 이
 얼린 제어 시퀀스는 그대로 남으므로, 진단 메시지에서 글꼴 이름을 찍을 때 쓸 수 있다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!internalFontNumber = int32 // |charNode|의 |font|; |fontBase..fontMax|
 type @!fontIndex = int32 // |fontInfo|의 첨자; |0 .. fontMemSize|
 
@@ -15116,7 +15116,7 @@ curS = -1
 \.{DVI} 파일의 바이트에는 0부터 차례로 번호를 매긴다. 다음에 만들 바이트의 번호는 |dviOffset+dviPtr|다. 번호가 |>=dviGone|인
 바이트만 아직 버퍼에 있다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!dviIndex = int32 // 출력 버퍼의 첨자; |0 .. dviBufSize|
 
 @ 어떤 시스템에서는 |dviBuf|를 바이트 배열로 꾸려 두는 편이 더 효율적일 수 있다. 네 바이트를 한꺼번에 내보내기가 더 쉬울
@@ -22401,7 +22401,7 @@ University, 1983)에서 논의한다. \TeX은 그저 패턴에서 출발해서 �
 |hyf[l-hyfDistance[v]]=@tmax@>(hyf[l-hyfDistance[v]], hyfNum[v])|, |v=hyfNext[v]|로 한다. 필요하면 |v=minQuarterword|가 될 때까지
 되풀이한다. 곧 0이 아닌 $n_i$마다 그 자리와 값을 담은 연산 하나가 있고, 연산들이 사슬로 이어져 있다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!triePointer = int32 // |trie|의 첨자; |0 .. trieSize|
 
 @ @<정의@>=
@@ -22481,7 +22481,7 @@ $\alpha$의 길이다.) 순서 해싱의 생각은, 표를 잘 배치해서 낱�
 표의 낱말마다 |info| 필드에 하이픈 자리를 담은 |mem|의 목록을 가리킨다. 낱말 $c_1\ldots c_n$에 $c_k$와 $c_{k+1}$ 사이의 선택적
 하이픈이 있으면 그 목록에 수 |k|가 들어 있다.
 
-@<전역 형@>=
+@<전역 타입@>=
 type @!hyphPointer = int32 // 순서 해시 테이블의 첨자; |0 .. hyphSize|
 
 @ @<전역 변수@>=
