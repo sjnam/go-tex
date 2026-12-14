@@ -1,4 +1,4 @@
-# TeX: the English GWEB edition
+# TeX: The Program in GWEB
 
 This is Donald Knuth's `tex.web` (version 3.141592653) translated into Go as a literate program, with
 English commentary that follows Knuth's own.
