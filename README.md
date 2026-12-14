@@ -1,21 +1,25 @@
-# TeX: the Korean GWEB edition
+# TeX: the English GWEB edition
 
-This is Donald Knuth's `tex.web` (version 3.141592653) translated into Korean and Go as a literate program.
+This is Donald Knuth's `tex.web` (version 3.141592653) translated into Go as a literate program, with
+English commentary that follows Knuth's own.
 Commentary and code live in one file, `tex.gw`, which yields both a document to read (`tex.pdf`) and
 an executable (`build/tex`). This TeX passes Knuth's TRIP test.
 
-The `main` branch is a faithful translation of the original; this `go-native` branch reworks it in idiomatic Go
-for speed. A 3911-page document takes 2.12 s with the faithful version, 1.21 s with this one, and 1.55 s with
-TeX Live's `tex`. The typeset output (DVI) is the same.
+The `main` branch is a faithful translation of the original; the `go-native` branch reworks it in idiomatic Go
+for speed, and this `english` branch is its English edition. A 3911-page document takes 2.12 s with the
+faithful version, 1.21 s with this one, and 1.55 s with TeX Live's `tex`. The typeset output (DVI) is the
+same.
 
 ## Reading
 
 Just open [tex.pdf](tex.pdf); there is no need to build it. There is also an edition with
 [mini-indexes](tex-twill.pdf), and one with [mini-indexes and a frame around every page](tex-twill-deco.pdf).
 
-The commentary is in Korean, but the code keeps the original's structure and names (`get_next` becomes
-`getNext`), so you can follow it alongside *TeX: The Program*. Section numbers differ because long sections
-were split; [orig/names.tsv](orig/names.tsv) pairs the English section names with the Korean ones.
+The commentary is Knuth's, adapted to the Go code and extended where this version departs from the original.
+The code keeps the original's structure and names (`get_next` becomes `getNext`), so you can follow it
+alongside *TeX: The Program*. Section numbers differ because long sections were split. The code is the same,
+token for token, as in the Korean edition on the `go-native` branch; [orig/names.tsv](orig/names.tsv) pairs
+the original section names with the Korean ones.
 
 To go straight to the algorithms: math typesetting is in parts 34–36, alignment in 37, line breaking in 38–39,
 hyphenation in 40–43, and page breaking in 44–45.
