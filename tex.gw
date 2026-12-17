@@ -82,12 +82,7 @@ vardef southof(expr q) = (xpart center q, ypart llcorner bbox q) enddef;
   \textfont0=\eightrm \textfont1=\eighti \textfont2=\eightsy \rm}
 
 \def\title{\TeX82}
-% The table of contents is printed at the very end; the Makefile uses qpdf to
-% bring it to the front. To make that work however many pages the contents
-% occupy, we record in the log how many pages were shipped out before them.
-\def\topofcontents{\immediate\write-1{TOC begins after page
-    \directlua{tex.sprint(status.total_pages)}}%
-  \null\vfill
+\def\topofcontents{\null\vfill
   \centerline{\titlefont \TeX: The Program}
   \vskip 15pt
   \centerline{Donald Knuth's \TeX\ program, translated into \GO/ with \.{GWEB}}
@@ -105,6 +100,27 @@ vardef southof(expr q) = (xpart center q, ypart llcorner bbox q) enddef;
   Knuth's \TeX\ package. The unmodified original is available from\hfil\break
   {\tt https://mirrors.ctan.org/systems/knuth/dist/tex/tex.web}. Any errors in
   the translation are the translator's fault, not Knuth's.}
+
+% The table of contents comes first. Following what Knuth did to cwebmac in
+% interval.w, we have gwebmac's \con typeset here the \contentsfile left by the
+% previous run, and turn off the contents at the end (\confalse). \con sets the
+% contents only when the .toc file is open, but that file isn't opened until the
+% first starred section, so we fool it with \tocopentrue. The \endgroup that
+% closes the list of section names is blocked by \secsfalse, and the final \end
+% becomes a page eject. The mini-index edition (gtwill) uses its spread output
+% routine from the start, so the contents pages are made with plain's output
+% routine. The text begins on page 1. Since the contents come from the previous
+% run, the Makefile checks that the .toc file is the same before and after the
+% last run.
+\newread\tocfile \openin\tocfile=\contentsfile\relax
+\ifeof\tocfile
+  \message{Run this file through TeX again to get the table of contents!}
+\else \closein\tocfile
+  {\output={\plainoutput}\vsize=\pageheight \hsize=\pagewidth
+   \tocopentrue \secsfalse \titletrue \def\end{\vfil\eject}\con}
+  \pageno=1
+\fi
+\confalse
 
 % Names that gweave doesn't recognize as types.
 @s bufio.Reader int
