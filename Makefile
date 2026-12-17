@@ -40,24 +40,22 @@ $(BUILD)/tex: tex.go go.mod $(wildcard default.pgo)
 build: $(BUILD)/tex
 
 # 절 번호 참조(\secref)를 맞추려면 luatex를 두 번 돌려야 한다.
-# gweave는 차례를 맨 끝에 두므로, qpdf로 차례를 맨 앞으로 옮긴다. 차례가 몇 쪽인지는
-# tex.gw의 \topofcontents가 로그에 적어 둔 "TOC begins after page B"로 안다:
-# B+1쪽부터 끝까지가 차례다.
 # $(1)은 조판할 .tex 파일의 이름(곧 \jobname)이다.
 define weave
 	gweave tex.gw
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
-	luatex --interaction=nonstopmode $(1).tex >/dev/null
-	$(call movetoc,$(1))
+	$(call lastrun,$(1))
 endef
 
-# $(1).pdf의 맨 끝에 있는 차례를 맨 앞으로 옮긴다.
-define movetoc
-	@b=$$(sed -n 's/^TOC begins after page \([0-9][0-9]*\)$$/\1/p' $(1).log); \
-	test -n "$$b" || { echo "$(1).log에 차례의 시작 쪽이 없다" >&2; exit 1; }; \
-	echo "qpdf $(1).pdf --pages $(1).pdf $$((b+1))-z,1-$$b -- $(1)-toc.pdf"; \
-	qpdf $(1).pdf --pages $(1).pdf $$((b+1))-z,1-$$b -- $(1)-toc.pdf
-	mv $(1)-toc.pdf $(1).pdf
+# 마지막 조판. tex.gw는 차례를 맨 앞에 찍는데, 그 차례는 지난번 조판이 남긴 $(1).toc에서
+# 온다. 이번 조판이 새로 쓴 $(1).toc가 그것과 다르면 차례의 쪽 번호가 어긋났으니 한 번 더
+# 돌린다. 차례가 몇 쪽이든 본문은 1쪽부터이므로, 그 한 번으로 본문의 쪽은 바뀌지 않는다.
+define lastrun
+	@cp $(1).toc $(1).toc.old
+	luatex --interaction=nonstopmode $(1).tex >/dev/null
+	@cmp -s $(1).toc.old $(1).toc || { echo "$(1).toc가 바뀌어 한 번 더 조판한다"; \
+	  luatex --interaction=nonstopmode $(1).tex >/dev/null; }
+	@rm -f $(1).toc.old
 endef
 
 tex.pdf: tex.gw lion.pdf
@@ -155,9 +153,8 @@ define twill
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	$(GTWILL_REFSORT) < $(1).mref > $(1).smref
-	luatex --interaction=nonstopmode $(1).tex >/dev/null
+	$(call lastrun,$(1))
 	@echo "$(1).pdf: 조판 경고 $$(grep -ac 'Overfull\|Underfull\|Error\|Missing\|Undefined' $(1).log)"
-	$(call movetoc,$(1))
 endef
 
 tex-twill.pdf: tex.gw tex.bux lion.pdf

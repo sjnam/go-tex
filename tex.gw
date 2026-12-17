@@ -54,11 +54,7 @@ vardef southof(expr q) = (xpart center q, ypart llcorner bbox q) enddef;
 \endmplibcode
 
 \def\title{\TeX82}
-% 차례는 문서 맨 끝에 찍히는데, Makefile이 qpdf로 그것을 맨 앞으로 옮긴다.
-% 차례가 몇 쪽이 되든 옮길 수 있도록, 차례 앞에 이미 내보낸 쪽 수를 로그에 적어 둔다.
-\def\topofcontents{\immediate\write-1{TOC begins after page
-    \directlua{tex.sprint(status.total_pages)}}%
-  \null\vfill
+\def\topofcontents{\null\vfill
   \centerline{\titlefont \TeX: The Program}
   \vskip 15pt
   \centerline{도널드 커누스의 \TeX\ 프로그램을 한글 \.{GWEB}으로 옮김}
@@ -75,6 +71,24 @@ vardef southof(expr q) = (xpart center q, ypart llcorner bbox q) enddef;
   {\tt https://mirrors.ctan.org/systems/knuth/dist/tex/tex.web}에서
   받을 수 있다. 번역에 잘못이 있다면 그것은 옮긴이의
   탓이지 커누스의 탓이 아니다.}
+
+% 차례는 맨 앞에 찍는다. 커누스가 interval.w에서 cwebmac에 한 일을 본떠, 지난번
+% 조판이 남긴 \contentsfile을 여기서 gwebmac의 \con에게 짜게 하고 맨 끝의 차례는
+% 끈다(\confalse). \con은 .toc 파일이 열려 있을 때만 차례를 짜는데 그 파일은 첫
+% 별표 절에서야 열리므로 \tocopentrue로 속인다. 절 이름 목록을 닫는 \endgroup은
+% \secsfalse로 막고, 끝의 \end는 쪽 내보내기로 바꾼다. 미니 색인 판(gtwill)은
+% 처음부터 펼침면 출력 루틴을 쓰므로 차례 쪽은 plain의 출력 루틴으로 짠다.
+% 본문은 1쪽부터다. 차례가 지난번 조판의 것이므로, Makefile은 마지막 조판의
+% 앞뒤로 .toc 파일이 같은지 본다.
+\newread\tocfile \openin\tocfile=\contentsfile\relax
+\ifeof\tocfile
+  \message{차례를 찍으려면 한 번 더 조판해야 한다!}
+\else \closein\tocfile
+  {\output={\plainoutput}\vsize=\pageheight \hsize=\pagewidth
+   \tocopentrue \secsfalse \titletrue \def\end{\vfil\eject}\con}
+  \pageno=1
+\fi
+\confalse
 
 % gweave가 형으로 알아보지 못하는 이름들.
 @s bufio.Reader int

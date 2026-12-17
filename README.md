@@ -22,8 +22,8 @@ hyphenation in 40–43, and page breaking in 44–45.
 
 ## Building and running
 
-You need Go 1.27.2 or later, GWEB (`gtangle`, `gweave`), and TeX Live. Typesetting the document also takes
-`qpdf`, and the mini-indexes take [gtwill](https://github.com/sjnam/gtwill).
+You need Go 1.27.2 or later, GWEB (`gtangle`, `gweave`), and TeX Live. The mini-indexes take
+[gtwill](https://github.com/sjnam/gtwill).
 
 ```sh
 make                                      # build/tex and tex.pdf
