@@ -58,7 +58,8 @@ define lastrun
 	@rm -f $(1).toc.old
 endef
 
-# gweave와 gtwill은 웹 옆의 tex.go를 Go 타입 검사기로 살펴 타입은 굵게, 상수는 타자체로 찍는다.
+# gweave와 gtwill은 웹 옆의 tex.go를 Go 타입 검사기로 살펴 타입은 굵게, 다른 패키지에서
+# 가져온 상수는 타자체로 찍는다.
 # tex.go가 없으면 아무 말 없이 그 일을 건너뛰므로, 문서를 짜는 규칙은 모두 tex.go를 먼저
 # 만든다. 새로 뽑았다고 문서까지 다시 짤 까닭은 없으니 순서만 정하는 선행 조건(|)으로 둔다.
 tex.pdf: tex.gw lion.pdf | tex.go
