@@ -42,7 +42,7 @@ build: $(BUILD)/tex
 # 절 번호 참조(\secref)를 맞추려면 luatex를 두 번 돌려야 한다.
 # $(1)은 조판할 .tex 파일의 이름(곧 \jobname)이다.
 define weave
-	gweave -gotypes tex.gw
+	gweave tex.gw
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	$(call lastrun,$(1))
 endef
@@ -152,7 +152,7 @@ GTWILL ?= gtwill
 GTWILL_REFSORT ?= gtwill-refsort
 
 define twill
-	mkdir -p $(BUILD) && $(GTWILL) -gotypes -o $(BUILD) tex.gw $(2) && mv $(BUILD)/tex.tex $(1).tex
+	mkdir -p $(BUILD) && $(GTWILL) -o $(BUILD) tex.gw $(2) && mv $(BUILD)/tex.tex $(1).tex
 	rm -f $(1).smref
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
 	luatex --interaction=nonstopmode $(1).tex >/dev/null
