@@ -58,7 +58,10 @@ define lastrun
 	@rm -f $(1).toc.old
 endef
 
-tex.pdf: tex.gw lion.pdf
+# gweave와 gtwill은 웹 옆의 tex.go를 Go 타입 검사기로 살펴 타입은 굵게, 상수는 타자체로 찍는다.
+# tex.go가 없으면 아무 말 없이 그 일을 건너뛰므로, 문서를 짜는 규칙은 모두 tex.go를 먼저
+# 만든다. 새로 뽑았다고 문서까지 다시 짤 까닭은 없으니 순서만 정하는 선행 조건(|)으로 둔다.
+tex.pdf: tex.gw lion.pdf | tex.go
 	$(call weave,tex)
 
 pdf: tex.pdf
@@ -157,13 +160,13 @@ define twill
 	@echo "$(1).pdf: 조판 경고 $$(grep -ac 'Overfull\|Underfull\|Error\|Missing\|Undefined' $(1).log)"
 endef
 
-tex-twill.pdf: tex.gw tex.bux lion.pdf
+tex-twill.pdf: tex.gw tex.bux lion.pdf | tex.go
 	$(call twill,tex-twill)
 
 twill: tex-twill.pdf
 
 # 액자를 두르는 바꿈 파일은 tex-deco.ch다. 거기서 \twillbackground를 \FrameBG로 둔다.
-tex-twill-deco.pdf: tex.gw tex.bux tex-deco.ch lion.pdf decoframe.pdf
+tex-twill-deco.pdf: tex.gw tex.bux tex-deco.ch lion.pdf decoframe.pdf | tex.go
 	$(call twill,tex-twill-deco,tex-deco.ch)
 
 twill-deco: tex-twill-deco.pdf
@@ -180,7 +183,7 @@ pdfs:
 # 바로 뒤에 찍는다. tex.bux의 절 번호가 맞는지, 미니 색인에 `???'로 나올 이름이 없는지를
 # 쪽 나누기에 가려지기 전에 여기서 확인한다. 쪽 배치는 신경 쓰지 않은 판이므로 Underfull
 # 경고가 나도 상관없다. \secref 때문에 luatex는 두 번 돈다.
-tex-proof.pdf: tex.gw tex.bux lion.pdf
+tex-proof.pdf: tex.gw tex.bux lion.pdf | tex.go
 	mkdir -p $(BUILD) && $(GTWILL) -P -o $(BUILD) tex.gw && mv $(BUILD)/tex.tex tex-proof.tex
 	luatex --interaction=nonstopmode tex-proof.tex >/dev/null
 	luatex --interaction=nonstopmode tex-proof.tex >/dev/null
