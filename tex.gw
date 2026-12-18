@@ -75,10 +75,10 @@ vardef southof(expr q) = (xpart center q, ypart llcorner bbox q) enddef;
 \font\ninett=cmtt9 \hyphenchar\ninett=-1 \font\nineit=cmti9 \font\ninei=cmmi9 \skewchar\ninei='177
 \font\ninesy=cmsy9 \skewchar\ninesy='60
 \font\eightit=cmti8 \font\eighti=cmmi8 \skewchar\eighti='177
-\font\eightsy=cmsy8 \skewchar\eightsy='60
+\font\eightsy=cmsy8 \skewchar\eightsy='60 \font\eightbf=cmbx8
 \def\ninepoint{\def\rm{\fam0\ninerm}\def\tt{\ninett}\def\it{\nineit}%
   \textfont0=\ninerm \textfont1=\ninei \textfont2=\ninesy \rm}
-\def\eightpoint{\def\rm{\fam0\eightrm}\def\tt{\eighttt}\def\it{\eightit}%
+\def\eightpoint{\def\rm{\fam0\eightrm}\def\tt{\eighttt}\def\it{\eightit}\def\bf{\eightbf}%
   \textfont0=\eightrm \textfont1=\eighti \textfont2=\eightsy \rm}
 
 \def\title{\TeX82}
