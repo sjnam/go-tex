@@ -44,7 +44,7 @@ cp -r "$TOP/tests/trip" "$W/ref/tests/"
 
 bad=0
 # 메모리를 쓰는 순서가 기준 판과 달라졌으므로(tex.gw의 크기별 빈 노드 목록), 그 순서에 달린 통계 셋,
-# 곧 아직 손대지 않은 낱말의 수와 포맷에 내보낸 낱말의 수와 쓴 낱말의 최댓값은 가리고 견준다.
+# 곧 아직 손대지 않은 워드의 수와 포맷에 내보낸 워드의 수와 쓴 워드의 최댓값은 가리고 견준다.
 mask() {
   sed -e 's/still untouched: [0-9]*/still untouched: N/' \
       -e 's/^[0-9]* memory locations dumped/N memory locations dumped/' \
