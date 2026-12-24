@@ -3669,7 +3669,7 @@ func getNode(s int32) pointer { // 가변 크기 노드 할당
 	var q pointer // 물리적으로 |p| 다음에 있는 노드
 	var r int32 // 새로 할당한 노드, 또는 그 영예의 후보
 	var t int32 // 임시 레지스터
-	@<크기가 |s|인 노드가 크기별 목록에 있으면 그것을 돌려준다@>@;
+	@<크기가 |s|인 노드가 크기별 목록에 있으면 그것을 돌려준다@>
 restart:
 	p = rover // 루프의 어떤 빈 노드에서 시작한다
 	for {
@@ -3680,7 +3680,7 @@ restart:
 			break
 		} // 목록 전체를 훑을 때까지 되풀이한다
 	}
-	@<크기별 목록에 노드가 있으면 모두 원형 리스트로 돌려보내고 |goto restart|@>@;
+	@<크기별 목록에 노드가 있으면 모두 원형 리스트로 돌려보내고 |goto restart|@>
 	if s == 0o10000000000 {
 		return maxHalfword
 	}
@@ -10719,8 +10719,8 @@ func scanKeyword(s string) bool { // 주어진 문자열을 찾는다
 	var k int // |s|의 인덱스
 	p = backupHead
 	setLink(p, null)
-	@<되돌려 둔 토큰이 키워드의 첫 글자와 어긋나면 바로 |false|를 돌려준다@>@;
-	@<키워드가 통째로 눈앞에 있으면 한 번에 읽고 |true|를 돌려준다@>@;
+	@<되돌려 둔 토큰이 키워드의 첫 글자와 어긋나면 바로 |false|를 돌려준다@>
+	@<키워드가 통째로 눈앞에 있으면 한 번에 읽고 |true|를 돌려준다@>
 	k = 0
 	for k < len(s) {
 		getXToken() // 여기서 재귀가 일어날 수 있다
@@ -17922,7 +17922,7 @@ func overbar(b pointer, k, t scaled) pointer {
 돌려줄 때 옮기기 전 박스의 높이는 가장 위 조각의 높이다.
 
 @<함수들@>=
-@<|varDelimiter|의 하위 프로시저들@>@;
+@<|varDelimiter|의 하위 프로시저들@>
 func varDelimiter(d pointer, s smallNumber, v scaled) pointer {
 	var b pointer // 만들 박스
 	var f, g internalFontNumber // 지금까지 가장 좋은 글꼴 코드와 시험 중인 글꼴 코드
@@ -18303,7 +18303,7 @@ func setNewHlist(p pointer, v int32) { mem[nucleus(p)&maxHalfword].sc = v }
 |maxD|를 고치려면 |checkDimensions|로, |q|를 지우고 다음 노드로 가려면 |deleteQ|로 간다.
 
 @<함수들@>=
-@<수식 구성 프로시저들@>@;
+@<수식 구성 프로시저들@>
 func mlistToHlist() {
 	var mlist pointer // 주어진 목록의 시작
 	var penalties bool // 페널티 노드를 넣어야 하는가?
@@ -19413,7 +19413,7 @@ func popAlignment() {
 
 
 @<함수들@>=
-@<|getPreambleToken|이라는 프로시저를 선언한다@>@;
+@<|getPreambleToken|이라는 프로시저를 선언한다@>
 func initAlign() {
 	var saveCsPtr pointer // 오류 메시지를 위한 |warningIndex| 값
 	var p pointer // 잠깐 쓰는 임시 변수
@@ -19639,7 +19639,7 @@ restart:
 이 의미 수준에서는 |spaceFactor|와 |prevDepth|를 쓰지 않지만, 깔끔하게 하려고 0으로 해 둔다.
 
 @<함수들@>=
-@<|initSpan|이라는 프로시저를 선언한다@>@;
+@<|initSpan|이라는 프로시저를 선언한다@>
 func initRow() {
 	pushNest(); mode = (-hmode - vmode) - mode
 	if mode == -hmode { setSpaceFactor(0) } else { setPrevDepth(0) }
@@ -20252,9 +20252,9 @@ var @!justBox pointer // 새 문단의 마지막 줄을 위한 |hlistNode|
 세로 목록에 넣고, 쓰고 난 노드들을 치운다.
 
 @<함수들@>=
-@<|lineBreak|의 하위 프로시저들@>@;
+@<|lineBreak|의 하위 프로시저들@>
 func lineBreak(finalWidowPenalty int32) {
-	@<줄 나누기의 지역 변수@>@;
+	@<줄 나누기의 지역 변수@>
 	packBeginLine = modeLine // 넘치거나 덜 찬 박스 메시지를 위한 것이다
 	@<줄 나누기를 시작할 준비를 한다@>
 	@<최적의 나눔점들을 찾는다@>
@@ -20556,7 +20556,7 @@ func tryBreak(pi int32, breakType smallNumber) {
 	var prevR pointer // |r|보다 한 걸음 뒤에 머문다
 	var oldL halfword // 현재 줄 동치류의 최대 줄 번호
 	var noBreakYet bool // |curP|에서 실행 가능한 나눔을 찾았는가?
-	@<|tryBreak|의 다른 지역 변수@>@;
+	@<|tryBreak|의 다른 지역 변수@>
 	@<|pi|가 알맞은 범위에 있게 한다@>
 	noBreakYet = true; prevR = active; oldL = 0
 	for k := int32(1); k <= 6; k++ {
@@ -21786,9 +21786,9 @@ done1: ;
 @ 프로시저 |hyphenate|는 세 단계로 이루어진다. 하이픈 자리를 찾고, 하나도 없으면 돌아가고, 있으면 노드들을 선택적 나눔을 담은 나열로
 바꾼다.
 @<|lineBreak|의 하위...@>=
-@<|reconstitute|라는 함수를 선언한다@>@;
+@<|reconstitute|라는 함수를 선언한다@>
 func hyphenate() {
-	@<하이픈 넣기의 지역 변수@>@;
+	@<하이픈 넣기의 지역 변수@>
 	@<|hc|에 있는 낱말의 하이픈 자리를 찾거나 |return|한다@>
 	@<하이픈을 하나도 찾지 못했으면 |return|한다@>
 	@<노드 |ha..hb|를 선택적 하이픈을 담은 노드 나열로 바꾼다@>
@@ -22037,7 +22037,7 @@ func reconstitute(j, n smallNumber, bchar, hchar halfword) smallNumber {
 	var testChar halfword // 합자 검사를 위한 하이픈이나 다른 문자
 	var w scaled // 커닝의 양
 	var k fontIndex // 현재 합자/커닝 명령의 자리
-	@<|reconstitute| 안의 작은 함수들@>@;
+	@<|reconstitute| 안의 작은 함수들@>
 	hyphenPassed = 0; t = holdHead; w = 0; setLink(holdHead, null)
 	// 이 시점에서 |ligaturePresent=lftHit=rtHit=false|
 	@<커서가 자리 |j| 뒤에 오도록 자료 구조를 마련한다@>
@@ -22732,7 +22732,7 @@ notFound: ;
 이 프로시저들은 \.{INITEX}에서만, 곧 |iniVersion|이 참일 때만 부른다.
 
 @<|lineBreak|의 하위...@>=
-@<하이픈 넣기 패턴을 전처리하는 프로시저들@>@;
+@<하이픈 넣기 패턴을 전처리하는 프로시저들@>
 
 @ 트라이 만들기를 자세히 이야기하기 전에, 배열 |hyfDistance|, |hyfNum|, |hyfNext|를 만드는 더 단순한 문제부터 생각해 보자.
 
@@ -23821,7 +23821,7 @@ func ensureVbox(n eightBits) {
 
 
 @<함수들@>=
-@<|fireUp|이라는 프로시저를 선언한다@>@;
+@<|fireUp|이라는 프로시저를 선언한다@>
 func buildPage() { // 기여 내용을 현재 쪽에 덧붙인다
 	var p pointer // 덧붙이는 노드
 	var q, r pointer // 살피는 노드들
@@ -24530,8 +24530,8 @@ if box(255) != null {
 
 
 @<함수들@>=
-@<|mainControl|이 쓰는 동작 프로시저들@>@;
-@<|handleRightBrace|라는 프로시저를 선언한다@>@;
+@<|mainControl|이 쓰는 동작 프로시저들@>
+@<|handleRightBrace|라는 프로시저를 선언한다@>
 func mainControl() { // \TeX의 활동을 다스린다
 	var t int32 // 만능 임시 변수
 	if everyJob() != null {
@@ -26860,7 +26860,7 @@ case mathChoiceGroup: buildChoices()
 @ 프로시저 |buildChoices|는 \.{\\mathchoice}의 중괄호 그룹 하나가 끝날 때마다 불린다. 방금 끝난 수식 목록을 |saved(-1)|이 가리키는 자리,
 곧 디스플레이, 본문, 첨자, 이중 첨자 스타일의 목록 가운데 하나에 넣는다. 넷째 목록이 아니면 다음 그룹을 읽기 시작한다.
 @<|mainControl|이 쓰는 동작...@>=
-@<|finMlist|라는 함수를 선언한다@>@;
+@<|finMlist|라는 함수를 선언한다@>
 func buildChoices() {
 	unsave(); p := finMlist(null) // 현재 수식 목록
 	switch saved(-1) {
@@ -27133,7 +27133,7 @@ func afterMath() {
 	var danger bool // 기호 글꼴이 넉넉하지 않은가
 	var p pointer // 수식
 	var a pointer // 수식 번호를 담은 박스
-	@<디스플레이 수식을 마무리하는 지역 변수@>@;
+	@<디스플레이 수식을 마무리하는 지역 변수@>
 	danger = false
 	@<수식 기호 글꼴이 갖추어졌는지 확인한다@>
 	m := mode // |mmode|나 |-mmode|
@@ -27465,7 +27465,7 @@ case vmode + toksRegister, hmode + toksRegister, mmode + toksRegister,
 있는지 본다.
 
 @<|mainControl|이 쓰는 동작...@>=
-@<|prefixedCommand|의 하위 프로시저들@>@;
+@<|prefixedCommand|의 하위 프로시저들@>
 func prefixedCommand() {
 	var a smallNumber // 지금까지 쌓은 접두어 코드
 	var f internalFontNumber // 글꼴을 가리킨다
@@ -28680,7 +28680,7 @@ func storeFmtFile() {
 	var p, q pointer // 만능 포인터
 	var x int32 // 덤프할 무언가
 	var w fourQuarters // ASCII 코드 네 개
-	@<|storeFmtFile| 안의 작은 함수@>@;
+	@<|storeFmtFile| 안의 작은 함수@>
 	@<덤프가 허락되지 않으면 그만둔다@>
 	@<|formatIdent|를 만들고, 포맷 파일을 열고, 덤프를 시작했다고 알린다@>
 	@<일관성 검사를 위한 상수들을 덤프한다@>
@@ -28700,13 +28700,13 @@ func storeFmtFile() {
 |goto badFmt|한다.
 
 @<함수들@>=
-@<|openFmtFile|이라는 함수를 선언한다@>@;
+@<|openFmtFile|이라는 함수를 선언한다@>
 func loadFmtFile() bool {
 	var j, k int32 // 만능 인덱스
 	var p, q pointer // 만능 포인터
 	var x int32 // 언덤프한 무언가
 	var w fourQuarters // ASCII 코드 네 개
-	@<|loadFmtFile|의 매크로@>@;
+	@<|loadFmtFile|의 매크로@>
 	@<일관성 검사를 위한 상수들을 언덤프한다@>
 	@<문자열 풀을 언덤프한다@>
 	@<동적 메모리를 언덤프한다@>
@@ -29874,7 +29874,7 @@ case vmode + extension, hmode + extension, mmode + extension: doExtension()
 
 @ 프로시저 |doExtension|은 확장 명령마다 알맞은 일을 하도록 갈라진다.
 @<|mainControl|이 쓰는 동작...@>=
-@<|doExtension|에 필요한 프로시저들@>@;
+@<|doExtension|에 필요한 프로시저들@>
 func doExtension() {
 	var k int32 // 만능 정수
 	var p pointer // 만능 포인터
