@@ -260,9 +260,9 @@ func initialize() { // 이 프로시저는 일이 제대로 시작되게 한다
 @^stomach@>
 @^bowels@>
 들어맞는다. 눈은 입력 파일을 한 줄씩 읽고, 입은 그 문자들을 씹어 토큰으로 만든다
-(|getNext|, 24부). 식도에서는 매크로나 조건문처럼 펼칠 수 있는 토큰이 펼쳐진다
-(|expand|와 |getXToken|, 25--28부). 펼친 결과는 새 토큰 목록이 되어 입력 스택에 쌓이므로,
-입이 그것을 다시 씹게 된다. 위는 더는 펼칠 수 없는 원시 명령만 받아서 실행하고, 그 결과로
+(|getNext|, 24부). 식도에서는 매크로나 조건문처럼 전개할 수 있는 토큰이 전개된다
+(|expand|와 |getXToken|, 25--28부). 전개한 결과는 새 토큰 목록이 되어 입력 스택에 쌓이므로,
+입이 그것을 다시 씹게 된다. 위는 더는 전개할 수 없는 원시 명령만 받아서 실행하고, 그 결과로
 가로 목록과 세로 목록과 수식 목록을 만든다(|mainControl|, 46--49부). 문단이 끝나면 가로
 목록은 줄 나누기(38--43부)를 거쳐 세로 목록에 들어갈 줄들이 되고, 세로 목록은 쪽
 조립기(44--45부)에서 한 쪽 분량씩 잘린다. 다 된 쪽은 창자가 \.{DVI} 파일로 내보낸다
@@ -283,7 +283,7 @@ drawarrow eastof(gn) -- westof(ex);
 drawarrow eastof(ex) -- westof(mc);
 drawarrow (xpart northof(ex), ypart northof(ex)){up} .. {down}(xpart northof(gn), ypart northof(gn))
   dashed evenly;
-label.top(btex \ninepoint 펼친 토큰 목록 etex, 1/2[northof(gn),northof(ex)] + (0,16pt));
+label.top(btex \ninepoint 전개한 토큰 목록 etex, 1/2[northof(gn),northof(ex)] + (0,16pt));
 drawarrow southof(mc) -- northof(lb);
 label.rt(btex \ninepoint 문단(가로 목록) etex, 1/2[southof(mc),northof(lb)]);
 drawarrow westof(lb) -- eastof(bp);
@@ -1602,7 +1602,7 @@ func printLn() { // 줄의 끝을 찍는다
 그 문자를 찍는 대신 줄을 바꾼다.
 
 아래 코드의 `@<문자 |s|가 현재의 줄바꿈 문자다@>'처럼 불 식 노릇을 하는 이름 있는 절은
-|if| 문의 조건 자리에 곧바로 쓸 수 없다. \.{gtangle}은 이름 있는 절을 펼칠 때 그 앞뒤에서 줄을
+|if| 문의 조건 자리에 곧바로 쓸 수 없다. \.{gtangle}은 이름 있는 절을 전개할 때 그 앞뒤에서 줄을
 바꾸는데, \GO/는 줄 끝의 `\.)' 뒤에 쌍반점을 저절로 넣어 버리기 때문이다. 그래서 이
 프로그램에서는 그런 절의 값을 먼저 지역 변수(여기서는 |isNl|)에 받아 두고 그 변수를 검사한다.
 
@@ -1714,7 +1714,7 @@ func printStr(x any) { // 문자열 |s|를 찍는다
 @<한 문자짜리 문자열 |s|를...@>=
 if selector > pseudo {
 	printChar(s)
-	return // 내부 문자열은 펼치지 않는다
+	return // 내부 문자열은 전개하지 않는다
 }
 if @<문자 |s|가 현재의 줄바꿈 문자다@> {
 	if selector < pseudo {
@@ -5093,7 +5093,7 @@ const (
 @ 다음은 여느 명령 코드들이다. 이 장의 명령 코드는 모두 같은 규칙을 따른다. 주석에는 그 코드를 쓰는 대표
 명령을 괄호 안에 적어 두었다. 같은 명령 코드를 나누어 쓰는 명령들은 나중에 정할 수정자 값 |chrCode|로
 가린다. 이를테면 \.{\\hskip}과 \.{\\hfil}은 둘 다 명령 코드가 |hskip|이다. 값이 |minInternal| 이상인
-코드는 `\.{\\the}'로 펼칠 수 있는 내부 양을 나타낸다.
+코드는 `\.{\\the}'로 전개할 수 있는 내부 양을 나타낸다.
 
 @<정의@>=
 const (
@@ -5165,7 +5165,7 @@ const (
 
 @ \seclabel{set-font}다음 코드들은 특별하다. 모두 \TeX의 내부 레지스터나 표에 값을 대입하는 일과 관계가 있고,
 어느 모드에서든 똑같이 처리한다. 그래서 \.{\\global}을 붙일 수 있다. 값이 |maxInternal| 이하인 코드는
-`\.{\\the}'로 펼칠 수 있는 내부 양을 나타낸다.
+`\.{\\the}'로 전개할 수 있는 내부 양을 나타낸다.
 
 @<정의@>=
 const (
@@ -5204,21 +5204,21 @@ const (
 )
 
 @ 나머지 명령 코드들은 더욱 특별하다. \TeX의 훑개를 지나 주 제어 루틴까지 가는 일이 결코 없기 때문이다.
-이 명령들은 훑개가 미리 펼쳐 버리거나 다른 것으로 바꾸어 놓는다. 그 특별한 성질을 쉽게 알아볼 수 있도록
-|maxCommand|보다 큰 값을 주었다. ``펼칠 수 있는'' 명령들이 먼저 온다. 그 뒤의 |glueRef|부터는 명령이
+이 명령들은 훑개가 미리 전개해 버리거나 다른 것으로 바꾸어 놓는다. 그 특별한 성질을 쉽게 알아볼 수 있도록
+|maxCommand|보다 큰 값을 주었다. ``전개할 수 있는'' 명령들이 먼저 온다. 그 뒤의 |glueRef|부터는 명령이
 아니라, 등가물 표의 항목이 무엇을 담고 있는지 나타내는 표시다.
 
 @<정의@>=
 const (
 	@!undefinedCs = maxCommand + 1 // 대부분의 |eqType| 필드의 처음 상태
-	@!expandAfter = maxCommand + 2 // 특별한 펼치기( \.{\\expandafter} )
-	@!noExpand = maxCommand + 3 // 특별한 펼치지 않기( \.{\\noexpand} )
+	@!expandAfter = maxCommand + 2 // 특별한 전개( \.{\\expandafter} )
+	@!noExpand = maxCommand + 3 // 특별한 전개 억제( \.{\\noexpand} )
 	@!input = maxCommand + 4 // 원본 파일을 입력한다( \.{\\input}, \.{\\endinput} )
 	@!ifTest = maxCommand + 5 // 조건부 텍스트( \.{\\if}, \.{\\ifcase} 따위 )
 	@!fiOrElse = maxCommand + 6 // 조건문의 구분자( \.{\\else} 따위 )
 	@!csName = maxCommand + 7 // 토큰들로 제어 시퀀스를 만든다( \.{\\csname} )
 	@!convert = maxCommand + 8 // 텍스트로 바꾼다( \.{\\number}, \.{\\string} 따위 )
-	@!the = maxCommand + 9 // 내부 양을 펼친다( \.{\\the} )
+	@!the = maxCommand + 9 // 내부 양을 전개한다( \.{\\the} )
 	@!topBotMark = maxCommand + 10 // 끼워 넣은 표시( \.{\\topmark} 따위 )
 	@!call = maxCommand + 11 // long도 outer도 아닌 제어 시퀀스
 	@!longCall = maxCommand + 12 // long이면서 outer가 아닌 제어 시퀀스
@@ -6200,7 +6200,7 @@ const (
 const (
 	@!pausingCode = 28 // 파일에서 줄을 하나 읽을 때마다 멈춘다
 	@!tracingOnlineCode = 29 // 진단 출력을 터미널에 보인다
-	@!tracingMacrosCode = 30 // 매크로를 펼칠 때 보인다
+	@!tracingMacrosCode = 30 // 매크로를 전개할 때 보인다
 	@!tracingStatsCode = 31 // \TeX이 안다면 메모리 사용량을 보인다
 	@!tracingParagraphsCode = 32 // 줄 나누기 계산을 보인다
 	@!tracingPagesCode = 33 // 쪽 나누기 계산을 보인다
@@ -6850,7 +6850,7 @@ for k = hashBase + 1; k <= undefinedControlSequence-1; k++ {
 }
 
 @ \.{INITEX}는 해시 테이블을 쓰기 시작하기 전에 빈칸 찾기 포인터 |hashUsed|를 표의 맨 위로 놓는다. 또 얼린 제어 시퀀스
-|frozenDontExpand|에 이름 `\.{notexpanded:}'를 붙여 둔다. 명령 \.{\\noexpand}로 펼치지 않기로 한 토큰은 잠시 이것으로
+|frozenDontExpand|에 이름 `\.{notexpanded:}'를 붙여 둔다. 명령 \.{\\noexpand}로 전개하지 않기로 한 토큰은 잠시 이것으로
 바뀌는데, 오류 메시지에 그 이름이 나올 수 있기 때문이다.
 @<표의 항목들을 초기화하라...@>=
 hashUsed = frozenControlSequence // 아무것도 쓰이지 않았다
@@ -7684,7 +7684,7 @@ $$\def\,{\hskip2pt}
 |otherChar|\,\.1,\cr
 |outParam|\,2, |spacer|\,\.\ , |outParam|\,2.\cr}}$$
 매개변수 부분의 \.{\#1}과 \.{\#2}는 번호 없이 |match|가 되고, 본문의 \.{\#1}과 \.{\#2}는 번호를 단
-|outParam|이 된다. 본문의 \.{\#\#}은 \.\# 하나짜리 |macParam| 토큰이 되므로, 이 매크로를 펼치면 그 자리에
+|outParam|이 된다. 본문의 \.{\#\#}은 \.\# 하나짜리 |macParam| 토큰이 되므로, 이 매크로를 전개하면 그 자리에
 \.{\#1}이 그대로 나타난다. 이런 토큰 목록은 프로시저 |scanToks|가 만들고, 매개변수 맞추기는 |macroCall|이
 한다.
 @^reference counts@>
@@ -7697,7 +7697,7 @@ $$\.{\\def\\m\{\\def\\m\{a\}\ b\}}$$
 
 정의의 매개변수 부분이 `\.{\#\{}'로 끝나면, 그 토큰 목록에는 `|endMatch|' 바로 앞과 맨 끝에 `\.\{'가 하나씩
 들어간다. 첫째 `\.\{'는 마지막 매개변수의 끝을 가리는 구분자로 쓰이고, 둘째 것은 그 구분자가 사라지지 않게
-해 준다. 매크로를 펼치면 본문 끝에 `\.\{'가 다시 나타나는 것이다.
+해 준다. 매크로를 전개하면 본문 끝에 `\.\{'가 다시 나타나는 것이다.
 
 @ 프로시저 |showTokenList|는 주어진 노드 |p|에서 시작하는 토큰 목록을 기호 꼴로 찍는다. 이 프로시저를 보면 위의
 관례들이 잘 드러난다. 보여 줄 토큰 목록은 참조 횟수로 시작하면 안 된다. 그러나 이 프로시저는 튼튼하게
@@ -7838,7 +7838,7 @@ $$\vbox{\halign{#\hfil\cr
 
 이렇게 겉으로는 단순해 보이지만, 프로시저 |getNext| 밑에는 문자 파일을 토큰으로 바꾸는 데 필요한 장치가 모두
 깔려 있다. 어느 순간이든 우리는 여러 파일(\.{\\input}으로 지정한 것들)을 읽다 만 상태일 수 있고, 사용자가
-정의한 매크로나 매크로 매개변수를 펼치다 만 상태일 수 있으며, \.{\\halign}의 틀 안의 어떤 텍스트를 만들다 만
+정의한 매크로나 매크로 매개변수를 전개하다 만 상태일 수 있으며, \.{\\halign}의 틀 안의 어떤 텍스트를 만들다 만
 상태일 수도 있고, 그 밖에도 여러 가지가 겹쳐 있을 수 있다. 문자 파일을 읽을 때는 특별한 문자를 수식 전환
 문자 따위로 분류해야 하고, 주석과 여분의 공백을 없애야 하며, 문단의 끝을 알아보아야 하고, 제어 시퀀스를
 해시 테이블에서 찾아야 한다. 게다가 훑기 루틴들이 `\.{plus}' 같은 낱말이 오는지 미리 내다보았는데 그 낱말의
@@ -8027,7 +8027,7 @@ const (
 )
 
 @ 보기를 들어 입력 스택의 모습을 그려 보자. 사용자가 터미널에서 `\.{\\input story}'라고 쳤고, \TeX이 파일
-\.{story.tex}의 줄 `\.{\\centerline\char'173\\bf A SHORT STORY\char'175}'에서 매크로 \.{\\centerline}을 펼치다가, 그
+\.{story.tex}의 줄 `\.{\\centerline\char'173\\bf A SHORT STORY\char'175}'에서 매크로 \.{\\centerline}을 전개하다가, 그
 몸통 `\.{\\line\char'173\\hss\#1\\hss\char'175}' 안의 매개변수 \.{\#1}을 읽고 있다고 하자. 그러면 입력 수준은
 넷이다. 맨 위 수준은 전역 변수 |state|, |index|, |start|, |loc|, |limit|, |name|에 있고, 그 아래 수준들은 배열
 |inputStack|에 쌓여 있다. 파일이나 터미널에서 읽는 두 수준의 줄은 둘 다 |buffer|에 남아 있는데, 아래 수준의 줄이
@@ -8173,7 +8173,7 @@ func runaway() {
 \yskip\hang|tokenType|은 위에서 말한 |index| 자리에 대신 들어가는 것으로, 어떤 종류의 토큰 목록을 훑고 있는지
 나타내는 코드다.
 
-\yskip\hang|name|은 현재 토큰 목록이 매크로라면 펼치고 있는 제어 시퀀스의 |eqtb| 주소를 가리킨다.
+\yskip\hang|name|은 현재 토큰 목록이 매크로라면 전개하고 있는 제어 시퀀스의 |eqtb| 주소를 가리킨다.
 
 \yskip\hang|paramStart|는 |limit| 자리에 대신 들어가는 것으로, 현재 토큰 목록이 매크로라면 그 매크로의
 매개변수들이 |paramStack|의 어디에서 시작하는지 알려 준다.
@@ -8188,7 +8188,7 @@ func runaway() {
 
 \hang|backedUp|은 훑고 있는 토큰 목록이 `다시 읽을 것'으로 되돌려졌을 때다.
 
-\hang|inserted|는 훑고 있는 토큰 목록이 \.{\\count} 같은 변수의 텍스트를 펼쳐 끼워 넣은 것일 때다.
+\hang|inserted|는 훑고 있는 토큰 목록이 \.{\\count} 같은 변수의 텍스트를 전개해 끼워 넣은 것일 때다.
 
 \hang|macro|는 사용자가 정의한 제어 시퀀스를 훑고 있을 때다.
 
@@ -8248,7 +8248,7 @@ func paramStart() halfword          { return limit } // |paramStack|에서 매�
 func setParamStart(v halfword)     { limit = v }
 
 @ 스택 |paramStack|은 현재 입력 수준과 그 아래 수준들의 매개변수 토큰 목록을 가리키는 포인터들을 담는 보조
-배열이다. 이를테면 매크로를 펼칠 때 그 인자 \.{\#1}, \.{\#2}, \dots의 토큰 목록이 여기 쌓인다. 이 스택은 관례
+배열이다. 이를테면 매크로를 전개할 때 그 인자 \.{\#1}, \.{\#2}, \dots의 토큰 목록이 여기 쌓인다. 이 스택은 관례
 (2)로 관리하며, 다른 스택들과는 다른 속도로 자란다.
 
 @<전역 변수@>=
@@ -8747,7 +8747,7 @@ func clearForErrorPrompt() {
 줄을 읽는다. 첫 줄을 얻지 못하면 끝낸다.
 
 여기서 `|goto finalEnd|'는 주 프로그램 안의 레이블로 가는 보통의 |goto|다. 이 절은 주 프로그램 안에
-펼쳐지기 때문이다(\secref{startup}).
+전개되기 때문이다(\secref{startup}).
 
 @<입력 루틴들을 초기화하라@>=
 inputPtr = 0
@@ -8789,7 +8789,7 @@ first = last + 1 // |initTerminal|이 |loc|과 |last|를 정했다
 
 프로시저 |getNext|가 하는 일은 한마디로 토큰 하나를 읽어서 |curCmd|와 |curChr|를 그 토큰의 명령 코드와 수식어로
 놓는 것이다. 읽은 토큰이 제어 시퀀스이면 그 |eqtb| 위치를 |curCs|에 넣고, 그렇지 않으면 |curCs|를 0으로 놓는다.
-이 프로시저는 매크로를 펼치지 않는다. 펼치는 것은 그 위의 |expand|가 맡는다.
+이 프로시저는 매크로를 전개하지 않는다. 전개하는 것은 그 위의 |expand|가 맡는다.
 
 이렇게 간단히 말할 수 있지만, 그 밑에는 다루어야 할 온갖 경우 때문에 꽤 복잡한 것이 깔려 있다. 그래도 |getNext|의
 안쪽 루프는 꽤 짧고 빠르다.
@@ -8933,11 +8933,11 @@ func getNext() { // |curCmd|, |curChr|, |curCs|를 다음 토큰으로 놓는다
 	var k int32 // |buffer|의 첨자; |0 .. bufSize|
 	var t halfword // 토큰
 	var cat int32 // 대개 |catCode(curChr)|; |0 .. maxCharCode|
-	var c, cc asciiCode // 펼쳐질 수 있는 코드의 구성 요소
-	var d int32 // 펼쳐진 코드에서 남는 문자의 수; |2..3|
+	var c, cc asciiCode // 전개될 수 있는 코드의 구성 요소
+	var d int32 // 전개된 코드에서 남는 문자의 수; |2..3|
 restart: // 다음 입력 토큰을 얻으려면 여기로 간다
 	curCs = 0
-	if state != tokenList @<바깥 파일에서 입력하고, 입력이 없으면 |goto restart|@>@/ else @<토큰 목록에서 입력하고, 목록이 끝났거나 매개변수를 펼쳐야 하면 |goto restart|@>
+	if state != tokenList @<바깥 파일에서 입력하고, 입력이 없으면 |goto restart|@>@/ else @<토큰 목록에서 입력하고, 목록이 끝났거나 매개변수를 전개해야 하면 |goto restart|@>
 	@<정렬 항목이 방금 끝났으면 알맞은 조치를 하라@>
 }
 
@@ -8992,7 +8992,7 @@ case midLine + escape, skipBlanks + escape, newLine + escape:
 case midLine + activeChar, skipBlanks + activeChar, newLine + activeChar:
 	@<능동 문자 제어 시퀀스를 처리하고 |state=midLine|으로 놓으라@>
 case midLine + supMark, skipBlanks + supMark, newLine + supMark:
-	@<이 |supMark|가 \.{\^\^A}나 \.{\^\^df} 같은 펼친 문자를 시작하면
+	@<이 |supMark|가 \.{\^\^A}나 \.{\^\^df} 같은 전개된 문자를 시작하면
 	  |goto reswitch|, 아니면 |state=midLine|@>
 case midLine + invalidChar, skipBlanks + invalidChar, newLine + invalidChar:
 	@<잘못된 문자를 꾸짖고 |goto restart|@>
@@ -9084,16 +9084,16 @@ if curCmd >= outerCall {
 	checkOuterValidity()
 }
 
-@ 위첨자 문자 둘이 잇달아 나오면 펼친 문자일 수 있다. `\.{\^\^}' 다음에 소문자 16진 숫자가 둘 오면 그 두 숫자가
+@ 위첨자 문자 둘이 잇달아 나오면 전개된 문자일 수 있다. `\.{\^\^}' 다음에 소문자 16진 숫자가 둘 오면 그 두 숫자가
 나타내는 코드가 되고, 그렇지 않으면 그 다음 문자의 코드에 64를 더하거나 뺀 것이 된다. 이를테면 \.{\^\^M}은
 캐리지 리턴, \.{\^\^e9}는 코드 233이다. \.{\^\^8} 같은 것은 뒤에 16진 숫자가 하나 더 오지 않으면 \.x가 된다는 데
-눈여겨보자(\.8의 코드 56에 64를 더하면 120, 곧 \.x다). 펼친 문자는 원래 거기 있던 문자처럼 다시 소화한다.
+눈여겨보자(\.8의 코드 56에 64를 더하면 120, 곧 \.x다). 전개된 문자는 원래 거기 있던 문자처럼 다시 소화한다.
 
 @<이 |supMark|가...@>=
 if curChr == buffer[loc] {
 	if loc < limit {
 		c = buffer[loc+1]
-		if c < 0o200 { // 그렇다, 펼친 문자가 있다
+		if c < 0o200 { // 그렇다, 전개된 문자가 있다
 			loc += 2
 			if isHex(c) {
 				if loc <= limit {
@@ -9160,7 +9160,7 @@ if curCmd >= outerCall {
 건너뛰도록 상태를 |skipBlanks|로 놓는다. 탈출 문자가 줄의 마지막 문자이면 이름이 빈 제어 시퀀스, 곧
 \.{\\csname\\endcsname}이 된다.
 
-`\.{\^\^A}'나 `\.{\^\^df}' 같은 펼친 문자가 제어 시퀀스 이름 안이나 바로 뒤에 나타나면, 그것을 버퍼 안의 한 문자로
+`\.{\^\^A}'나 `\.{\^\^df}' 같은 전개된 문자가 제어 시퀀스 이름 안이나 바로 뒤에 나타나면, 그것을 버퍼 안의 한 문자로
 바꾸고 과정을 처음부터 되풀이한다. 느리지만 확실하게.
 
 @<제어 시퀀스를 훑고...@>=
@@ -9180,7 +9180,7 @@ startCs: // 제어 시퀀스를 찾기 시작하려면 여기로 간다
 		state = midLine
 	}
 	if cat == letter && k <= limit @<버퍼에서 글자가 아닌 것을 찾을 때까지 앞서 훑으라@>@/ else {
-		@<펼친 코드가 있으면 줄이고 |goto startCs|@>
+		@<전개된 코드가 있으면 줄이고 |goto startCs|@>
 	}
 	curCs = singleBase + buffer[loc]
 	loc++
@@ -9193,10 +9193,10 @@ if curCmd >= outerCall {
 }
 
 @ 다음 코드에 이를 때면 언제나 |curChr=buffer[k-1]|이고 |k<=limit+1|이며 |cat=catCode(curChr)|다. \.{\^\^A}나 \.{\^\^df}
-같은 펼친 코드가 |buffer[(k-1)..(k+1)]|이나 |buffer[(k-1)..(k+2)]|에 있으면, 그 코드를 |buffer[k-1]|에 넣고 버퍼의 나머지를
+같은 전개된 코드가 |buffer[(k-1)..(k+1)]|이나 |buffer[(k-1)..(k+2)]|에 있으면, 그 코드를 |buffer[k-1]|에 넣고 버퍼의 나머지를
 왼쪽으로 두세 자리 당긴다. 그런 다음 제어 시퀀스를 처음부터 다시 훑는다.
 
-@<펼친 코드가 있으면...@>=
+@<전개된 코드가 있으면...@>=
 if buffer[k] == curChr {
 	if cat == supMark {
 		if k < limit {
@@ -9231,7 +9231,7 @@ if buffer[k] == curChr {
 	}
 }
 
-@ 다음 코드는 버퍼에서 글자가 아닌 것이 나올 때까지 앞으로 훑는다. 펼친 코드를 만나면 그것을 줄이고 |goto startCs|하고,
+@ 다음 코드는 버퍼에서 글자가 아닌 것이 나올 때까지 앞으로 훑는다. 전개된 코드를 만나면 그것을 줄이고 |goto startCs|하고,
 여러 글자짜리 제어 시퀀스를 찾으면 |curCs|와 |loc|을 고치고 |goto found|한다.
 
 @<버퍼에서 글자가 아닌...@>=
@@ -9244,7 +9244,7 @@ if buffer[k] == curChr {
 			break
 		}
 	}
-	@<펼친 코드가 있으면...@>
+	@<전개된 코드가 있으면...@>
 	if cat != letter {
 		k--
 	} // 이제 |k|는 글자가 아닌 첫 문자를 가리킨다
@@ -9271,7 +9271,7 @@ if buffer[k] == curChr {
 			curCmd = eqType(curCs)
 			curChr = equiv(curCs)
 			if curCmd >= outerCall {
-				if curCmd == dontExpand @<펼치기를 억누르고 다음 토큰을 얻으라@>@/ else {
+				if curCmd == dontExpand @<전개를 억누르고 다음 토큰을 얻으라@>@/ else {
 					checkOuterValidity()
 				}
 			}
@@ -9296,10 +9296,10 @@ if buffer[k] == curChr {
 }
 
 @ \seclabel{get-next-noexpand}프로그램이 이 지점에 이르는 것은 루틴 |expand|가 \.{\\noexpand} 때문에 입력에 특별한 표시를 끼워 넣었을 때뿐이다.
-이 특별한 경우에는 |info(loc)|이 제어 시퀀스 토큰이고 |link(loc)=null|임이 보장되어 있다. 그 제어 시퀀스가 펼칠
-수 있는 것이면, 이번 한 번만은 펼치지 않도록 \.{\\relax}의 특별한 변종으로 바꾸어 내보낸다.
+이 특별한 경우에는 |info(loc)|이 제어 시퀀스 토큰이고 |link(loc)=null|임이 보장되어 있다. 그 제어 시퀀스가 전개할
+수 있는 것이면, 이번 한 번만은 전개하지 않도록 \.{\\relax}의 특별한 변종으로 바꾸어 내보낸다.
 
-@<펼치기를 억누르고...@>=
+@<전개를 억누르고...@>=
 {
 	curCs = info(loc) - csTokenFlag
 	loc = null
@@ -9311,7 +9311,7 @@ if buffer[k] == curChr {
 	}
 }
 
-@ 펼치지 않기로 한 토큰은 수정자가 |noExpandFlag|인 |relax| 명령이 된다. 실행하면 \.{\\relax}와 같지만, \.{\\edef}
+@ 전개하지 않기로 한 토큰은 수정자가 |noExpandFlag|인 |relax| 명령이 된다. 실행하면 \.{\\relax}와 같지만, \.{\\edef}
 안에서는 원래의 제어 시퀀스 토큰이 그대로 저장된다.
 @<정의@>=
 const @!noExpandFlag = 257 // |relax|의 특별한 변종을 나타낸다
@@ -9443,9 +9443,9 @@ func firmUpTheLine() {
 
 \yskip\hang|getToken|은 |curCmd|와 |curChr|만이 아니라, 현재 토큰을 하프워드 하나로 꾸린 |curTok|도 정한다.
 
-\yskip\hang|getXToken|은 ``펼친 토큰을 얻는다''는 뜻이다. 프로시저 |getToken|과 같지만, 현재 토큰이 사용자가 정의한 제어
+\yskip\hang|getXToken|은 ``전개한 토큰을 얻는다''는 뜻이다. 프로시저 |getToken|과 같지만, 현재 토큰이 사용자가 정의한 제어
 시퀀스(곧 매크로 호출)나 조건문, 또는 \.{\\topmark}, \.{\\expandafter}, \.{\\csname} 같은 것으로 드러나면 매크로를
-펼치거나 조건문을 계산해서 그것을 입력에서 없앤다. 그래서 |getXToken|이 돌려주는 토큰은 언제나 더는 펼칠 수 없는
+전개하거나 조건문을 계산해서 그것을 입력에서 없앤다. 그래서 |getXToken|이 돌려주는 토큰은 언제나 더는 전개할 수 없는
 것이다.
 
 \yskip\hang|xToken|은 |getXToken|과 같지만, |getNext|를 이미 불렀다고 가정한다.
@@ -9470,16 +9470,16 @@ func getToken() { // |curCmd|, |curChr|, |curTok|를 정한다
 	}
 }
 
-@* 다음 토큰 펼치기.
+@* 다음 토큰 전개하기.
 프로시저 |getNext|가 돌려줄 수 있는 명령 코드 가운데 |>maxCommand|인 것은 열두어 개뿐이다. 작은 것부터 차례로
 |undefinedCs|, |expandAfter|, |noExpand|, |input|, |ifTest|, |fiOrElse|, |csName|, |convert|, |the|,
-|topBotMark|, |call|, |longCall|, |outerCall|, |longOuterCall|, |endTemplate|이다. 이것들이 바로 ``펼칠 수 있는''
+|topBotMark|, |call|, |longCall|, |outerCall|, |longOuterCall|, |endTemplate|이다. 이것들이 바로 ``전개할 수 있는''
 명령이다.
 
 서브루틴 |expand|는 |curCmd>maxCommand|일 때 부른다. 이 서브루틴은 매크로 ``호출''이나 조건문이나 방금 늘어놓은
 다른 특별한 연산 가운데 하나를 처리해서 없앤다. 그러다 보면 |expand|가 자기 자신을 다시 부를 수도 있다. 어떤
 경우든 |expand|는 현재 토큰을 없애고, 다음 |getNext|가 알맞은 다음 토큰을 내주도록 준비해 둔다. 이를테면 매크로를
-펼치면 그 본문이 입력 스택에 올라가므로, 다음 |getNext|는 본문의 첫 토큰을 내준다. 프로시저 |expand|를 부를 때
+전개하면 그 본문이 입력 스택에 올라가므로, 다음 |getNext|는 본문의 첫 토큰을 내준다. 프로시저 |expand|를 부를 때
 |curTok|의 값은 상관없다.
 
 기본 훑기 루틴 몇몇은 전역 변수로 서로 정보를 주고받으므로, 재귀 호출이 그 값을 망가뜨리지 않도록 |expand|의
@@ -9491,7 +9491,7 @@ func getToken() { // |curCmd|, |curChr|, |curTok|를 정한다
 @<|macroCall|이라는 프로시저를 선언하라@>
 @<|insertRelax|라는 프로시저를 선언하라@>
 func expand() {
-	var t halfword // ``뒤에 펼쳐지는'' 토큰
+	var t halfword // ``뒤에 전개되는'' 토큰
 	var p, q, r pointer // 목록을 다루기 위해
 	var j int32 // |buffer|의 첨자; |0 .. bufSize|
 	var saveScannerStatus smallNumber // |scannerStatus|를 잠시 저장한다
@@ -9500,7 +9500,7 @@ func expand() {
 	radixBackup := radix
 	coBackup := curOrder
 	backupBackup := link(backupHead) // |link(backupHead)|를 저장한다
-	if curCmd < call @<매크로가 아닌 것을 펼치라@>@/ else if curCmd < endTemplate {
+	if curCmd < call @<매크로가 아닌 것을 전개하라@>@/ else if curCmd < endTemplate {
 		macroCall()
 	} else @<|frozenEndv|를 담은 토큰을 끼워 넣으라@>
 	curVal = cvBackup
@@ -9510,7 +9510,7 @@ func expand() {
 	setLink(backupHead, backupBackup)
 }
 
-@ 매크로가 아닌 펼칠 수 있는 명령들이다. 매개변수 \.{\\tracingcommands}가 1보다 크면 이런 명령도 펼칠 때마다 보여 준다.
+@ 매크로가 아닌 전개할 수 있는 명령들이다. 매개변수 \.{\\tracingcommands}가 1보다 크면 이런 명령도 전개할 때마다 보여 준다.
 정의되지 않은 제어 시퀀스를 만나면 오류를 알린다.
 @<매크로가 아닌 것을...@>=
 {
@@ -9521,9 +9521,9 @@ func expand() {
 	case topBotMark:
 		@<알맞은 표시 텍스트를 훑개에 끼워 넣으라@>
 	case expandAfter:
-		@<다음 토큰 뒤의 토큰을 펼치라@>
+		@<다음 토큰 뒤의 토큰을 전개하라@>
 	case noExpand:
-		@<다음 토큰의 펼치기를 억누르라@>
+		@<다음 토큰의 전개를 억누르라@>
 	case csName:
 		@<제어 시퀀스 이름을 만들어 내라@>
 	case convert:
@@ -9542,8 +9542,8 @@ func expand() {
 }
 
 @ \TeX이 \.{\\expandafter}라고 부르는 일은 토큰을 조금 뒤섞기만 하면 된다. 다음 토큰 |t|를 하나 읽어 두고, 그 다음
-토큰을 한 번 펼친 다음, |t|를 그 앞에 되돌려 놓는다. 이를테면 `\.{\\expandafter\\a\\b}'는 \.{\\b}를 먼저 한 단계
-펼치고 그 결과 앞에 \.{\\a}를 둔다.
+토큰을 한 번 전개한 다음, |t|를 그 앞에 되돌려 놓는다. 이를테면 `\.{\\expandafter\\a\\b}'는 \.{\\b}를 먼저 한 단계
+전개하고 그 결과 앞에 \.{\\a}를 둔다.
 
 @<다음 토큰 뒤의...@>=
 getToken()
@@ -9563,7 +9563,7 @@ backInput()
 
 다음 토큰이 \.{\\outer} 매크로일 수도 있으므로, 읽는 동안에는 |scannerStatus|를 잠시 지워 두어야 한다.
 
-@<다음 토큰의 펼치기를...@>=
+@<다음 토큰의 전개를...@>=
 saveScannerStatus = scannerStatus
 scannerStatus = normal
 getToken()
@@ -9609,7 +9609,7 @@ func fastStoreNewToken(p, q *pointer, t halfword) {
 	*p = *q // |link(p)|는 |null|이다
 }
 
-@ 명령 \.{\\csname}을 만나면 \.{\\endcsname}이 나올 때까지 펼친 토큰을 읽어 문자 토큰들을 목록 |r|에 모으고, 그 문자들로
+@ 명령 \.{\\csname}을 만나면 \.{\\endcsname}이 나올 때까지 전개한 토큰을 읽어 문자 토큰들을 목록 |r|에 모으고, 그 문자들로
 된 이름의 제어 시퀀스를 찾는다. 그 제어 시퀀스가 아직 정의되지 않았으면 \.{\\relax}와 같은 뜻으로 정의해 둔다. 그리고
 그 제어 시퀀스의 토큰을 입력에 되돌려 놓는다.
 @<제어 시퀀스 이름을...@>=
@@ -9633,7 +9633,7 @@ if eqType(curCs) == undefinedCs {
 curTok = curCs + csTokenFlag
 backInput()
 
-@ 명령 \.{\\csname}과 \.{\\endcsname} 사이에 펼칠 수 없는 제어 시퀀스가 나오면 \.{\\endcsname}이 빠진 것으로 보고 알린다.
+@ 명령 \.{\\csname}과 \.{\\endcsname} 사이에 전개할 수 없는 제어 시퀀스가 나오면 \.{\\endcsname}이 빠진 것으로 보고 알린다.
 @<\.{\\endcsname}이 빠졌다고...@>=
 {
 	printErr("Missing ")
@@ -9709,7 +9709,7 @@ if curChr > 0 {
 	startInput()
 }
 
-@ 때로는 펼치기가 너무 앞을 내다본다. 그럴 때는 사용자의 입력에 해가 없는 \.{\\relax}를 끼워 넣고 싶다. 지금 토큰을
+@ 때로는 전개가 너무 앞을 내다본다. 그럴 때는 사용자의 입력에 해가 없는 \.{\\relax}를 끼워 넣고 싶다. 지금 토큰을
 되돌리고 그 앞에 얼린 \.{\\relax}를 끼워 넣는다.
 
 @<|insertRelax|라는...@>=
@@ -9721,12 +9721,12 @@ func insertRelax() {
 	setTokenType(inserted)
 }
 
-@ 다음은 \TeX이 입력의 다음 토큰을 얻는 보통의 방법인 재귀 프로시저다. 펼칠 수 있는 토큰이면 펼친 다음 다시 읽고, 펼칠
+@ 다음은 \TeX이 입력의 다음 토큰을 얻는 보통의 방법인 재귀 프로시저다. 전개할 수 있는 토큰이면 전개한 다음 다시 읽고, 전개할
 수 없는 토큰이 나올 때까지 되풀이한다. 흔한 경우를 생각해서 조금 최적화했다. 매크로라면 |expand|를 거치지 않고
 곧바로 |macroCall|을 부른다.
 
 @<함수들@>=
-func getXToken() { // |curCmd|, |curChr|, |curTok|를 정하고 매크로를 펼친다
+func getXToken() { // |curCmd|, |curChr|, |curTok|를 정하고 매크로를 전개한다
 restart:
 	getNext()
 @^inner loop@>
@@ -9768,7 +9768,7 @@ func xToken() { // 처음의 |getNext|가 없는 |getXToken|
 	}
 }
 
-@ 사용자가 \.{\\def}로 정의한 제어 시퀀스는 \TeX의 프로시저 |macroCall|이 펼친다.
+@ 사용자가 \.{\\def}로 정의한 제어 시퀀스는 \TeX의 프로시저 |macroCall|이 전개한다.
 
 그러나 |macroCall|의 자세한 내용에 들어가기 전에 \.{\\topmark} 같은 원시 명령의 처리를 살펴보자. 이것들은 본질적으로
 매개변수 없는 매크로이기 때문이다. 이런 표시의 토큰 목록은 포인터 다섯 개짜리 전역 배열에 둔다. 이 배열의 항목은
@@ -9849,9 +9849,9 @@ if curMark[curChr] != null {
 @<전역 변수@>=
 var @!longState int32 // \.{\\par}를 받아들일지 다스린다; |call..longOuterCall|
 
-@ 매개변수가 있으면 매크로를 펼치기 전에 그것들부터 훑어야 한다. 매개변수는 참조 횟수가 없는 토큰 목록이다. 훑는
+@ 매개변수가 있으면 매크로를 전개하기 전에 그것들부터 훑어야 한다. 매개변수는 참조 횟수가 없는 토큰 목록이다. 훑는
 동안에는 |pstack|이라는 보조 스택에 둔다. 맞추는 동안 |paramStack|이 항목을 잃을 수도 있기 때문이다. 인자를 읽다가
-앞서 펼친 매크로의 본문이 끝나면 그 매개변수들이 |paramStack|에서 치워진다. (스택 |paramStack|에 항목이 늘어날 수는
+앞서 전개한 매크로의 본문이 끝나면 그 매개변수들이 |paramStack|에서 치워진다. (스택 |paramStack|에 항목이 늘어날 수는
 없다는 데 눈여겨보자. 이 스택에 무언가를 넣는 루틴은 |macroCall|뿐이고, |macroCall|은 재귀적이지 않기 때문이다.)
 매개변수는 많아야 아홉 개다.
 
@@ -9861,7 +9861,7 @@ var @!pstack [9]pointer // 매크로에 주어진 인자들
 @ 매개변수를 다 훑으면 그것들을 |paramStack|으로 옮기고, 매크로 본문을 훑개에 먹인다. 다시 말해 |macroCall|은 제어
 시퀀스에 정의된 텍스트를 \TeX의 입력 스택 맨 위에 올려서 |getNext|가 다음에 그것을 읽게 한다.
 
-전역 변수 |curCs|에는 |macroCall|이 시작할 때 펼치고 있는 제어 시퀀스의 |eqtb| 주소가 들어 있다. 이 제어 시퀀스가
+전역 변수 |curCs|에는 |macroCall|이 시작할 때 전개하고 있는 제어 시퀀스의 |eqtb| 주소가 들어 있다. 이 제어 시퀀스가
 \.{\\long}으로 선언되지 않았다면, 곧 |eqType| 필드의 명령 코드가 |longCall|이나 |longOuterCall|이 아니라면, 그
 매개변수에는 제어 시퀀스 \.{\\par}가 들어 있으면 안 된다. 허락되지 않은 \.{\\par}가 나타나면 매크로 호출을 그만두고
 \.{\\par}를 다시 훑는다.
@@ -9891,7 +9891,7 @@ func macroCall() { // 사용자가 정의한 제어 시퀀스를 부른다
 	refCount = curChr
 	r = link(refCount)
 	n = 0
-	if tracingMacros() > 0 @<펼치는 매크로의 텍스트를 보이라@>
+	if tracingMacros() > 0 @<전개하는 매크로의 텍스트를 보이라@>
 	if info(r) != endMatchToken @<매개변수들을 훑고 |link(r)|이 매크로 몸체를 가리키게 하라@>
 	@<매크로 몸체와 그 매개변수들을 훑개에 먹이라@>
 exit:
@@ -10197,8 +10197,8 @@ if s != r {
 	}
 }
 
-@ 매개변수 \.{\\tracingmacros}가 양수이면 펼치는 매크로의 이름과 정의를 `\.{\\a \#1->\#1\#1}'처럼 보여 준다.
-@<펼치는 매크로의...@>=
+@ 매개변수 \.{\\tracingmacros}가 양수이면 전개하는 매크로의 이름과 정의를 `\.{\\a \#1->\#1\#1}'처럼 보여 준다.
+@<전개하는 매크로의...@>=
 {
 	beginDiagnostic()
 	printLn()
@@ -10210,7 +10210,7 @@ if s != r {
 @* 기본 훑기 서브루틴.
 이제 \TeX이 입력에서 어떤 꼴의 패턴을 소화하려고 자주 부르는 프로시저들로 넘어가자. 수, 치수, 글루, 키워드,
 중괄호 같은 것을 읽는 루틴들이다. 대부분은 아주 간단하지만 몇몇은 꽤 정교하다. 거의 모든 루틴이 |getXToken|을
-부르는데, 그 때문에 이 루틴들은 재귀적으로 불릴 수 있다. 수를 읽다가 매크로를 펼쳤는데 그 매크로 안에서 또 수를
+부르는데, 그 때문에 이 루틴들은 재귀적으로 불릴 수 있다. 수를 읽다가 매크로를 전개했는데 그 매크로 안에서 또 수를
 읽어야 할 수도 있기 때문이다.
 @^stomach@>
 @^recursion@>
@@ -10237,7 +10237,7 @@ func scanLeftBrace() { // 반드시 와야 할 |leftBrace|를 읽는다
 	}
 }
 
-@ 공백과 \.{\\relax}를 건너뛰며 펼친 토큰을 읽는다.
+@ 공백과 \.{\\relax}를 건너뛰며 전개한 토큰을 읽는다.
 @<공백도 relax도 호출도...@>=
 for {
 	getXToken()
@@ -10257,7 +10257,7 @@ func scanOptionalEquals() {
 	}
 }
 
-@ 공백을 건너뛰며 펼친 토큰을 읽는다.
+@ 공백을 건너뛰며 전개한 토큰을 읽는다.
 @<공백도 호출도 아닌...@>=
 for {
 	getXToken()
@@ -10272,7 +10272,7 @@ for {
 |"a"-"A"|를 빼서 얻는다. \TeX은 이 루틴을 자기 자신의 정해진 키워드에만 쓰기 때문이다.
 
 맞으면 그 문자들은 사실상 입력에서 지워지고 |true|를 돌려준다. 맞지 않으면 |false|를 돌려주고, 입력은 본질적으로
-그대로 남는다(도중에 어떤 매크로가 펼쳐졌을 수 있다는 것 따위를 빼면). 이렇게 하려고 읽은 토큰들을 |backupHead|
+그대로 남는다(도중에 어떤 매크로가 전개되었을 수 있다는 것 따위를 빼면). 이렇게 하려고 읽은 토큰들을 |backupHead|
 뒤의 목록에 모아 두었다가, 맞지 않으면 통째로 되돌려 놓는다. 이를테면 `\.{\\hskip 3pt pluto}'에서는 `\.{plu}'까지
 맞다가 `\.t'에서 어긋나므로 네 글자가 모두 입력으로 돌아간다.
 @^inner loop@>
@@ -10318,7 +10318,7 @@ func muError() {
 }
 
 @ 다음 루틴 `|scanSomethingInternal|'은 `\.{\\hsize}' 같은 내부 양의 값을 가져오는 데 쓰고, `\.{\\the\\toks0}'나
-`\.{\\the\\baselineskip}' 같은 것을 펼칠 때 `\.{\\the}'를 처리하는 데에도 쓴다. 곧 |scanInt| 프로시저를 살펴볼 텐데,
+`\.{\\the\\baselineskip}' 같은 것을 전개할 때 `\.{\\the}'를 처리하는 데에도 쓴다. 곧 |scanInt| 프로시저를 살펴볼 텐데,
 |scanInt|는 |scanSomethingInternal|을 부른다. 거꾸로 |scanSomethingInternal|도 `\.{\\catcode\char'140\\\$}'나
 `\.{\\fontdimen} \.3 \.{\\ff}' 같은 것을 읽으려고 |scanInt|를 부른다. 두 프로시저가 서로를 부르지만, \GO/에서는 함수를
 쓰기 전에 선언할 필요가 없으므로 문제가 되지 않는다. 다른 프로시저 몇 개는 여기서 선언해 둔다.
@@ -10879,12 +10879,12 @@ for {
 }
 
 @ 알파벳 상수 `\.{\char'140}' 뒤에는 문자 하나나 한 글자짜리 제어 시퀀스가 온다. 이를테면 \.{\char'140\\a}도 \.a의
-코드인 97이다. 매크로가 펼쳐지지 않도록 |getToken|으로 읽는다. 알파벳 문자 상수 뒤의 공백 하나도 무시한다. 그래야
+코드인 97이다. 매크로가 전개되지 않도록 |getToken|으로 읽는다. 알파벳 문자 상수 뒤의 공백 하나도 무시한다. 그래야
 이런 상수가 수 상수처럼 행동한다.
 
 @<알파벳 문자 코드를...@>=
 {
-	getToken() // 매크로 펼치기를 억누른다
+	getToken() // 매크로 전개를 억누른다
 	if curTok < csTokenFlag {
 		curVal = curChr
 		if curCmd <= rightBrace {
@@ -11582,7 +11582,7 @@ func convToks() {
 	insList(link(tempHead))
 }
 
-@ 명령에 따라 인자를 읽는다. 명령 \.{\\number}와 \.{\\romannumeral}은 정수를, \.{\\string}과 \.{\\meaning}은 펼치지 않은
+@ 명령에 따라 인자를 읽는다. 명령 \.{\\number}와 \.{\\romannumeral}은 정수를, \.{\\string}과 \.{\\meaning}은 전개하지 않은
 토큰 하나를, \.{\\fontname}은 글꼴 식별자를 읽는다. 명령 \.{\\jobname}은 인자가 없지만, 작업 이름이 아직 정해지지 않았으면
 이참에 로그 파일을 열어 이름을 정한다.
 @<명령 |c|의 인자를...@>=
@@ -11636,9 +11636,9 @@ case jobNameCode:
 그렇지 않으면 다른 \TeX\ 원시 명령, 곧 \.{\\mark}, \.{\\output}, \.{\\everypar}, \.{\\lowercase}, \.{\\uppercase},
 \.{\\message}, \.{\\errmessage}, \.{\\write}, \.{\\special} 가운데 하나의 토큰 목록을 만든다. 뒤의 경우들에서는
 다음에 왼쪽 중괄호를 훑어야 한다. 이 왼쪽 중괄호는 토큰 목록에 들어가지 않으며, 끝의 짝이 맞는 오른쪽 중괄호도
-마찬가지다. 매개변수 |xpand|가 거짓이면 |getToken|으로 입력을 그대로 베낀다. 참이면 펼칠 수 있는 토큰들을 펼칠
-수 없는 토큰만 남을 때까지 모두 펼친다. 다만 `\.{\\the}'를 펼친 결과는 더 펼치지 않는다. 두 매개변수가 둘 다 참이면,
-곧 \.{\\edef}이면, 펼치기는 매크로 본문(곧 첫 |leftBrace| 문자 뒤의 재료)에만 한다.
+마찬가지다. 매개변수 |xpand|가 거짓이면 |getToken|으로 입력을 그대로 베낀다. 참이면 전개할 수 있는 토큰들을 전개할
+수 없는 토큰만 남을 때까지 모두 전개한다. 다만 `\.{\\the}'를 전개한 결과는 더 전개하지 않는다. 두 매개변수가 둘 다 참이면,
+곧 \.{\\edef}이면, 전개는 매크로 본문(곧 첫 |leftBrace| 문자 뒤의 재료)에만 한다.
 
 함수 |scanToks|가 시작할 때 |curCs|는 ``폭주'' 오류 메시지에 보여 줄 제어 시퀀스의 |eqtb| 주소여야 한다.
 
@@ -11743,7 +11743,7 @@ found:
 @<토큰 목록의 몸체를...@>=
 unbalance = 1
 for {
-	if xpand @<입력의 다음 부분을 펼치라@>@/ else {
+	if xpand @<입력의 다음 부분을 전개하라@>@/ else {
 		getToken()
 	}
 	if curTok < rightBraceLimit {
@@ -11761,8 +11761,8 @@ for {
 	storeNewToken(&p, &q, curTok)
 }
 
-@ 명령 \.{\\edef}나 \.{\\xdef}처럼 펼치며 읽을 때다. 여기서는 |theToks|가 만든 토큰 목록 전체를 더 펼치지 않고 끼워 넣는다.
-그래서 `\.{\\edef\\a\{\\the\\toks0\}}'에서 \.{\\toks0} 안의 매크로는 펼쳐지지 않는다.
+@ 명령 \.{\\edef}나 \.{\\xdef}처럼 전개하며 읽을 때다. 여기서는 |theToks|가 만든 토큰 목록 전체를 더 전개하지 않고 끼워 넣는다.
+그래서 `\.{\\edef\\a\{\\the\\toks0\}}'에서 \.{\\toks0} 안의 매크로는 전개되지 않는다.
 
 @<입력의 다음 부분을...@>=
 {
@@ -11958,9 +11958,9 @@ endFileReading()
 }
 
 @* 조건문 처리.
-이제 \TeX이 여러 가지 \.{\\if} 명령을 어떻게 다루는지 살펴보자. 조건문은 펼치기의 일부다. 명령 \.{\\if...}를 만나면
+이제 \TeX이 여러 가지 \.{\\if} 명령을 어떻게 다루는지 살펴보자. 조건문은 전개의 일부다. 명령 \.{\\if...}를 만나면
 조건을 계산하고, 참이면 그대로 읽어 나가다가 \.{\\else}에서 \.{\\fi}까지를 건너뛰고, 거짓이면 \.{\\else}나 \.{\\fi}까지를
-건너뛴 다음 읽어 나간다. 건너뛰는 텍스트는 펼치지 않고 훑기만 한다.
+건너뛴 다음 읽어 나간다. 건너뛰는 텍스트는 전개하지 않고 훑기만 한다.
 
 @<\TeX의 원시 명령을...@>=
 primitive("if", ifTest, ifCharCode)
@@ -12104,7 +12104,7 @@ var @!skipLine int32 // 여기서 건너뛰기를 시작했다
 @ 다음은 $\.{\\if}\ldots\.{\\fi}$ 중첩의 현재 수준에서 \.{\\or}나 \.{\\else}나 \.{\\fi}에 이를 때까지 텍스트를 무시하는
 프로시저다. 안쪽에 \.{\\if...}가 나오면 수준 |l|을 하나 올리고, \.{\\fi}가 나오면 하나 내린다. 그래서 안쪽 조건문의
 \.{\\else}에 속지 않는다. 이 프로시저가 일을 마치면 |curChr|는 찾은 토큰을 나타내지만, |curTok|은 정하지 않는다(그래야
-프로시저가 더 빨리 돈다). 펼치지 않고 |getNext|로만 읽는다는 데 눈여겨보자.
+프로시저가 더 빨리 돈다). 전개하지 않고 |getNext|로만 읽는다는 데 눈여겨보자.
 
 @<함수들@>=
 func passText() {
@@ -12133,7 +12133,7 @@ done:
 
 @ 새 \.{\\if}를 처리하기 시작할 때 |ifLimit=ifCode|로 놓는다. 그러면 현재 \.{\\if}의 조건을 다 계산하기 전에 \.{\\or}나
 \.{\\else}나 \.{\\fi}가 나올 경우 \.{\\relax}가 끼워 넣어진다. 이를테면 `\.{\\ifvoid1\\else...\\fi}' 같은 것은, 그러지
-않으면 `\.1' 뒤에 무언가가 더 와야 할 것이다. 수를 읽던 |scanInt|가 \.{\\else}를 펼쳐 버리기 때문이다.
+않으면 `\.1' 뒤에 무언가가 더 와야 할 것이다. 수를 읽던 |scanInt|가 \.{\\else}를 전개해 버리기 때문이다.
 
 @<조건 스택에 쌓으라@>=
 p = getNode(ifNodeSize)
@@ -12211,7 +12211,7 @@ commonEnding:
 	}
 }
 
-@ `\.{\\if\\iftrue abc\\else d\\fi}' 같은 것을 보자. 명령 \.{\\if}는 \.{\\iftrue}를 펼친 뒤 \.a와 \.b를 견주므로 거짓이다. 그런데
+@ `\.{\\if\\iftrue abc\\else d\\fi}' 같은 것을 보자. 명령 \.{\\if}는 \.{\\iftrue}를 전개한 뒤 \.a와 \.b를 견주므로 거짓이다. 그런데
 그 뒤에 처음 만나는 \.{\\else}는 \.{\\iftrue}의 것이지, 우리가 찾는 \.{\\if}의 \.{\\else}가 아니다. 그래서 다음의 기묘한
 논리가 필요하다. 건너뛰다가 만난 \.{\\else}나 \.{\\fi}가 우리 조건문의 것인지는 |condPtr|가 처음 값으로 돌아와 있는지
 보고 가린다.
@@ -12317,7 +12317,7 @@ if thisIf == ifVoidCode {
 	b = (typ(p) == vlistNode)
 }
 
-@ 명령 \.{\\if}와 \.{\\ifcat}은 펼친 토큰 둘을 읽어 문자 코드나 catcode를 견준다. 문자가 아닌 토큰은 문자 코드 256, 범주
+@ 명령 \.{\\if}와 \.{\\ifcat}은 전개한 토큰 둘을 읽어 문자 코드나 catcode를 견준다. 문자가 아닌 토큰은 문자 코드 256, 범주
 |relax|인 것으로 본다. 명령 \.{\\if\\noexpand}나 \.{\\ifcat\\noexpand} 뒤에서 능동 문자는 범주 13으로 다룬다. 여기서는
 모든 제어 시퀀스 가운데 능동 문자의 토큰이 가장 작다는 사실을 써먹는다.
 
@@ -12341,7 +12341,7 @@ if thisIf == ifCharCode {
 	b = (m == curCmd)
 }
 
-@ 펼친 토큰을 하나 읽되, \.{\\noexpand}로 펼치지 않기로 한 능동 문자이면 그 능동 문자 자체로 되돌린다.
+@ 전개한 토큰을 하나 읽되, \.{\\noexpand}로 전개하지 않기로 한 능동 문자이면 그 능동 문자 자체로 되돌린다.
 @<정의@>=
 func getXTokenOrActiveChar() {
 	getXToken()
@@ -12353,7 +12353,7 @@ func getXTokenOrActiveChar() {
 	}
 }
 
-@ 명령 `\.{\\ifx}'는 펼치지 않은 토큰 둘을 견준다. 둘 다 매크로이면 그 정의의 텍스트까지 견주고, 아니면 명령 코드와
+@ 명령 `\.{\\ifx}'는 전개하지 않은 토큰 둘을 견준다. 둘 다 매크로이면 그 정의의 텍스트까지 견주고, 아니면 명령 코드와
 수정자를 견준다. 그러니 두 매크로의 텍스트가 같더라도 하나는 \ID{long}이나 \ID{outer}이고 다른 하나는 그렇지 않으면
 다르다고 판정한다는 데 눈여겨보자. 명령 코드가 다르기 때문이다.
 
@@ -12376,7 +12376,7 @@ if curCmd != p {
 scannerStatus = saveScannerStatus
 
 @ 또 `\.{\\ifx}'는 다음과 같은 예에서 매크로 \.{\\a}와 \.{\\b}가 다르다고 판정한다는 데 눈여겨보자. 텍스트를 토큰 단위로
-견줄 뿐, 그 안의 매크로를 펼쳐 보지는 않기 때문이다.
+견줄 뿐, 그 안의 매크로를 전개해 보지는 않기 때문이다.
 $$\vbox{\halign{\.{#}\hfil&\qquad\.{#}\hfil\cr
   {}\\def\\a\{\\c\}&
   {}\\def\\c\{\}\cr
@@ -12430,7 +12430,7 @@ changeIfLimit(orCode, saveCondPtr)
 return // \.{\\or}나 \.{\\else}나 \.{\\fi}를 기다린다
 
 @ 조건문의 처리는 다음 코드를 빼면 끝났다. 이 코드는 실은 |expand|의 일부인데, \.{\\or}나 \.{\\else}나 \.{\\fi}를 훑었을
-때 실행한다. 이 명령을 펼칠 수 있다는 것은 조건이 참이었던 갈래를 다 읽었다는 뜻이다. 그러니 \.{\\fi}이면 그 수준을
+때 실행한다. 이 명령을 전개할 수 있다는 것은 조건이 참이었던 갈래를 다 읽었다는 뜻이다. 그러니 \.{\\fi}이면 그 수준을
 끝내고, \.{\\else}나 \.{\\or}이면 \.{\\fi}까지 건너뛴다. 조건을 아직 계산하는 중이었으면 \.{\\relax}를 끼워 넣는다.
 
 @<현재 조건문을 끝내고...@>=
@@ -12799,7 +12799,7 @@ func wMakeNameString(f *wordFile) strNumber {
 
 @ 이제 \TeX이 시스템과 상관없는 방식으로 파일 이름을 다루는 ``구동'' 루틴들을 살펴보자. 먼저 |getXToken|으로 토큰을
 읽으면서 입력에서 파일 이름을 찾는 프로시저가 온다. 앞의 공백은 건너뛰고, 문자가 아닌 토큰이나 공백이 나오면
-이름이 끝난다. 펼치며 읽으므로 \.{\\input\\jobname.aux} 같은 것도 된다.
+이름이 끝난다. 전개하며 읽으므로 \.{\\input\\jobname.aux} 같은 것도 된다.
 
 @<함수들@>=
 func scanFileName() {
@@ -18230,7 +18230,7 @@ if penalties && link(q) != null && pen < infPenalty {
 
 @* 정렬.
 원시 명령 \.{\\halign}과 \.{\\valign}이 제대로 돌아간다면 그것은 일종의 기적이다. 이 명령들은 \TeX의 아주 많은 제어 구조를
-가로지르기 때문이다. 정렬을 처리하는 동안에는 훑개와 매크로 펼치기와 의미 둥지와 상자 꾸리기가 모두 얽혀 돌아간다.
+가로지르기 때문이다. 정렬을 처리하는 동안에는 훑개와 매크로 전개와 의미 둥지와 상자 꾸리기가 모두 얽혀 돌아간다.
 
 그러니 이 대목은 처음 읽는 이가 이 프로그램을 읽기 시작하기에 좋은 곳은 아니다. 다른 것을 모두 먼저 익히는 편이 낫다.
 
@@ -18252,10 +18252,10 @@ $$\vbox{\halign{\.{#}\hfil\cr
 (0) `\.{\\halign to 300pt\{}'를 읽으면 루틴 |scanSpec|이 300pt라는 치수를 |saveStack|에 넣고, 그 위에 |alignGroup| 코드를 넣는다.
 그래야 짝이 맞는 `\.\}'를 찾았을 때 정렬을 마무리할 수 있다.
 
-(1) 다음으로 서문을 읽는다. 서문 안의 매크로는 tabskip 지정의 일부가 아니면 펼치지 않는다. 이를테면 위의 서문에서 \.{u2}가
+(1) 다음으로 서문을 읽는다. 서문 안의 매크로는 tabskip 지정의 일부가 아니면 전개하지 않는다. 이를테면 위의 서문에서 \.{u2}가
 @^preamble@>
-매크로였다면 펼쳐졌을 것이다. \TeX이 tabskip 글루의 일부로 `\.{minus...}'가 오는지 내다보아야 하기 때문이다. 사용자의 서문을
-바탕으로 ``서문 목록''을 만든다. 우리 보기에서 이 목록에는 다음 일곱 항목이 들어간다.
+매크로였다면 전개되었을 것이다. \TeX이 tabskip 글루의 일부로 `\.{minus...}'가 오는지 내다보아야 하기 때문이다. 사용자의 서문을
+바탕으로 ``서문 목록''을 만든다. 우리 보기에서는 다음 일곱 항목이 들어간다.
 $$\vbox{\halign{\.{#}\hfil\qquad&(#)\hfil\cr
 {}\\glue 2pt plus 3pt&1열 앞의 tabskip\cr
 {}\\alignrecord, width $-\infty$&1열의 서문 정보\cr
@@ -18549,8 +18549,8 @@ case carRet:
 		printEsc("crcr")
 	}
 
-@ 서문은 그대로 베낀다. 다만 \.{\\tabskip}은 tabskip 글루를 바꾸므로 그 값을 읽으면서 바로 뒤의 매크로를 펼칠 수도 있다. 명령
-\.{\\span}이 나와도 그 뒤의 토큰이 한 번 펼쳐진다.
+@ 서문은 그대로 베낀다. 다만 \.{\\tabskip}은 tabskip 글루를 바꾸므로 그 값을 읽으면서 바로 뒤의 매크로를 전개할 수도 있다. 명령
+\.{\\span}이 나와도 그 뒤의 토큰이 한 번 전개된다.
 
 서문에 `\.{\\global\\tabskip}'이 들어 있으면, `\.{\\global}' 토큰은 서문에 남고 `\.{\\tabskip}'은 새 tabskip 글루를 (지역적으로)
 정의한다는 데 주의하자.
@@ -18560,7 +18560,7 @@ func getPreambleToken() {
 restart:
 	getToken()
 	for curChr == spanCode && curCmd == tabMark {
-		getToken() // 이 토큰은 한 번 펼쳐진다
+		getToken() // 이 토큰은 한 번 전개된다
 		if curCmd > maxCommand {
 			expand(); getToken()
 		}
@@ -23771,7 +23771,7 @@ if ligStack == null {
 }
 goto mainLigLoop
 
-@ 다음 문자를 내다본다. 명령 \.{\\char}의 결과도 합자나 커닝에 참여할 수 있으므로 그것도 내다보아야 한다. 매크로는 펼쳐 보되, 다음
+@ 다음 문자를 내다본다. 명령 \.{\\char}의 결과도 합자나 커닝에 참여할 수 있으므로 그것도 내다보아야 한다. 매크로는 전개해 보되, 다음
 토큰이 \.{\\noboundary}이면 오른쪽 경계를 없앤다. 문자가 아닌 것이 오면 낱말이 끝난 것이다.
 
 @<다른 문자를 내다보거나...@>=
@@ -23779,7 +23779,7 @@ getNext() // 속도를 위해 |curCmd|와 |curChr|만 정한다
 if curCmd == letter || curCmd == otherChar || curCmd == charGiven {
 	goto mainLoopLookahead1
 }
-xToken() // 이제 펼치고 |curCmd|, |curChr|, |curTok|를 정한다
+xToken() // 이제 전개하고 |curCmd|, |curChr|, |curTok|를 정한다
 if curCmd == letter || curCmd == otherChar || curCmd == charGiven {
 	goto mainLoopLookahead1
 }
@@ -26414,7 +26414,7 @@ if g2 > 0 {
 목록이나 수식 목록을 바꾸지 않는다. 바꾸는 것은 매개변수의 값이나 제어 시퀀스의 뜻이다.
 
 표 |eqtb|의 값을 대입할 때는 전역으로 할 수도, 지역으로 할 수도 있다. 게다가 제어 시퀀스를 `\.{\\long}'이나 `\.{\\outer}'로 정의할 수도
-있고, 정의를 펼칠 수도 펼치지 않을 수도 있다. 접두어 `\.{\\global}', `\.{\\long}', `\.{\\outer}'는 어떤 차례로든 나타날 수 있다. 그래서
+있고, 정의를 전개할 수도 전개하지 않을 수도 있다. 접두어 `\.{\\global}', `\.{\\long}', `\.{\\outer}'는 어떤 차례로든 나타날 수 있다. 그래서
 접두어마다 2의 거듭제곱인 코드를 주어, 나온 접두어들의 코드를 더하기만 하면 그 합집합을 나타낼 수 있게 했다. (언어에 집합 형이 있다면
 그것을 써도 되었을 것이다.)
 
@@ -26504,7 +26504,7 @@ func prefixedCommand() {
 	var k fontIndex // |fontInfo|의 첨자
 	var p, q pointer // 잠깐 쓰는 변수
 	var n int32 // 마찬가지
-	var e bool // 정의를 펼쳐야 하는가? 또는 \.{\\let}을 하지 않았는가?
+	var e bool // 정의를 전개해야 하는가? 또는 \.{\\let}을 하지 않았는가?
 	a = 0
 	for curCmd == prefix {
 		if !odd(a / curChr) {
@@ -26611,7 +26611,7 @@ setText(frozenProtection, str("inaccessible"))
 @<대입들@>=
 case setFont: define(a, curFontLoc, data, curChr)
 
-@ 명령 |def|를 훑었을 때 |curChr|가 홀수이면 정의는 전역이어야 하고, |curChr>=2|이면 정의를 펼쳐야 한다. 곧 \.{\\gdef}는 1,
+@ 명령 |def|를 훑었을 때 |curChr|가 홀수이면 정의는 전역이어야 하고, |curChr>=2|이면 정의를 전개해야 한다. 곧 \.{\\gdef}는 1,
 \.{\\edef}는 2, \.{\\xdef}는 3이다. 접두어 \.{\\long}과 \.{\\outer}의 코드 |a%4|를 |call|에 더하면 매크로의 명령 코드가 된다.
 
 @<대입들@>=
@@ -26712,7 +26712,7 @@ case charGiven: printEsc("char"); printHex(chrCode)
 case mathGiven: printEsc("mathchar"); printHex(chrCode)
 
 @ 정의할 제어 시퀀스 |p|를 잠깐 |relax|로 정의해 둔다. 그러면 정의를 훑는 동안 |p|가 나타나도 ``정의되지 않은 제어 시퀀스'' 오류를
-내거나 이전 뜻을 펼치지 않고, 그냥 훑기를 멈춘다. 그래서 이를테면 `\.{\\chardef\\foo=123\\foo}'라고 써도 된다.
+내거나 이전 뜻을 전개하지 않고, 그냥 훑기를 멈춘다. 그래서 이를테면 `\.{\\chardef\\foo=123\\foo}'라고 써도 된다.
 
 @<대입들@>=
 case shorthandDef:
@@ -28950,8 +28950,8 @@ newWriteWhatsit(openNodeSize)
 scanOptionalEquals(); scanFileName()
 setOpenName(tail, curName); setOpenArea(tail, curArea); setOpenExt(tail, curExt)
 
-@ 명령 `\.{\\write 12\{...\}}'가 나타나면 토큰 목록 `\.{\{...\}}'를 매크로를 펼치지 않고 훑는다. 매크로는 나중에 이 토큰 목록을 다시
-훑을 때 펼친다. 그래야 쪽 번호처럼 쪽을 내보낼 때에야 정해지는 값을 쓸 수 있다.
+@ 명령 `\.{\\write 12\{...\}}'가 나타나면 토큰 목록 `\.{\{...\}}'를 매크로를 전개하지 않고 훑는다. 매크로는 나중에 이 토큰 목록을 다시
+훑을 때 전개한다. 그래야 쪽 번호처럼 쪽을 내보낼 때에야 정해지는 값을 쓸 수 있다.
 
 @<\.{\\write}를 구현하라@>=
 k = curCs; newWriteWhatsit(writeNodeSize)
@@ -28961,7 +28961,7 @@ curCs = k; p = scanToks(false, false); setWriteTokens(tail, defRef)
 @<\.{\\closeout}을 구현하라@>=
 newWriteWhatsit(writeNodeSize); setWriteTokens(tail, null)
 
-@ 명령 `\.{\\special\{...\}}'가 나타나면 \.{\\xdef}와 \.{\\mark}에서처럼 토큰 목록의 매크로를 곧바로 펼친다.
+@ 명령 `\.{\\special\{...\}}'가 나타나면 \.{\\xdef}와 \.{\\mark}에서처럼 토큰 목록의 매크로를 곧바로 전개한다.
 
 @<\.{\\special}을 구현하라@>=
 newWhatsit(specialNode, writeNodeSize); setWriteStream(tail, null)
@@ -29098,7 +29098,7 @@ func specialOut(p pointer) {
 	poolPtr = strStart[strPtr] // 문자열을 지운다
 }
 
-@ 토큰 목록을 쓰려면 그것을 \TeX의 훑개에 통과시켜 매크로와 \.{\\the}와 \.{\\number} 따위를 펼쳐야 한다. 그런데 그러다 보면 구분된
+@ 토큰 목록을 쓰려면 그것을 \TeX의 훑개에 통과시켜 매크로와 \.{\\the}와 \.{\\number} 따위를 전개해야 한다. 그런데 그러다 보면 구분된
 매크로 매개변수가 짝을 찾지 못해 폭주가 일어날 수 있다. 지금은 \.{\\shipout} 명령 한가운데에서 \TeX의 훑개를 부르는 것이니, 폭주가
 일어나면 몹시 헷갈릴 것이다. 그래서 토큰 목록 바로 뒤에 가짜 제어 시퀀스를 ``마개''로 놓는다. 이 제어 시퀀스는 일부러 \.{\\outer}로
 정의해 둔다.
@@ -29108,11 +29108,11 @@ func specialOut(p pointer) {
 setText(endWrite, str("endwrite")); setEqLevel(endWrite, levelOne)
 setEqType(endWrite, outerCall); setEquiv(endWrite, null)
 
-@ 프로시저 |writeOut|은 토큰 목록을 펼친 다음 해당 스트림에 쓴다. 파일이 열려 있지 않으면 터미널과 로그 파일에 쓴다. 다만 스트림
+@ 프로시저 |writeOut|은 토큰 목록을 전개한 다음 해당 스트림에 쓴다. 파일이 열려 있지 않으면 터미널과 로그 파일에 쓴다. 다만 스트림
 번호가 음수이면 로그 파일에만 쓴다.
 @<|hlistOut|과 |vlistOut|에 필요한...@>=
 func writeOut(p pointer) {
-	@<토큰 목록의 매크로를 펼치고 |link(defRef)|가 그 결과를 가리키게 하라@>
+	@<토큰 목록의 매크로를 전개하고 |link(defRef)|가 그 결과를 가리키게 하라@>
 	oldSetting := selector // 찍기 |selector|를 담아 둔다; |0 .. maxSelector|
 	j := writeStream(p) // 쓰기 스트림 번호
 	if writeOpen[j] {
@@ -29139,7 +29139,7 @@ const @!endWriteToken = csTokenFlag + endWrite
 훑는다. 이때 |mode=0|으로 해 둔다. 그러면 \.{\\prevdepth}나 \.{\\spacefactor} 같은 것을 쓸 수 없어서, 쪽을 내보내는 도중에 엉뚱한 목록을
 들여다보는 일이 없다.
 
-@<토큰 목록의 매크로를 펼치고...@>=
+@<토큰 목록의 매크로를 전개하고...@>=
 q := getAvail() // 목록을 다루는 임시 변수
 setInfo(q, rightBraceToken+'}')
 r := getAvail(); setLink(q, r); setInfo(r, endWriteToken); insList(q)
@@ -29148,7 +29148,7 @@ q = getAvail(); setInfo(q, leftBraceToken+'{'); insList(q)
 oldMode := mode // 저장된 |mode|
 mode = 0
 // \.{\\prevdepth}, \.{\\spacefactor}, \.{\\lastskip}, \.{\\prevgraf}를 끈다
-curCs = writeLoc; q = scanToks(false, true) // 매크로 따위를 펼친다
+curCs = writeLoc; q = scanToks(false, true) // 매크로 따위를 전개한다
 getToken()
 if curTok != endWriteToken @<균형이 맞지 않는 쓰기 명령에서 회복하라@>
 mode = oldMode
