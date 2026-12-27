@@ -103,7 +103,7 @@ Back up an outer control sequence so that it can be reread	바깥 제어 시퀀�
 Tell the user what has run away and try to recover	무엇이 폭주했는지 사용자에게 알리고 회복해 보라
 Print either `\.{definition}' or `\.{use}' or `\.{preamble}' or `\.{text}', and insert tokens that should lead to recovery	`\.{definition}'이나 `\.{use}'나 `\.{preamble}'이나 `\.{text}'를 찍고, 회복으로 이끌 토큰들을 끼워 넣으라
 Input from external file, |goto restart| if no input found	바깥 파일에서 입력하고, 입력이 없으면 |goto restart|
-Input from token list, |goto restart| if end of list or if a parameter needs to be expanded	토큰 목록에서 입력하고, 목록이 끝났거나 매개변수를 펼쳐야 하면 |goto restart|
+Input from token list, |goto restart| if end of list or if a parameter needs to be expanded	토큰 목록에서 입력하고, 목록이 끝났거나 매개변수를 전개해야 하면 |goto restart|
 If an alignment entry has just ended, take appropriate action	정렬 항목이 방금 끝났으면 알맞은 조치를 하라
 Insert the \(v)\<v_j> template and |goto restart|	\<v_j> 틀을 끼워 넣고 |goto restart|
 Change state if necessary, and |goto scanNext| if the current character should be ignored, or |goto reswitch| if the current character changes to another	필요하면 상태를 바꾸고, 무시할 문자면 |goto scanNext|, 다른 문자로 바뀌면 |goto reswitch|
@@ -111,7 +111,7 @@ Move to next line of file, or |goto restart| if there is no next line, or |retur
 Cases where character is ignored	문자를 무시하는 경우들
 Scan a control sequence and set |state:=skip_blanks| or |mid_line|	제어 시퀀스를 훑고 |state=skipBlanks|나 |midLine|으로 놓으라
 Process an active-character control sequence and set |state:=mid_line|	능동 문자 제어 시퀀스를 처리하고 |state=midLine|으로 놓으라
-If this |sup_mark| starts an expanded character like~\.{\^\^A} or~\.{\^\^df}, then |goto reswitch|, otherwise set |state:=mid_line|	이 |supMark|가 \.{\^\^A}나 \.{\^\^df} 같은 펼친 문자를 시작하면 |goto reswitch|, 아니면 |state=midLine|
+If this |sup_mark| starts an expanded character like~\.{\^\^A} or~\.{\^\^df}, then |goto reswitch|, otherwise set |state:=mid_line|	이 |supMark|가 \.{\^\^A}나 \.{\^\^df} 같은 전개된 문자를 시작하면 |goto reswitch|, 아니면 |state=midLine|
 Decry the invalid character and |goto restart|	잘못된 문자를 꾸짖고 |goto restart|
 Handle situations involving spaces, braces, changes of state	공백, 중괄호, 상태 변화가 얽힌 상황을 다루라
 Enter |skip_blanks| state, emit a space	|skipBlanks| 상태에 들어가고 공백을 내보내라
@@ -119,24 +119,24 @@ Finish line, emit a space	줄을 끝내고 공백을 내보내라
 Finish line, |goto scanNext|	줄을 끝내고 |goto scanNext|
 Finish line, emit a \.{\\par}	줄을 끝내고 \.{\\par}를 내보내라
 Scan ahead in the buffer until finding a nonletter; ...	버퍼에서 글자가 아닌 것을 찾을 때까지 앞서 훑으라
-If an expanded code is present, reduce it and |goto start_cs|	펼친 코드가 있으면 줄이고 |goto startCs|
-Get the next token, suppressing expansion	펼치기를 억누르고 다음 토큰을 얻으라
+If an expanded code is present, reduce it and |goto start_cs|	전개된 코드가 있으면 줄이고 |goto startCs|
+Get the next token, suppressing expansion	전개를 억누르고 다음 토큰을 얻으라
 Insert macro parameter and |goto restart|	매크로 매개변수를 끼워 넣고 |goto restart|
 Read next line of file into |buffer|, or |goto restart| if the file has ended	파일의 다음 줄을 |buffer|에 읽거나, 파일이 끝났으면 |goto restart|
 Declare the procedure called |macro_call|	|macroCall|이라는 프로시저를 선언하라
 Declare the procedure called |insert_relax|	|insertRelax|라는 프로시저를 선언하라
-Expand a nonmacro	매크로가 아닌 것을 펼치라
+Expand a nonmacro	매크로가 아닌 것을 전개하라
 Insert a token containing |frozen_endv|	|frozenEndv|를 담은 토큰을 끼워 넣으라
 Insert the \(a)appropriate mark text into the scanner	알맞은 표시 텍스트를 훑개에 끼워 넣으라
-Expand the token after the next token	다음 토큰 뒤의 토큰을 펼치라
-Suppress expansion of the next token	다음 토큰의 펼치기를 억누르라
+Expand the token after the next token	다음 토큰 뒤의 토큰을 전개하라
+Suppress expansion of the next token	다음 토큰의 전개를 억누르라
 Manufacture a control sequence name	제어 시퀀스 이름을 만들어 내라
 Terminate the current conditional and skip to \.{\\fi}	현재 조건문을 끝내고 \.{\\fi}까지 건너뛰라
 Initiate or terminate input from a file	파일에서 입력을 시작하거나 끝내라
 Complain about an undefined macro	정의되지 않은 매크로를 불평하라
 Complain about missing \.{\\endcsname}	\.{\\endcsname}이 빠졌다고 불평하라
 Look up the characters of list |r| in the hash table, and set |cur_cs|	목록 |r|의 문자들을 해시 테이블에서 찾아 |curCs|를 정하라
-Show the text of the macro being expanded	펼치는 매크로의 텍스트를 보이라
+Show the text of the macro being expanded	전개하는 매크로의 텍스트를 보이라
 Scan the parameters and make |link(r)| point to the macro body; but |return| if an illegal \.{\\par} is detected	매개변수들을 훑고 |link(r)|이 매크로 몸체를 가리키게 하라
 Feed the macro body and its parameters to the scanner	매크로 몸체와 그 매개변수들을 훑개에 먹이라
 Scan a parameter until its delimiter string has been found; or, if |s=null|, simply scan the delimiter string	구분 문자열을 찾을 때까지 매개변수 하나를 훑으라
@@ -196,7 +196,7 @@ Scan and build the parameter part of the macro definition	매크로 정의의 �
 Scan and build the body of the token list; |goto found| when finished	토큰 목록의 몸체를 훑어 만들고, 끝나면 |goto found|
 Express shock at the missing left brace; |goto found|	왼쪽 중괄호가 빠졌다고 놀라고 |goto found|
 If the next character is a parameter number, make |cur_tok| a |match| token; ...	|match| 토큰을 만들거나, \.{\#\{}면 |goto done|
-Expand the next part of the input	입력의 다음 부분을 펼치라
+Expand the next part of the input	입력의 다음 부분을 전개하라
 Look for parameter number or \.{\#\#}	매개변수 번호나 \.{\#\#}를 찾으라
 Input and store tokens from the next line of the file	파일의 다음 줄에서 토큰들을 입력해서 저장하라
 Input for \.{\\read} from the terminal	터미널에서 \.{\\read}를 위한 입력을 하라
@@ -651,7 +651,7 @@ Implement \.{\\closeout}	\.{\\closeout}을 구현하라
 Implement \.{\\special}	\.{\\special}을 구현하라
 Implement \.{\\immediate}	\.{\\immediate}를 구현하라
 Implement \.{\\setlanguage}	\.{\\setlanguage}를 구현하라
-Expand macros in the token list and make |link(def_ref)| point to the result	토큰 목록의 매크로를 펼치고 |link(defRef)|가 그 결과를 가리키게 하라
+Expand macros in the token list and make |link(def_ref)| point to the result	토큰 목록의 매크로를 전개하고 |link(defRef)|가 그 결과를 가리키게 하라
 Recover from an unbalanced write command	균형이 맞지 않는 쓰기 명령에서 회복하라
 Do some work that has been queued up for \.{\\write}	\.{\\write}를 위해 미루어 둔 일을 하라
 (added) terminate last terminal line	터미널의 마지막 줄을 끝내고 출력 버퍼를 비우라
