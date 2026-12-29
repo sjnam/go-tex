@@ -39,10 +39,10 @@ Makefile은 충실한 판의 tex.go와 섞이지 않도록 build/native/에서 �
 있으므로, 알고리즘의 줄기는 그대로 드러난다. 무엇을 덧대든 조판 결과는 한 바이트도 달라지지 않는다.
 @z
 
-@x [1.1] l.122
-\saveimageresource height 1.5in {texlion.pdf}\useimageresource\lastsavedimageresourceindex
+@x [1.1] l.120
+@^TeXbook@>
 @y
-\saveimageresource height 1.5in {texlion.pdf}\useimageresource\lastsavedimageresourceindex
+@^TeXbook@>
 
 @ \seclabel{go-native}이 판은 실험이다. 원본 \.{tex.web}은 이식성을 무엇보다 앞세워,
 어느 언어로든 쉽게 옮길 수 있도록 웬만한 고급 언어에 다 있는 기능만 썼다. 이 번역도 처음에는 그
@@ -135,7 +135,7 @@ plain \TeX\ 입력을 원본을 충실히 옮긴 판의 \TeX과 이 판의 \TeX�
 한 바이트도 다르지 않으며, 시험할 때는 통계 셋을 가리고 지름길을 끈 채로 견준다.
 @z
 
-@x [1.3] l.180
+@x [1.3] l.178
 아래의 \TeX\ 프로그램은 \GO/의 훌륭한 기능을 다 쓰지는 않는다. 웬만한 고급 언어에 다 있는
 기능만 쓰려고 애썼으므로, 코드의 대부분을 다른 언어로 기계적으로 옮길 수 있다. 이를테면
 메서드와 맵은 아예 쓰지 않았다. 슬라이스와 인터페이스(|any|)도 운영체제와 주고받는 곳과
@@ -149,14 +149,14 @@ plain \TeX\ 입력을 원본을 충실히 옮긴 판의 \TeX과 이 판의 \TeX�
 모두 크기가 정해진 배열 몇 개에 들어 있고,
 @z
 
-@x [1.4] l.222
+@x [1.4] l.220
 	"bufio"
 @y
 	"bufio"
 	"bytes"
 @z
 
-@x [1.4] l.231
+@x [1.4] l.229
 	"strings"
 @y
 	"runtime"
@@ -166,31 +166,31 @@ plain \TeX\ 입력을 원본을 충실히 옮긴 판의 \TeX과 이 판의 \TeX�
 	"unsafe"
 @z
 
-@x [2.27] l.648
+@x [2.27] l.646
 이 번역은 그 너그러운 쪽을 골랐다(2026년 11월 14일). 처음에는 원본대로 공백을 넣었는데, 그러면 입력 파일의 제어 문자와
 @y
 이 판은 그 너그러운 쪽을 골랐다(2026년 11월 14일). 처음에는 원본대로 공백을 넣었는데, 그러면 입력 파일의 제어 문자와
 @z
 
-@x [2.27] l.652
+@x [2.27] l.650
 같은 꼴로 바꾸는 것은 |xchr|와 상관없는 일이어서, 터미널과 로그 파일에 찍히는 것은 달라지지 않는다.
 @y
 같은 꼴로 바꾸는 것은 |xchr|와 상관없는 일이어서(\secref{print-char} 근처), 터미널과 로그 파일에 찍히는 것은 달라지지 않는다.
 @z
 
-@x [3.31] l.750
+@x [3.31] l.748
 이진 파일을 입력용으로 열 때는 첫 원소를 미리 읽어 |buf|에 넣어 둔다. 워드 파일의 형
 @y
 텍스트 파일을 출력용으로 열면 64킬로바이트짜리 쓰기 버퍼를 둔다. 로그 파일처럼 많이 쓰는 파일은 버퍼가 클수록 시스템 호출이 준다. 워드 파일의 형
 @z
 
-@x [3.31] l.764
+@x [3.31] l.762
 	*f = alphaFile{f: file, w: bufio.NewWriter(file)}
 @y
 	*f = alphaFile{f: file, w: bufio.NewWriterSize(file, 1<<16)}
 @z
 
-@x [3.31] l.766
+@x [3.31] l.764
 }
 
 @y
@@ -201,7 +201,7 @@ plain \TeX\ 입력을 원본을 충실히 옮긴 판의 \TeX과 이 판의 \TeX�
 @<함수들@>=
 @z
 
-@x [3.33] l.808
+@x [3.33] l.806
 배포판의 \.{kpsewhich} 명령에게 물어본다. 다만 포맷 파일은 구현마다 형식이 달라 다른 \TeX의
 것을 읽을 수 없으므로 \.{kpsewhich}에게 묻지 않는다. 끝내 찾지 못하면 머리말을 뗀 이름을
 돌려주므로, 그런 파일이 현재 디렉터리에 있으면 그것이 열린다.
@@ -233,7 +233,7 @@ plain \TeX\ 입력을 원본을 충실히 옮긴 판의 \TeX과 이 판의 \TeX�
 \.{kpsewhich}와 똑같은 파일을 고르게 된다.
 @z
 
-@x [3.33] l.824
+@x [3.33] l.822
 	for _, a := range [...]struct{ area, env string }{
 		{"TeXinputs:", "TEXINPUTS"}, {"TeXfonts:", "TEXFONTS"},
 		{"TeXformats:", "TEXFORMATS"}} {
@@ -243,7 +243,7 @@ plain \TeX\ 입력을 원본을 충실히 옮긴 판의 \TeX과 이 판의 \TeX�
 		{"TeXformats:", "TEXFORMATS", ""}} {
 @z
 
-@x [3.33] l.836
+@x [3.33] l.834
 			if a.env == "TEXFONTS" {
 				@<글꼴 디렉터리들을 훑어 표 |tfmFiles|를 아직 안 만들었으면 만들라@>
 				if p, ok := tfmFiles[nm]; ok {
@@ -256,7 +256,7 @@ plain \TeX\ 입력을 원본을 충실히 옮긴 판의 \TeX과 이 판의 \TeX�
 				@<색인에서 |nm|을 찾아 하나로 정해지면 그 경로를 돌려주라@>
 @z
 
-@x [3.34] l.855
+@x [3.34] l.853
 @ 글꼴 디렉터리의 목록은 \.{kpsewhich -show-path=tfm}이 쌍점으로 나누어 알려 준다. 끝이
 `\.{//}'인 디렉터리는 그 아래를 모두 뒤지라는 뜻이다. 앞에 붙은 `\.{!!}'는 디스크를 뒤지지
 말고 파일 목록 데이터베이스만 믿으라는 뜻인데, 여기서는 어차피 디스크를 직접 훑으므로 그냥
@@ -369,7 +369,7 @@ for i, kind := range kinds {
 		texmfPath[kind] = append(texmfPath[kind], e)
 @z
 
-@x [3.35] l.886
+@x [3.35] l.884
 @ @<전역 변수@>=
 var @!tfmFiles map[string]string // 글꼴 파일 이름에서 경로로 가는 표
 @y
@@ -511,13 +511,13 @@ for _, e := range texmfPath[a.kind] {
 }
 @z
 
-@x [3.40] l.991
+@x [3.40] l.989
 @ 함수 |inputLn|은 지정한 파일의 다음 줄을 버퍼 배열의 빈자리로 가져오고 |true|를 돌려준다.
 @y
 @ \seclabel{input-ln}함수 |inputLn|은 지정한 파일의 다음 줄을 버퍼 배열의 빈자리로 가져오고 |true|를 돌려준다.
 @z
 
-@x [3.40] l.1019
+@x [3.40] l.1017
 부담을 덜어 주는 것이 현명하다. 다음 코드는 해야 할 일을 보여 주려고 한 번에 한 바이트씩
 읽지만, 시스템에 따라 대개는 더 손볼 여지가 있다.
 @y
@@ -527,7 +527,7 @@ for _, e := range texmfPath[a.kind] {
 앞부분만 |bufio.ErrBufferFull|과 함께 오므로, 나머지를 이어서 받는다.
 @z
 
-@x [3.40] l.1026
+@x [3.40] l.1024
 	c, err := f.r.ReadByte()
 	if err != nil {
 @y
@@ -535,7 +535,7 @@ for _, e := range texmfPath[a.kind] {
 	if len(line) == 0 {
 @z
 
-@x [3.40] l.1031
+@x [3.40] l.1029
 	for err == nil && c != '\n' @<문자 |c|를 |buffer|에 넣고 다음 문자를 읽으라@>
 @y
 	for {
@@ -548,7 +548,7 @@ for _, e := range texmfPath[a.kind] {
 	}
 @z
 
-@x [3.41] l.1036
+@x [3.41] l.1034
 @ 앞 절의 안쪽 루프 몸통이다. 문자 하나를 내부 코드로 바꾸어 버퍼에 넣고, 그것이 공백이
 @y
 @ 조각이 버퍼의 남은 자리에 넉넉히 들어가면 오버플로를 걱정할 일이 없으니, 문자마다 하던 검사를 루프 밖으로 뺀다. 그러면
@@ -578,12 +578,12 @@ if n := int32(len(line)); last+n < bufSize {
 @ 느린 길의 안쪽 루프 몸통이다. 문자 하나를 내부 코드로 바꾸어 버퍼에 넣고, 그것이 공백이
 @z
 
-@x [3.41] l.1049
+@x [3.41] l.1047
 	c, err = f.r.ReadByte()
 @y
 @z
 
-@x [5.70] l.1607
+@x [5.70] l.1605
 프로그램에서는 그런 절의 값을 먼저 지역 변수(여기서는 |isNl|)에 받아 두고 그 변수를 검사한다.
 
 @y
@@ -596,7 +596,7 @@ if n := int32(len(line)); last+n < bufSize {
 
 @z
 
-@x [5.71] l.1628
+@x [5.71] l.1626
 	wterm(xchr[s])
 	wlog(xchr[s])
 @y
@@ -604,25 +604,25 @@ if n := int32(len(line)); last+n < bufSize {
 	logFile.w.WriteByte(xchr[s])
 @z
 
-@x [5.71] l.1641
+@x [5.71] l.1639
 	wlog(xchr[s])
 @y
 	logFile.w.WriteByte(xchr[s])
 @z
 
-@x [5.71] l.1647
+@x [5.71] l.1645
 	wterm(xchr[s])
 @y
 	termOut.w.WriteByte(xchr[s])
 @z
 
-@x [5.71] l.1663
+@x [5.71] l.1661
 	write(&writeFile[selector], xchr[s])
 @y
 	writeFile[selector].w.WriteByte(xchr[s])
 @z
 
-@x [8.126] l.2846
+@x [8.126] l.2844
 |x|&.|gr|&(|glueRatio| 하나)\cr
 |x.hh.lh|, |x.hh|&.|rh|&(하프워드 필드 둘)\cr
 |x.hh.b0|, |x.hh.b1|, |x.hh|&.|rh|&(쿼터워드 필드 둘, 하프워드 필드 하나)\cr
@@ -637,7 +637,7 @@ if n := int32(len(line)); last+n < bufSize {
 괄호가 붙은 것은 필드가 아니라 메서드다. 그 까닭은 \secref{memory-word}에서 설명한다.
 @z
 
-@x [8.126] l.2862
+@x [8.126] l.2860
 주의할 점이 있다. 워드 |memoryWord|의 변형들을 모두 정수 하나의 공간에 겹쳐 꾸려 넣지 않으면 메모리가
 낭비된다. 이를테면 |glueRatio|가 정수보다 크면 안 된다. 그런데 \GO/에는 변형들을 한 공간에
 겹쳐 놓는 가변 레코드가 없으므로, 여기서는 |memoryWord|를 변형마다 따로 자리를 둔 구조체로
@@ -650,7 +650,7 @@ if n := int32(len(line)); last+n < bufSize {
 다만 |glueRatio|를 |float64|로 두었으므로 워드 하나는 정수 둘 크기인 8바이트가 된다.
 @z
 
-@x [8.129] l.2943
+@x [8.129] l.2941
 정수 자료와 |scaled| 자료는 같은 필드 |sc|에 들어간다. \GO/에는 가변 레코드(C의 공용체)가 없으므로
 |memoryWord|는 변형을 모두 따로 담는 구조체이고, 하프워드 필드 |lh|와 쿼터워드 필드 |b0|, |b1|도
 따로 있다. 그래도 \TeX은 한 워드에 어떤 변형으로 쓴 값을 다른 변형으로 읽는 일이 없으므로, 필드가
@@ -677,7 +677,7 @@ if n := int32(len(line)); last+n < bufSize {
 쪽에서는 쿼터워드가 바이트라는 것을 몰라도 된다.
 @z
 
-@x [8.129] l.2956
+@x [8.129] l.2954
 	@!lh halfword // 이 필드와 다음 두 필드는 겹쳐 놓아도 된다
 	@!b0 quarterword
 	@!b1 quarterword
@@ -703,7 +703,7 @@ type @!memoryWord struct {
 	@!sc int32 // 정수나 |scaled| 값, |hh().lh|와 같은 자리
 @z
 
-@x [8.129] l.2977
+@x [8.129] l.2975
 	atEOF bool        // 파일의 끝에 이르렀는가?
 }
 @y
@@ -736,7 +736,7 @@ func (q *fourQuarters) setB2(v quarterword) { q[2] = uint8(v) }
 func (q *fourQuarters) setB3(v quarterword) { q[3] = uint8(v) }
 @z
 
-@x [8.130] l.2991
+@x [8.130] l.2989
 	printScaled(round(unity * float(w.gr)))
 	printLn()
 @^real multiplication@>
@@ -776,13 +776,13 @@ func (q *fourQuarters) setB3(v quarterword) { q[3] = uint8(v) }
 	printInt(w.qqqq().b3())
 @z
 
-@x [9.132] l.3028
+@x [9.132] l.3026
 @ 배열 |mem|은 따로 할당하는 두 영역으로 나뉘지만, 두 영역 사이의 경계는 고정되어 있지 않다. 두
 @y
 @ \seclabel{mem-array}배열 |mem|은 따로 할당하는 두 영역으로 나뉘지만, 두 영역 사이의 경계는 고정되어 있지 않다. 두
 @z
 
-@x [9.132] l.3081
+@x [9.132] l.3079
 여기서는 0부터 |memMax|까지 잡는다. 위의 부등식에서 |null<=memMin|이고 |null=minHalfword=0|이므로,
 이렇게 해도 인덱스를 그대로 쓸 수 있다. 인덱스가 |memMin|보다 작은 워드는 쓰지 않는다.
 @y
@@ -799,7 +799,7 @@ func (q *fourQuarters) setB3(v quarterword) { q[3] = uint8(v) }
 않는다.
 @z
 
-@x [9.132] l.3086
+@x [9.132] l.3084
 맞추어 65535에서 $2^{23}-1$로 올렸다(2026년 11월 14일). 운영체제는 배열에서 실제로 손댄 부분에만 메모리를 내주므로, 작은
 문서를 조판할 때 드는 메모리는 그대로다.
 
@@ -813,13 +813,13 @@ var @!mem [memMax + 1]memoryWord // 큰 동적 저장 영역
 var @!mem [maxHalfword + 1]memoryWord // 큰 동적 저장 영역
 @z
 
-@x [9.134] l.3111
+@x [9.134] l.3109
 함수 |link(p)|와 |info(p)|는 |mem[p].hh.rh|와 |mem[p].hh.lh|를 읽는다. 이 필드들을 바꿀 때는
 @y
 함수 |link(p)|와 |info(p)|는 |mem[p].hh().rh|와 |mem[p].hh().lh|를 읽는다. 이 필드들을 바꿀 때는
 @z
 
-@x [9.134] l.3116
+@x [9.134] l.3114
 func link(p pointer) halfword       { return mem[p].hh.rh } // 메모리 워드의 |link| 필드
 func setLink(p pointer, v halfword) { mem[p].hh.rh = v }
 func info(p pointer) halfword       { return mem[p].hh.lh } // 메모리 워드의 |info| 필드
@@ -831,21 +831,21 @@ func info(p pointer) halfword       { return mem[p&maxHalfword].hh().lh } // 메
 func setInfo(p pointer, v halfword) { mem[p&maxHalfword].hh().lh = v }
 @z
 
-@x [9.143] l.3313
+@x [9.143] l.3311
 	var t int32 // 임시 레지스터
 @y
 	var t int32 // 임시 레지스터
 	@<크기가 |s|인 노드가 크기별 목록에 있으면 그것을 돌려주라@>
 @z
 
-@x [9.143] l.3323
+@x [9.143] l.3321
 	}
 @y
 	}
 	@<크기별 목록에 노드가 있으면 모두 원형 리스트로 돌려보내고 |goto restart|@>
 @z
 
-@x [9.148] l.3424
+@x [9.148] l.3422
 	setNodeSize(p, s)
 	setLink(p, emptyFlag)
 	q := llink(rover) // |llink(rover)|
@@ -925,7 +925,7 @@ if s < sizedNodes {
 		goto restart
 @z
 
-@x [10.151] l.3494
+@x [10.151] l.3492
 func typ(p pointer) quarterword       { return mem[p].hh.b0 } // 이것이 어떤 종류의 노드인지 밝힌다
 func setType(p pointer, v quarterword) { mem[p].hh.b0 = v }
 func subtype(p pointer) quarterword     { return mem[p].hh.b1 } // 어떤 경우의 두 번째 식별
@@ -937,7 +937,7 @@ func subtype(p pointer) quarterword     { return mem[p&maxHalfword].hh().b1() } 
 func setSubtype(p pointer, v quarterword) { mem[p&maxHalfword].hh().setB1(v) }
 @z
 
-@x [10.153] l.3594
+@x [10.153] l.3592
 func width(p pointer) scaled              { return mem[p+widthOffset].sc } // 박스의 너비, sp 단위
 func setWidth(p pointer, v scaled)       { mem[p+widthOffset].sc = v }
 func depth(p pointer) scaled              { return mem[p+depthOffset].sc } // 박스의 깊이, sp 단위
@@ -961,7 +961,7 @@ func shiftAmount(p pointer) scaled       { return mem[(p+4)&maxHalfword].sc } //
 func setShiftAmount(p pointer, v scaled) { mem[(p+4)&maxHalfword].sc = v }
 @z
 
-@x [10.153] l.3608
+@x [10.153] l.3606
 func glueSet(p pointer) glueRatio       { return mem[p+glueOffset].gr } // 글루 설정을 위한 형 |glueRatio|의 워드
 func setGlueSet(p pointer, v glueRatio) { mem[p+glueOffset].gr = v }
 @y
@@ -969,7 +969,7 @@ func glueSet(p pointer) glueRatio       { return *mem[(p+glueOffset)&maxHalfword
 func setGlueSet(p pointer, v glueRatio) { *mem[(p+glueOffset)&maxHalfword].gr() = v }
 @z
 
-@x [10.158] l.3681
+@x [10.158] l.3679
 func floatCost(p pointer) int32           { return mem[p+1].sc } // 쓰일 |floatingPenalty|
 func setFloatCost(p pointer, v int32)    { mem[p+1].sc = v }
 @y
@@ -977,7 +977,7 @@ func floatCost(p pointer) int32           { return mem[(p+1)&maxHalfword].sc } /
 func setFloatCost(p pointer, v int32)    { mem[(p+1)&maxHalfword].sc = v }
 @z
 
-@x [10.159] l.3699
+@x [10.159] l.3697
 func markPtr(p pointer) int32        { return mem[p+1].sc } // 표시의 토큰 목록의 헤드
 func setMarkPtr(p pointer, v int32) { mem[p+1].sc = v }
 @y
@@ -985,7 +985,7 @@ func markPtr(p pointer) int32        { return mem[(p+1)&maxHalfword].sc } // 표
 func setMarkPtr(p pointer, v int32) { mem[(p+1)&maxHalfword].sc = v }
 @z
 
-@x [10.170] l.3888
+@x [10.170] l.3886
 func stretch(p pointer) scaled                  { return mem[p+2].sc } // 이 글루 덩어리의 늘어남
 func setStretch(p pointer, v scaled)           { mem[p+2].sc = v }
 func shrink(p pointer) scaled                   { return mem[p+3].sc } // 이 글루 덩어리의 줄어듦
@@ -997,7 +997,7 @@ func shrink(p pointer) scaled                   { return mem[(p+3)&maxHalfword].
 func setShrink(p pointer, v scaled)            { mem[(p+3)&maxHalfword].sc = v }
 @z
 
-@x [10.177] l.3998
+@x [10.177] l.3996
 func penalty(p pointer) int32        { return mem[p+1].sc } // 여기서 목록을 나누는 데 드는 추가 비용
 func setPenalty(p pointer, v int32) { mem[p+1].sc = v }
 @y
@@ -1005,7 +1005,7 @@ func penalty(p pointer) int32        { return mem[(p+1)&maxHalfword].sc } // 여
 func setPenalty(p pointer, v int32) { mem[(p+1)&maxHalfword].sc = v }
 @z
 
-@x [10.179] l.4028
+@x [10.179] l.4026
 func glueStretch(p pointer) scaled              { return mem[p+glueOffset].sc } // 미정 노드의 늘어남 합계
 func setGlueStretch(p pointer, v scaled)       { mem[p+glueOffset].sc = v }
 @y
@@ -1013,19 +1013,19 @@ func glueStretch(p pointer) scaled              { return mem[(p+glueOffset)&maxH
 func setGlueStretch(p pointer, v scaled)       { mem[(p+glueOffset)&maxHalfword].sc = v }
 @z
 
-@x [12.202] l.4529
+@x [12.202] l.4527
 |p|가 망가진 포인터이거나 아무렇게나 고른 값이라면, |mem[p]|에는 눈금 정수가 들어 있는데 |mem[p].hh|를
 @y
 |p|가 망가진 포인터이거나 아무렇게나 고른 값이라면, |mem[p]|에는 눈금 정수가 들어 있는데 |mem[p].hh()|를
 @z
 
-@x [16.237] l.5347
+@x [16.237] l.5345
 쓰는 함수의 짝으로 만든다. 저마다 |aux.sc|, |aux.hh.lh|, |aux.hh.rh|, |aux.sc|를 가리킨다.
 @y
 쓰는 함수의 짝으로 만든다. 저마다 |aux.sc|, |aux.hh().lh|, |aux.hh().rh|, |aux.sc|를 가리킨다.
 @z
 
-@x [16.237] l.5359
+@x [16.237] l.5357
 func spaceFactor() halfword            { return aux.hh.lh } // 가로 모드에서 |aux|의 한 부분
 func setSpaceFactor(v halfword)       { aux.hh.lh = v }
 func clang() halfword                   { return aux.hh.rh } // 가로 모드에서 |aux|의 다른 부분
@@ -1037,7 +1037,7 @@ func clang() halfword                   { return aux.hh().rh } // 가로 모드�
 func setClang(v halfword)              { aux.hh().rh = v }
 @z
 
-@x [16.243] l.5510
+@x [16.243] l.5508
 	printInt(a.hh.lh)
 	if m > 0 {
 		if a.hh.rh > 0 {
@@ -1051,7 +1051,7 @@ func setClang(v halfword)              { aux.hh().rh = v }
 			printInt(a.hh().rh)
 @z
 
-@x [17.245] l.5638
+@x [17.245] l.5636
 func eqLevelField(w memoryWord) quarterword { return w.hh.b1 }
 func eqTypeField(w memoryWord) quarterword  { return w.hh.b0 }
 func equivField(w memoryWord) halfword       { return w.hh.rh }
@@ -1075,7 +1075,7 @@ func equiv(p pointer) halfword              { return equivField(eqtb[p&eqtbMask]
 func setEquiv(p pointer, v halfword)       { eqtb[p&eqtbMask].hh().rh = v }
 @z
 
-@x [17.269] l.6239
+@x [17.269] l.6237
 func count(n int32) int32             { return eqtb[countBase+n].sc }
 func intPar(n int32) int32           { return eqtb[intBase+n].sc } // 정수 매개변수
 @y
@@ -1083,7 +1083,7 @@ func count(n int32) int32             { return eqtb[(countBase+n)&eqtbMask].sc }
 func intPar(n int32) int32           { return eqtb[(intBase+n)&eqtbMask].sc } // 정수 매개변수
 @z
 
-@x [17.284] l.6636
+@x [17.284] l.6634
 func dimen(n int32) scaled         { return eqtb[scaledBase+n].sc }
 func dimenPar(n int32) scaled     { return eqtb[dimenBase+n].sc } // 눈금 양
 @y
@@ -1091,7 +1091,7 @@ func dimen(n int32) scaled         { return eqtb[(scaledBase+n)&eqtbMask].sc }
 func dimenPar(n int32) scaled     { return eqtb[(dimenBase+n)&eqtbMask].sc } // 눈금 양
 @z
 
-@x [17.291] l.6787
+@x [17.291] l.6785
 @<전역 변수@>=
 var @!eqtb [eqtbSize + 1]memoryWord
 @y
@@ -1109,7 +1109,7 @@ const _ = uint(eqtbMask - eqtbSize) // 표가 넘치면 여기서 컴파일이 �
 var @!eqtb [eqtbMask + 1]memoryWord
 @z
 
-@x [19.308] l.7256
+@x [19.308] l.7254
 @<정의@>=
 func saveType(p int32) quarterword        { return saveStack[p].hh.b0 } // |saveStack| 항목을 분류한다
 func setSaveType(p int32, v quarterword) { saveStack[p].hh.b0 = v }
@@ -1130,7 +1130,7 @@ func saveIndex(p int32) halfword          { return saveStack[p].hh().rh } // |eq
 func setSaveIndex(p int32, v halfword)   { saveStack[p].hh().rh = v }
 @z
 
-@x [26.453] l.10288
+@x [26.453] l.10286
 	setLink(p, null)
 @y
 	setLink(p, null)
@@ -1138,7 +1138,7 @@ func setSaveIndex(p int32, v halfword)   { saveStack[p].hh().rh = v }
 	@<키워드가 통째로 눈앞에 있으면 한 번에 읽고 |true|를 돌려주라@>
 @z
 
-@x [26.453] l.10306
+@x [26.453] l.10304
 	return true
 @y
 	return true
@@ -1293,7 +1293,7 @@ return true
 	}
 @z
 
-@x [26.489] l.10847
+@x [26.489] l.10845
 가정한다.
 
 @y
@@ -1305,7 +1305,7 @@ return true
 
 @z
 
-@x [26.489] l.10851
+@x [26.489] l.10849
 	var negative bool // 답의 부호를 바꾸어야 하나?
 @y
 	var negative bool // 답의 부호를 바꾸어야 하나?
@@ -1316,7 +1316,7 @@ return true
 func scanIntRest(negative bool) { // 첫 토큰을 이미 읽은 |scanInt|
 @z
 
-@x [26.489] l.10856
+@x [26.489] l.10854
 	radix = 0
 	okSoFar = true
 	@<공백도 부호도 아닌 다음 토큰을 얻고 |negative|를 알맞게 놓으라@>
@@ -1326,7 +1326,7 @@ func scanIntRest(negative bool) { // 첫 토큰을 이미 읽은 |scanInt|
 	okSoFar = true
 @z
 
-@x [26.492] l.10914
+@x [26.492] l.10912
 @ 공백 토큰이 하나 있으면 삼키고, 아니면 읽은 토큰을 되돌린다.
 @<선택적인 공백 하나를...@>=
 getXToken()
@@ -1342,13 +1342,13 @@ if !peekUnexpandable() {
 	}
 @z
 
-@x [26.493] l.10938
+@x [26.493] l.10936
 	if vacuous @<수가 없다는 데 놀라움을 나타내라@>@/ else if curCmd != spacer {
 @y
 	if vacuous @<수가 없다는 데 놀라움을 나타내라@>@/ else if curCmd != spacer && !peeked {
 @z
 
-@x [26.494] l.10977
+@x [26.494] l.10975
 		curVal = curVal*radix + d
 @y
 		curVal = curVal*radix + d
@@ -1358,7 +1358,7 @@ if !peekUnexpandable() {
 		goto done
 @z
 
-@x [26.498] l.11029
+@x [26.498] l.11027
 	var f int32 // 분모가 $2^{16}$인 분수의 분자
 @y
 	var f int32 // 분모가 $2^{16}$인 분수의 분자
@@ -1366,19 +1366,19 @@ if !peekUnexpandable() {
 	var pointRead bool // 소수점이 치수의 첫 토큰이어서 이미 읽었나?
 @z
 
-@x [26.499] l.11051
+@x [26.499] l.11049
 때문이다.
 @y
 때문이다. 첫 토큰은 되돌리지 않고 |scanIntRest|에 그대로 넘긴다. 첫 토큰이 소수점이면 그것은 이미 읽은 것이므로,
 |pointRead|에 적어 두어 소수 부분을 훑을 때 다시 읽지 않게 한다.
 @z
 
-@x [26.499] l.11057
+@x [26.499] l.11055
 		backInput()
 @y
 @z
 
-@x [26.499] l.11061
+@x [26.499] l.11059
 		if curTok != pointToken {
 			scanInt()
 @y
@@ -1387,7 +1387,7 @@ if !peekUnexpandable() {
 			scanIntRest(false)
 @z
 
-@x [26.503] l.11122
+@x [26.503] l.11120
 	getToken() // |pointToken|을 다시 훑는다
 	for {
 @y
@@ -1402,20 +1402,20 @@ if !peekUnexpandable() {
 		}
 @z
 
-@x [26.503] l.11144
+@x [26.503] l.11142
 	if curCmd != spacer {
 @y
 	if curCmd != spacer && !peeked {
 @z
 
-@x [26.506] l.11199
+@x [26.506] l.11197
 @ 단위 자리에 내부 치수가 올 수 있다. \.{2\\hsize}는 \.{\\hsize}의 두 배이고, \.{1.5em}의 \.{em}도 사실상 현재 글꼴의
 @y
 @ 다음 토큰이 내부 치수가 아님을 읽지 않고 알 수 있으면(\secref{peek}) 읽었다 되돌리는 일을 건너뛴다.
 단위 자리에 내부 치수가 올 수 있다. \.{2\\hsize}는 \.{\\hsize}의 두 배이고, \.{1.5em}의 \.{em}도 사실상 현재 글꼴의
 @z
 
-@x [26.506] l.11203
+@x [26.506] l.11201
 @<공백도 호출도 아닌...@>
 if curCmd < minInternal || curCmd > maxInternal {
 	backInput()
@@ -1451,7 +1451,7 @@ if !peekUnexpandable() || curCmd >= minInternal && curCmd <= maxInternal {
 	}
 @z
 
-@x [28.542] l.12064
+@x [28.542] l.12062
 func ifLineField(p pointer) int32        { return mem[p+1].sc }
 func setIfLineField(p pointer, v int32) { mem[p+1].sc = v }
 @y
@@ -1459,7 +1459,7 @@ func ifLineField(p pointer) int32        { return mem[(p+1)&maxHalfword].sc }
 func setIfLineField(p pointer, v int32) { mem[(p+1)&maxHalfword].sc = v }
 @z
 
-@x [30.601] l.13250
+@x [30.601] l.13248
 func skipByte(q fourQuarters) quarterword { return q.b0 }
 func nextChar(q fourQuarters) quarterword { return q.b1 }
 func opByte(q fourQuarters) quarterword   { return q.b2 }
@@ -1471,7 +1471,7 @@ func opByte(q fourQuarters) quarterword   { return q.b2() }
 func remByte(q fourQuarters) quarterword  { return q.b3() }
 @z
 
-@x [30.602] l.13267
+@x [30.602] l.13265
 func extTop(q fourQuarters) quarterword { return q.b0 } // 조립법의 |top| 조각
 func extMid(q fourQuarters) quarterword { return q.b1 } // 조립법의 |mid| 조각
 func extBot(q fourQuarters) quarterword { return q.b2 } // 조립법의 |bot| 조각
@@ -1483,7 +1483,7 @@ func extBot(q fourQuarters) quarterword { return q.b2() } // 조립법의 |bot| 
 func extRep(q fourQuarters) quarterword { return q.b3() } // 조립법의 |rep| 조각
 @z
 
-@x [30.605] l.13327
+@x [30.605] l.13325
 var @!fontInfo [fontMemSize + 1]memoryWord // 글꼴 자료의 큰 모음
 @y
 const @!fontMemMask = 32767 // |fontMemSize| 이상인 가장 작은 $2^k-1$
@@ -1491,26 +1491,26 @@ const _ = uint(fontMemMask - fontMemSize) // 배열이 넘치면 여기서 컴�
 var @!fontInfo [fontMemMask + 1]memoryWord // 글꼴 자료의 큰 모음
 @z
 
-@x [30.606] l.13348
+@x [30.606] l.13346
 |c|에 대한 |charInfo| 자료는 |fontInfo[charBase[f]+c].qqqq|에 있다. 그리고 |w|가 이 워드의 |widthIndex| 부분(|b0| 필드)이면
 @y
 |c|에 대한 |charInfo| 자료는 |fontInfo[charBase[f]+c].qqqq()|에 있다. 그리고 |w|가 이 워드의 |widthIndex| 부분(|b0| 필드)이면
 @z
 
-@x [30.610] l.13406
+@x [30.610] l.13404
 $$\hbox{|fontInfo[widthBase[f]+fontInfo[charBase[f]+c].qqqq.b0].sc|}$$
 @y
 $$\hbox{|fontInfo[widthBase[f]+fontInfo[charBase[f]+c].qqqq().b0()].sc|}$$
 @z
 
-@x [30.610] l.13421
+@x [30.610] l.13419
 빠른 코드가 되기를 바란다.
 @y
 빠른 코드가 되기를 바란다. 그래서 표 |eqtb|의 필드 함수들처럼(\secref{xeq-level}) 인덱스를 |fontMemMask|로 가려
 경계 검사를 뺀다.
 @z
 
-@x [30.610] l.13426
+@x [30.610] l.13424
 	return fontInfo[charBase[f]+c].qqqq
 }
 func charWidth(f internalFontNumber, q fourQuarters) scaled {
@@ -1548,7 +1548,7 @@ func charDepth(f internalFontNumber, hd int32) scaled {
 func charTag(q fourQuarters) int32 { return (qo(q.b2())) % 4 }
 @z
 
-@x [30.612] l.13451
+@x [30.612] l.13449
 nullCharacter.b0 = minQuarterword
 nullCharacter.b1 = minQuarterword
 nullCharacter.b2 = minQuarterword
@@ -1560,13 +1560,13 @@ nullCharacter.setB2(minQuarterword)
 nullCharacter.setB3(minQuarterword)
 @z
 
-@x [30.613] l.13468
+@x [30.613] l.13466
 	return fontInfo[kernBase[f]+256*opByte(q)+remByte(q)].sc
 @y
 	return fontInfo[(kernBase[f]+256*opByte(q)+remByte(q))&fontMemMask].sc
 @z
 
-@x [30.622] l.13646
+@x [30.622] l.13644
 	fget(); a = fbyte(); qw.b0 = qi(a)
 	fget(); b = fbyte(); qw.b1 = qi(b)
 	fget(); c = fbyte(); qw.b2 = qi(c)
@@ -1578,44 +1578,44 @@ nullCharacter.setB3(minQuarterword)
 	fget(); d = fbyte(); qw.setB3(qi(d))
 @z
 
-@x [30.627] l.13748
+@x [30.627] l.13746
 	storeFourQuarters(&fontInfo[k].qqqq)
 @y
 	storeFourQuarters(fontInfo[k].qqqq())
 @z
 
-@x [30.633] l.13854
+@x [30.633] l.13852
 		storeFourQuarters(&fontInfo[k].qqqq)
 @y
 		storeFourQuarters(fontInfo[k].qqqq())
 @z
 
-@x [30.636] l.13913
+@x [30.636] l.13911
 	storeFourQuarters(&fontInfo[k].qqqq)
 @y
 	storeFourQuarters(fontInfo[k].qqqq())
 @z
 
-@x [32.657] l.14522
+@x [32.657] l.14520
 수 있기 때문이다.
 @y
 수 있기 때문이다. \GO/가 바로 그렇다. 바이트 배열의 구간은 그대로 슬라이스가 되어 파일에 한 번에 쓸 수 있다(다음 절).
 @z
 
-@x [32.657] l.14526
+@x [32.657] l.14524
 var @!dviBuf [dviBufSize + 1]eightBits // \.{DVI} 출력을 위한 버퍼
 @y
 var @!dviBuf [dviBufSize + 1]byte // \.{DVI} 출력을 위한 버퍼
 @z
 
-@x [32.659] l.14545
+@x [32.659] l.14543
 시스템 호출 한 번으로 내보내는 효율적인 방법을 쓸 수 있다.
 @y
 시스템 호출 한 번으로 내보내는 효율적인 방법을 쓸 수 있다. 여기서는 구간 |dviBuf[a:b+1]|을 슬라이스로 넘겨
 한 번에 쓴다. 바이트마다 |bPut|을 부르던 예전에는 긴 문서에서 이 일에만 조판 시간의 5\pct!쯤이 들었다(2026년 10월 31일).
 @z
 
-@x [32.659] l.14552
+@x [32.659] l.14550
 	var k dviIndex
 	for k = a; k <= b; k++ {
 		bPut(&dviFile, dviBuf[k])
@@ -1624,13 +1624,13 @@ var @!dviBuf [dviBufSize + 1]byte // \.{DVI} 출력을 위한 버퍼
 	dviFile.w.Write(dviBuf[a : b+1])
 @z
 
-@x [32.660] l.14563
+@x [32.660] l.14561
 	dviBuf[dviPtr] = x
 @y
 	dviBuf[dviPtr] = byte(x)
 @z
 
-@x [32.664] l.14628
+@x [32.664] l.14626
 @ 다음은 글꼴 정의를 내보내는 프로시저다. \TeX82는 작업 하나에 서로 다른 글꼴을 많아야 256개만 쓰므로 명령 코드로는 언제나
 |fntDef1|을 쓴다.
 @y
@@ -1640,7 +1640,7 @@ var @!dviBuf [dviBufSize + 1]byte // \.{DVI} 출력을 위한 버퍼
 직접 읽지 않게 하려는 것이다. 글꼴 하나의 정보는 불러들인 뒤로 바뀌지 않으니 미리 만들어 두어도 된다.
 @z
 
-@x [32.664] l.14633
+@x [32.664] l.14631
 	var k poolPointer // |strPool|의 인덱스
 	dviOut(fntDef1)
 	dviOut(f - fontBase - 1)
@@ -1692,7 +1692,7 @@ for k = strStart[fontName[f]]; k <= strStart[fontName[f]+1]-1; k++ {
 	b = append(b, byte(so(strPool[k])))
 @z
 
-@x [32.667] l.14712
+@x [32.667] l.14710
 func location(p pointer) int32        { return mem[p+2].sc } // 움직임 명령의 \.{DVI} 바이트 번호
 func setLocation(p pointer, v int32) { mem[p+2].sc = v }
 @y
@@ -1700,25 +1700,25 @@ func location(p pointer) int32        { return mem[(p+2)&maxHalfword].sc } // �
 func setLocation(p pointer, v int32) { mem[(p+2)&maxHalfword].sc = v }
 @z
 
-@x [32.669] l.14736
+@x [32.669] l.14734
 	q = getNode(movementNodeSize) // 스택의 맨 위를 위한 새 노드
 @y
 	q = getMovementNode() // 스택의 맨 위를 위한 새 노드
 @z
 
-@x [32.678] l.14929
+@x [32.678] l.14927
 		freeNode(p, movementNodeSize)
 @y
 		freeMovementNode(p)
 @z
 
-@x [32.678] l.14938
+@x [32.678] l.14936
 		freeNode(p, movementNodeSize)
 @y
 		freeMovementNode(p)
 @z
 
-@x [32.679] l.14955
+@x [32.679] l.14953
 @<전역 변수@>=
 func synchH() {
 	if curH != dviH {
@@ -1737,7 +1737,7 @@ func synchH() {
 		dviSynchH(curH)
 @z
 
-@x [32.679] l.14964
+@x [32.679] l.14962
 	if curV != dviV {
 		movement(curV-dviV, down1)
 		dviV = curV
@@ -1748,7 +1748,7 @@ func synchH() {
 		dviSynchV(curV)
 @z
 
-@x [32.680] l.14976
+@x [32.680] l.14974
 단위를 정하는 수와 \.{\\mag}, 그리고 `\.{ TeX output 1776.07.04:1200}' 같은 주석이 들어간다.
 @<|shipOut|을 시작할 때 변수들을 초기화하라@>=
 dviH = 0
@@ -1781,7 +1781,7 @@ if pagesBegun == 0 {
 	prepareMag()
 @z
 
-@x [32.680] l.15003
+@x [32.680] l.15001
 	dviOut(curLength())
 	for s = strStart[strPtr]; s <= poolPtr-1; s++ {
 		dviOut(so(strPool[s]))
@@ -1801,7 +1801,7 @@ flushOps()
 pagesBegun++
 @z
 
-@x [32.682] l.15019
+@x [32.682] l.15017
 @ 재귀 프로시저 |hlistOut|과 |vlistOut|에는 저마다 지역 변수 |saveH|와 |saveV|가 있어서, 새 재귀 수준에 들어가기 바로 전의
 |dviH|와 |dviV| 값을 담아 둔다. 사실상 \TeX의 실행 시간 스택에 쌓인 |saveH|와 |saveV|의 값들은, \.{DVI}를 읽는 프로그램이
 |push|로 좌표 스택에 쌓을 |h|와 |v|의 값들에 해당한다.
@@ -1812,18 +1812,18 @@ pagesBegun++
 |v|의 값들에 해당한다.
 @z
 
-@x [32.682] l.15029
+@x [32.682] l.15027
 	var saveH, saveV scaled // |dviH|와 |dviV|가 꺼내져 돌아갈 값
 @y
 	var saveH scaled // 리더 박스를 놓기 전의 |curH|
 @z
 
-@x [32.682] l.15034
+@x [32.682] l.15032
 	var saveLoc int32 // 들어올 때의 \.{DVI} 바이트 위치
 @y
 @z
 
-@x [32.682] l.15046
+@x [32.682] l.15044
 	curS++
 	if curS > 0 {
 		dviOut(push)
@@ -1844,7 +1844,7 @@ pagesBegun++
 	outBoxEnd()
 @z
 
-@x [32.683] l.15078
+@x [32.683] l.15076
 			if f != dviF @<글꼴 |dviF|를 |f|로 바꾸라@>
 			if c >= qi(128) {
 				dviOut(set1)
@@ -1854,13 +1854,13 @@ pagesBegun++
 			@<글꼴 |f|의 문자 |c|를 놓으라는 명령을 내라@>
 @z
 
-@x [32.683] l.15089
+@x [32.683] l.15087
 		dviH = curH
 @y
 		@<|dviH=curH|로 놓으라는 명령을 내라@>
 @z
 
-@x [32.684] l.15093
+@x [32.684] l.15091
 @ 글꼴을 바꾸는 명령을 내보낸다. 이 글꼴을 처음 쓰는 것이면 먼저 글꼴 정의를 내보낸다. 글꼴 번호가 64 이하이면 한
 바이트짜리 \ID{fntNum} 명령을 쓴다.
 @y
@@ -1890,27 +1890,27 @@ if shipAsync {
 번호가 64 이하이면 한 바이트짜리 \ID{fntNum} 명령을 쓴다.
 @z
 
-@x [32.686] l.15137
+@x [32.686] l.15135
 내보내고, 돌아오면 |dviH|와 |dviV|를 되살린 다음 박스의 너비만큼 오른쪽으로 간다.
 @y
 내보내고, 돌아오면 |dviH|와 |dviV|를 되살리라는 명령을 낸 다음 박스의 너비만큼 오른쪽으로 간다.
 @z
 
-@x [32.686] l.15142
+@x [32.686] l.15140
 	saveH = dviH
 	saveV = dviV
 @y
 	outSaveHV()
 @z
 
-@x [32.686] l.15152
+@x [32.686] l.15150
 	dviH = saveH
 	dviV = saveV
 @y
 	outRestoreHV()
 @z
 
-@x [32.687] l.15172
+@x [32.687] l.15170
 	dviOut(setRule)
 	dviFour(ruleHt)
 	dviFour(ruleWd)
@@ -1925,14 +1925,14 @@ if shipAsync {
 	curV = baseLine
 @z
 
-@x [32.692] l.15297
+@x [32.692] l.15295
 지정하는 데 드는 바이트 수를 줄이려는 것이다.
 @y
 지정하는 데 드는 바이트 수를 줄이려는 것이다. 원래는 |synchH| 바로 뒤의 |dviH|를 |saveH|에 담았는데, 그때는 |dviH=curH|이므로
 이제는 |curH|를 담는다. 본체는 |dviH|를 모르기 때문이다.
 @z
 
-@x [32.692] l.15303
+@x [32.692] l.15301
 	saveV = dviV
 	synchH()
 	saveH = dviH
@@ -1942,25 +1942,25 @@ if shipAsync {
 	outSaveHV()
 @z
 
-@x [32.692] l.15315
+@x [32.692] l.15313
 	dviV = saveV
 	dviH = saveH
 @y
 	outRestoreHV()
 @z
 
-@x [32.693] l.15327
+@x [32.693] l.15325
 	var saveH, saveV scaled // |dviH|와 |dviV|가 꺼내져 돌아갈 값
 @y
 	var saveV scaled // 하위 박스나 리더 박스의 기준선의 |curV|
 @z
 
-@x [32.693] l.15332
+@x [32.693] l.15330
 	var saveLoc int32 // 들어올 때의 \.{DVI} 바이트 위치
 @y
 @z
 
-@x [32.693] l.15344
+@x [32.693] l.15342
 	curS++
 	if curS > 0 {
 		dviOut(push)
@@ -1983,7 +1983,7 @@ if shipAsync {
 	outBoxEnd()
 @z
 
-@x [32.696] l.15403
+@x [32.696] l.15401
 	saveH = dviH
 	saveV = dviV
 @y
@@ -1991,14 +1991,14 @@ if shipAsync {
 	outSaveHV()
 @z
 
-@x [32.696] l.15412
+@x [32.696] l.15410
 	dviH = saveH
 	dviV = saveV
 @y
 	outRestoreHV()
 @z
 
-@x [32.697] l.15429
+@x [32.697] l.15427
 	dviOut(putRule)
 	dviFour(ruleHt)
 	dviFour(ruleWd)
@@ -2010,7 +2010,7 @@ if shipAsync {
 	}
 @z
 
-@x [32.701] l.15504
+@x [32.701] l.15502
 	saveH = dviH
 	curV += height(leaderBox)
 	synchV()
@@ -2022,26 +2022,26 @@ if shipAsync {
 	outSaveHV()
 @z
 
-@x [32.701] l.15517
+@x [32.701] l.15515
 	dviV = saveV
 	dviH = saveH
 @y
 	outRestoreHV()
 @z
 
-@x [32.702] l.15527
+@x [32.702] l.15525
 	var pageLoc int32 // 현재 |bop|의 위치
 @y
 @z
 
-@x [32.704] l.15595
+@x [32.704] l.15593
 \.{\\hoffset}과 \.{\\voffset}만큼 옮긴 자리에서 박스를 내보낸 다음 |eop|를 적는다.
 @y
 \.{\\hoffset}과 \.{\\voffset}만큼 옮긴 자리에서 박스를 내보낸 다음 |eop|를 적는다. 이 판에서는 이 일들도 명령으로 낸다.
 비동기식이면 쪽을 다 훑은 뒤, 명령이 넉넉히 쌓였을 때 고루틴에게 넘긴다(\secref{dvi-goroutine}).
 @z
 
-@x [32.704] l.15599
+@x [32.704] l.15597
 pageLoc = dviOffset + dviPtr
 dviOut(bop)
 for k = 0; k <= 9; k++ {
@@ -2052,7 +2052,7 @@ lastBop = pageLoc
 @y
 @z
 
-@x [32.704] l.15613
+@x [32.704] l.15611
 dviOut(eop)
 totalPages++
 curS = -1
@@ -2065,7 +2065,7 @@ if !shipAsync {
 }
 @z
 
-@x [32.706] l.15646
+@x [32.706] l.15644
 @ 프로그램이 끝날 때는 후문을 써서 일을 마무리해야 한다. 쪽 수 |totalPages|가 0이면 \.{DVI} 파일은 한 번도 열리지 않았다. 그 값이
 65536 이상이면 \.{DVI} 파일은 거짓말을 할 것이다. 그리고 |maxPush>=65536|이면 사용자는 무슨 혼돈이 뒤따르든 받아 마땅하다.
 출력 루틴이 도중에 중단되었다면 아직 닫지 않은 |push|와 쪽을 먼저 닫는다.
@@ -2077,14 +2077,14 @@ if !shipAsync {
 넘긴다. 그러면 \.{DVI} 파일에는 원래처럼 오류가 난 자리까지가 남는다.
 @z
 
-@x [32.706] l.15652
+@x [32.706] l.15650
 @<\.{DVI} 파일을 마무리하라@>=
 @y
 @<\.{DVI} 파일을 마무리하라@>=
 waitDVI()
 @z
 
-@x [32.708] l.15713
+@x [32.708] l.15711
 	fontPtr--
 @y
 	fontPtr--
@@ -2447,7 +2447,7 @@ func waitDVI() {
 	dviPrivate = false
 @z
 
-@x [34.748] l.16494
+@x [34.748] l.16492
 func smallFam(p pointer) quarterword  { return mem[p].qqqq.b0 } // ``작은'' 구분자의 |fam|
 func setSmallFam(p pointer, v quarterword)  { mem[p].qqqq.b0 = v }
 func smallChar(p pointer) quarterword { return mem[p].qqqq.b1 } // ``작은'' 구분자의 |character|
@@ -2467,7 +2467,7 @@ func largeChar(p pointer) quarterword { return mem[p&maxHalfword].qqqq().b3() } 
 func setLargeChar(p pointer, v quarterword) { mem[p&maxHalfword].qqqq().setB3(v) }
 @z
 
-@x [34.750] l.16518
+@x [34.750] l.16516
 nullDelimiter.b0 = 0
 nullDelimiter.b1 = minQuarterword
 nullDelimiter.b2 = 0
@@ -2479,7 +2479,7 @@ nullDelimiter.setB2(0)
 nullDelimiter.setB3(minQuarterword)
 @z
 
-@x [34.751] l.16530
+@x [34.751] l.16528
 	mem[nucleus(p)].hh = emptyField
 	mem[subscr(p)].hh = emptyField
 	mem[supscr(p)].hh = emptyField
@@ -2489,13 +2489,13 @@ nullDelimiter.setB3(minQuarterword)
 	*mem[supscr(p)].hh() = emptyField
 @z
 
-@x [35.778] l.17066
+@x [35.778] l.17064
 	r = fontInfo[extenBase[f]+remByte(q)].qqqq
 @y
 	r = *fontInfo[extenBase[f]+remByte(q)].qqqq()
 @z
 
-@x [36.790] l.17317
+@x [36.790] l.17315
 func newHlist(p pointer) int32 { return mem[nucleus(p)].sc } // 수식 목록의 번역
 func setNewHlist(p pointer, v int32) { mem[nucleus(p)].sc = v }
 @y
@@ -2503,7 +2503,7 @@ func newHlist(p pointer) int32 { return mem[nucleus(p)&maxHalfword].sc } // 수�
 func setNewHlist(p pointer, v int32) { mem[nucleus(p)&maxHalfword].sc = v }
 @z
 
-@x [36.806] l.17620
+@x [36.806] l.17618
 		curI = fontInfo[a].qqqq
 		if skipByte(curI) > stopFlag {
 			a = ligKernRestart(curF, curI)
@@ -2515,13 +2515,13 @@ func setNewHlist(p pointer, v int32) { mem[nucleus(p)&maxHalfword].sc = v }
 			curI = *fontInfo[a].qqqq()
 @z
 
-@x [36.806] l.17636
+@x [36.806] l.17634
 			curI = fontInfo[a].qqqq
 @y
 			curI = *fontInfo[a].qqqq()
 @z
 
-@x [36.807] l.17650
+@x [36.807] l.17648
 	mem[supscr(q)].hh = emptyField
 	mem[subscr(q)].hh = emptyField
 @y
@@ -2529,7 +2529,7 @@ func setNewHlist(p pointer, v int32) { mem[nucleus(p)&maxHalfword].sc = v }
 	*mem[subscr(q)].hh() = emptyField
 @z
 
-@x [36.817] l.17896
+@x [36.817] l.17894
 				curI = fontInfo[a].qqqq
 				if skipByte(curI) > stopFlag {
 					a = ligKernRestart(curF, curI)
@@ -2541,13 +2541,13 @@ func setNewHlist(p pointer, v int32) { mem[nucleus(p)&maxHalfword].sc = v }
 					curI = *fontInfo[a].qqqq()
 @z
 
-@x [36.817] l.17907
+@x [36.817] l.17905
 					curI = fontInfo[a].qqqq
 @y
 					curI = *fontInfo[a].qqqq()
 @z
 
-@x [37.835] l.18366
+@x [37.835] l.18364
 func uPart(p pointer) int32 { return mem[p+heightOffset].sc } // \<u_j> 토큰 목록을 가리키는 포인터
 func setUPart(p pointer, v int32) { mem[p+heightOffset].sc = v }
 func vPart(p pointer) int32 { return mem[p+depthOffset].sc } // \<v_j> 토큰 목록을 가리키는 포인터
@@ -2559,7 +2559,7 @@ func vPart(p pointer) int32 { return mem[(p+depthOffset)&maxHalfword].sc } // \<
 func setVPart(p pointer, v int32) { mem[(p+depthOffset)&maxHalfword].sc = v }
 @z
 
-@x [38.888] l.19359
+@x [38.888] l.19357
 func totalDemerits(p pointer) int32 { return mem[p+2].sc } // \TeX이 최소로 만드는 양
 func setTotalDemerits(p pointer, v int32) { mem[p+2].sc = v }
 @y
@@ -2567,13 +2567,13 @@ func totalDemerits(p pointer) int32 { return mem[(p+2)&maxHalfword].sc } // \TeX
 func setTotalDemerits(p pointer, v int32) { mem[(p+2)&maxHalfword].sc = v }
 @z
 
-@x [41.982] l.21118
+@x [41.982] l.21116
 	if k == nonAddress { goto done } else { q = fontInfo[k].qqqq }
 @y
 	if k == nonAddress { goto done } else { q = *fontInfo[k].qqqq() }
 @z
 
-@x [41.982] l.21124
+@x [41.982] l.21122
 	k = ligKernStart(hf, q); q = fontInfo[k].qqqq
 	if skipByte(q) > stopFlag {
 		k = ligKernRestart(hf, q); q = fontInfo[k].qqqq
@@ -2583,13 +2583,13 @@ func setTotalDemerits(p pointer, v int32) { mem[(p+2)&maxHalfword].sc = v }
 		k = ligKernRestart(hf, q); q = *fontInfo[k].qqqq()
 @z
 
-@x [41.982] l.21138
+@x [41.982] l.21136
 	k = k + qo(skipByte(q)) + 1; q = fontInfo[k].qqqq
 @y
 	k = k + qo(skipByte(q)) + 1; q = *fontInfo[k].qqqq()
 @z
 
-@x [42.997] l.21444
+@x [42.997] l.21442
 func trieChar(p triePointer) quarterword { return trie[p].b1 } // 이 트라이 자리에서 맞춘 문자
 func setTrieChar(p triePointer, v quarterword) { trie[p].b1 = v }
 func trieOp(p triePointer) quarterword { return trie[p].b0 } // 이 트라이 자리의 하이픈 넣기 프로그램
@@ -2601,25 +2601,25 @@ func trieOp(p triePointer) quarterword { return trie[p].b0() } // 이 트라이 
 func setTrieOp(p triePointer, v quarterword) { trie[p].setB0(v) }
 @z
 
-@x [43.1035] l.22055
+@x [43.1035] l.22053
 h.rh = 0; h.b0 = minQuarterword; h.b1 = minQuarterword // |trieLink=0|, |trieOp=minQuarterword|, |trieChar=qi(0)|
 @y
 h.rh = 0; h.setB0(minQuarterword); h.setB1(minQuarterword) // |trieLink=0|, |trieOp=minQuarterword|, |trieChar=qi(0)|
 @z
 
-@x [46.1124] l.23816
+@x [46.1124] l.23814
 mainK = ligKernStart(mainF, mainI); mainJ = fontInfo[mainK].qqqq
 @y
 mainK = ligKernStart(mainF, mainI); mainJ = *fontInfo[mainK].qqqq()
 @z
 
-@x [46.1124] l.23822
+@x [46.1124] l.23820
 	mainJ = fontInfo[mainK].qqqq
 @y
 	mainJ = *fontInfo[mainK].qqqq()
 @z
 
-@x [48.1254] l.25795
+@x [48.1254] l.25793
 	mem[nucleus(tail)].hh = emptyField
 	mem[subscr(tail)].hh = emptyField
 	mem[supscr(tail)].hh = emptyField
@@ -2629,7 +2629,7 @@ mainK = ligKernStart(mainF, mainI); mainJ = *fontInfo[mainK].qqqq()
 	*mem[supscr(tail)].hh() = emptyField
 @z
 
-@x [48.1256] l.25811
+@x [48.1256] l.25809
 	mem[nucleus(tail)].hh = emptyField
 	mem[subscr(tail)].hh = emptyField
 	mem[supscr(tail)].hh = emptyField
@@ -2639,7 +2639,7 @@ mainK = ligKernStart(mainF, mainI); mainJ = *fontInfo[mainK].qqqq()
 	*mem[supscr(tail)].hh() = emptyField
 @z
 
-@x [48.1273] l.26001
+@x [48.1273] l.25999
 		mem[denominator(incompleatNoad())].hh = emptyField
 		mem[leftDelimiter(incompleatNoad())].qqqq = nullDelimiter
 		mem[rightDelimiter(incompleatNoad())].qqqq = nullDelimiter
@@ -2649,13 +2649,13 @@ mainK = ligKernStart(mainF, mainI); mainJ = *fontInfo[mainK].qqqq()
 		*mem[rightDelimiter(incompleatNoad())].qqqq() = nullDelimiter
 @z
 
-@x [48.1278] l.26081
+@x [48.1278] l.26079
 				mem[saved(0)].hh = mem[nucleus(p)].hh
 @y
 				*mem[saved(0)].hh() = *mem[nucleus(p)].hh()
 @z
 
-@x [50.1400] l.27773
+@x [50.1400] l.27771
 func dumpHh(h twoHalves) { fmtFile.buf = memoryWord{hh: h}; wPut(&fmtFile) }
 func dumpQqqq(q fourQuarters) { fmtFile.buf = memoryWord{qqqq: q}; wPut(&fmtFile) }
 
@@ -2673,7 +2673,7 @@ func dumpQqqq(q fourQuarters) { fmtFile.buf = memoryWord{}; *fmtFile.buf.qqqq() 
 워드를 하나하나 여러 필드로 풀어 44바이트씩 쓰던 예전 형식보다 포맷 파일이 5분의 1 남짓으로 줄었다.
 @z
 
-@x [50.1401] l.27784
+@x [50.1401] l.27782
 	var b [44]byte
 	var g = math.Float64bits(f.buf.gr)
 	var v = [11]uint32{uint32(f.buf.sc), uint32(g), uint32(g >> 32),
@@ -2687,7 +2687,7 @@ func dumpQqqq(q fourQuarters) { fmtFile.buf = memoryWord{}; *fmtFile.buf.qqqq() 
 	f.w.Write((*[8]byte)(unsafe.Pointer(&f.buf))[:])
 @z
 
-@x [50.1401] l.27796
+@x [50.1401] l.27794
 	var b [44]byte
 	var v [11]uint32
 	if _, err := io.ReadFull(f.r, b[:]); err != nil {
@@ -2705,7 +2705,7 @@ func dumpQqqq(q fourQuarters) { fmtFile.buf = memoryWord{}; *fmtFile.buf.qqqq() 
 	}
 @z
 
-@x [50.1402] l.27820
+@x [50.1402] l.27818
 func undumpHh() twoHalves { wGet(&fmtFile); return fmtFile.buf.hh }
 func undumpQqqq() fourQuarters { wGet(&fmtFile); return fmtFile.buf.qqqq }
 @y
@@ -2713,7 +2713,7 @@ func undumpHh() twoHalves { wGet(&fmtFile); return *fmtFile.buf.hh() }
 func undumpQqqq() fourQuarters { wGet(&fmtFile); return *fmtFile.buf.qqqq() }
 @z
 
-@x [50.1406] l.27906
+@x [50.1406] l.27904
 	w.b0 = qi(so(strPool[k])); w.b1 = qi(so(strPool[k+1]))
 	w.b2 = qi(so(strPool[k+2])); w.b3 = qi(so(strPool[k+3]))
 @y
@@ -2721,7 +2721,7 @@ func undumpQqqq() fourQuarters { wGet(&fmtFile); return *fmtFile.buf.qqqq() }
 	w.setB2(qi(so(strPool[k+2]))); w.setB3(qi(so(strPool[k+3])))
 @z
 
-@x [50.1408] l.27931
+@x [50.1408] l.27929
 	strPool[k] = si(qo(w.b0)); strPool[k+1] = si(qo(w.b1))
 	strPool[k+2] = si(qo(w.b2)); strPool[k+3] = si(qo(w.b3))
 @y
@@ -2729,7 +2729,7 @@ func undumpQqqq() fourQuarters { wGet(&fmtFile); return *fmtFile.buf.qqqq() }
 	strPool[k+2] = si(qo(w.b2())); strPool[k+3] = si(qo(w.b3()))
 @z
 
-@x [51.1434] l.28458
+@x [51.1434] l.28456
 var @!readyAlready int32 // 경제를 위해 순수를 희생한다
 
 @y
@@ -2754,21 +2754,21 @@ if name := os.Getenv("TEXCPUPROFILE"); name != "" {
 
 @z
 
-@x [51.1435] l.28471
+@x [51.1435] l.28469
 func main() { // |startHere|
 @y
 func main() { // |startHere|
 	@<CPU 프로파일을 원하면 뜨기 시작하라@>
 @z
 
-@x [51.1435] l.28474
+@x [51.1435] l.28472
 	@<인터럽트 신호를 받으면...@>
 @y
 	@<인터럽트 신호를 받으면...@>
 	@<파일 색인을 만들 고루틴을 띄우라@>
 @z
 
-@x [51.1435] l.28487
+@x [51.1435] l.28485
 	if iniVersion {
 		if !getStringsStarted() {
 			goto finalEnd
@@ -2780,7 +2780,7 @@ func main() { // |startHere|
 	@<\.{INITEX}라면 문자열 풀을 채우고 원시 명령들을 넣으라@>
 @z
 
-@x [51.1435] l.28504
+@x [51.1435] l.28502
 	@<터미널의 마지막 줄을 끝내고 출력 버퍼를 비우라@>
 @y
 	@<터미널의 마지막 줄을 끝내고 출력 버퍼를 비우라@>
@@ -2798,14 +2798,14 @@ if iniVersion {
 	initStrPtr = strPtr; initPoolPtr = poolPtr; fixDateAndTime()
 @z
 
-@x [53.1479] l.29079
+@x [53.1479] l.29077
 목록을 문자열로 바꾸어 \.{DVI} 파일의 |xxx1|이나 |xxx4| 명령에 담는다. 문자열은 쓰고 나면 바로 지운다.
 @y
 목록을 문자열로 바꾸어 \.{DVI} 파일의 |xxx1|이나 |xxx4| 명령에 담는다. 이 판에서는 그 바이트들을 명령 |opSpecial|에 실어
 보낸다(\secref{dvi-ops}). 문자열은 쓰고 나면 바로 지운다.
 @z
 
-@x [53.1479] l.29090
+@x [53.1479] l.29088
 	if curLength() < 256 {
 		dviOut(xxx1); dviOut(curLength())
 	} else {
