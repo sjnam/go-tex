@@ -22,6 +22,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"syscall"
@@ -61,6 +62,21 @@ var seeds = []string{
 // 입력 하나에 드는 시간도 이 정도다. 퍼징 엔진은 오래 답이 없는 작업 프로세스를 죽여 버린다.
 const runTimeout = 2 * time.Second
 
+// 한 번 돌리는 TeX이 살아 있을 수 있는 시간의 상한. 시간이 다 된 실행은 runFor가 프로세스
+// 그룹째 죽이지만, 퍼징이 끝날 때 엔진은 아직 일하는 작업 프로세스를 1초 만에 죽여 버리고,
+// 그러면 그 작업 프로세스가 띄운 TeX을 죽일 이가 없다. 무한 루프에 빠진 것이면 고아가
+// 되어 끝없이 돈다. 그래서 TeX을 감시하는 셸 아래에서 띄워, 이 시간이 지나면 셸이 SIGKILL로
+// 죽이게 한다. CPU 시간의 상한(ulimit -t)으로는 안 된다. 상한을 넘으면 커널이 SIGXCPU를
+// 보내는데, Go 프로그램은 그 시그널을 받아도 죽지 않는다. 가장 길게 기다리는 실행이
+// 5*runTimeout이므로 그보다 넉넉히 잡는다.
+const orphanLimit = 30 * time.Second
+
+// 감시하는 셸. 인자로 받은 명령을 띄우고, orphanLimit이 지나면 그것을 죽이는 sleep을 곁에
+// 둔다. sleep의 표준 출력을 닫아 두어야 cmd.Run이 그것을 기다리지 않는다. 명령이 먼저 끝나면
+// 남은 sleep은 runFor가 프로세스 그룹째 치운다.
+var watchdog = fmt.Sprintf(`"$@" & p=$!; (sleep %d; kill -9 $p) >/dev/null 2>&1 & wait $p`,
+	int(orphanLimit/time.Second))
+
 var (
 	setupOnce       sync.Once
 	setupErr        error
@@ -71,6 +87,17 @@ var (
 
 // 실행 파일을 찾고, 저마다 plain 포맷을 한 번만 만든다.
 func setup() {
+	// 퍼징 엔진은 작업 프로세스와 주고받는 파이프와 공유 메모리 파일을 close-on-exec 없이
+	// 물려준다. 그대로 두면 여기서 띄우는 프로그램도 그것들을 물려받고, 고아가 된 것이
+	// 파이프의 쓰는 쪽을 쥐고 있는 한 엔진은 끝을 기다리며 멈춘다. 그러니 표준 입출력을 뺀
+	// 열린 파일을 모두 close-on-exec로 바꾼다.
+	if ents, err := os.ReadDir("/dev/fd"); err == nil {
+		for _, e := range ents {
+			if fd, err := strconv.Atoi(e.Name()); err == nil && fd > 2 {
+				syscall.CloseOnExec(fd)
+			}
+		}
+	}
 	root, _ := filepath.Abs("../..")
 	oursBin = envOr("TEXOURS", filepath.Join(root, "build", "native", "tex"))
 	refBin = envOr("TEXREF", filepath.Join(root, "build", "tex"))
@@ -139,6 +166,7 @@ func runFor(t *testing.T, timeout time.Duration, bin, fmtFile, doc string, env .
 (allow file-write* (subpath %q) (subpath "/dev"))`, real)
 		args = append([]string{sandbox, "-p", profile}, args...)
 	}
+	args = append([]string{"/bin/sh", "-c", watchdog, "sh"}, args...)
 	cmd := exec.CommandContext(ctx, args[0], args[1:]...)
 	// 시간이 다 되면 프로세스 그룹째 죽인다(TeX이 띄운 kpsewhich까지)
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
@@ -149,6 +177,9 @@ func runFor(t *testing.T, timeout time.Duration, bin, fmtFile, doc string, env .
 	var out bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &out
 	cmd.Run()
+	if cmd.Process != nil {
+		syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL) // 남은 sleep을 치운다
+	}
 	r := result{timedOut: ctx.Err() != nil, files: map[string][]byte{"(terminal)": out.Bytes()}}
 	ents, _ := os.ReadDir(dir)
 	for _, e := range ents {
