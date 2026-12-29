@@ -21,19 +21,17 @@
 #   make uninstall    make install로 설치한 것을 지운다
 #   make clean        만든 것을 지운다(저장소에 두는 PDF는 남긴다)
 #   make distclean    clean에 더해 CTAN에서 받아 둔 TRIP 파일(tests/trip/)까지 지운다
-#   make deco         테두리에 액자를 두른 문서(tex-deco.pdf)를 만든다
 #   make twill        쪽마다 미니 색인을 붙인 문서(tex-twill.pdf)를 gtwill로 만든다
-#   make twill-deco   미니 색인과 액자를 함께 붙인 문서(tex-twill-deco.pdf)를 만든다
 #   make native-twill go-native 판에 미니 색인을 붙인 문서(tex-native-twill.pdf)를 만든다
 #   make proof        절마다 미니 색인 항목을 붙인 교정용 문서(tex-proof.pdf)를 만든다
-#   make pdfs         저장소에 두는 PDF 다섯 가지를 모두 새로 만든다(tex.gw나 go-native.ch를 고쳤으면 커밋 전에)
+#   make pdfs         저장소에 두는 PDF 세 가지를 모두 새로 만든다(tex.gw나 go-native.ch를 고쳤으면 커밋 전에)
 #   make help         이 목록을 찍는다
 
 BUILD = build
 NATIVE = $(BUILD)/native
 
 .PHONY: all build native pdf native-pdf check fmt vet story trip test regress pgo fuzz install uninstall\
-  clean distclean deco twill twill-deco native-twill proof pdfs help
+  clean distclean twill native-twill proof pdfs help
 
 all: build native pdf native-pdf
 
@@ -159,12 +157,6 @@ uninstall:
 	rm -f $(BINDIR)/tex
 	rm -rf $(TEXDIR)
 
-# 액자를 두른 판은 tex-deco.pdf로 따로 만들어 tex.pdf를 건드리지 않는다
-tex-deco.pdf: tex.gw tex-deco.ch texlion.pdf decoframe.pdf | tex.go
-	$(call weave,tex-deco,tex.gw tex-deco.ch)
-
-deco: tex-deco.pdf
-
 # 미니 색인을 붙인 판은 커누스가 TWILL로 TeX: The Program을 찍은 방식을 따른다. 도구는
 # gtwill(https://github.com/sjnam/gtwill)이고, 미니 색인을 정렬하는 gtwill-refsort와
 # 매크로 gtwimac.tex가 함께 깔려 있어야 한다(gtwill 저장소에서 make install).
@@ -192,12 +184,6 @@ tex-twill.pdf: tex.gw tex.bux texlion.pdf | tex.go
 
 twill: tex-twill.pdf
 
-# 액자도 두르려면 tex-deco.ch를 그대로 쓴다. 거기서 \twillbackground를 \FrameBG로 둔다.
-tex-twill-deco.pdf: tex.gw tex.bux tex-deco.ch texlion.pdf decoframe.pdf | tex.go
-	$(call twill,tex-twill-deco,tex.gw tex-deco.ch)
-
-twill-deco: tex-twill-deco.pdf
-
 # go-native 판은 절 번호가 다르므로 미니 색인의 보탬 파일도 따로 go-native.bux로 둔다.
 # gtwill은 그것을 웹 옆의 tex.bux로 찾는다(맨 위의 tex.bux보다 먼저).
 $(NATIVE)/tex.bux: go-native.bux
@@ -209,9 +195,9 @@ tex-native-twill.pdf: tex.gw go-native.ch $(NATIVE)/tex.bux texlion.pdf | $(NATI
 
 native-twill: tex-native-twill.pdf
 
-# 결과물 PDF 다섯 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
+# 결과물 PDF 세 가지는 누구나 빌드 없이 읽을 수 있게 저장소에 둔다. git은 파일의 시각을
 # 지키지 않으므로 make가 낡았는지 알 수 없다. 그래서 늘 처음부터 다시 만든다.
-PDFS = tex.pdf tex-deco.pdf tex-twill.pdf tex-twill-deco.pdf tex-native.pdf
+PDFS = tex.pdf tex-twill.pdf tex-native.pdf
 
 pdfs:
 	rm -f $(PDFS)
@@ -233,11 +219,8 @@ help:
 
 clean:
 	rm -rf $(BUILD) tex.go tex.tex tex.log tex.toc tex.ref tex.idx tex.scn\
-	  tex-deco.tex tex-deco.log tex-deco.toc tex-deco.ref\
 	  tex-native.tex tex-native.log tex-native.toc tex-native.ref\
 	  tex-twill.tex tex-twill.log tex-twill.toc tex-twill.ref tex-twill.mref tex-twill.smref\
-	  tex-twill-deco.tex tex-twill-deco.log tex-twill-deco.toc tex-twill-deco.ref\
-	  tex-twill-deco.mref tex-twill-deco.smref\
 	  tex-native-twill.tex tex-native-twill.log tex-native-twill.toc tex-native-twill.ref\
 	  tex-native-twill.mref tex-native-twill.smref\
 	  tex-proof.tex tex-proof.log tex-proof.pdf tex-proof.toc tex-proof.ref tex-proof.mref

@@ -11,10 +11,9 @@ The typeset output (DVI) is the same.
 
 ## Reading
 
-Just open [tex.pdf](tex.pdf); there is no need to build it. There are also editions with
-[a frame around every page](tex-deco.pdf), [mini-indexes](tex-twill.pdf), and [both](tex-twill-deco.pdf).
-The go-native edition is [tex-native.pdf](tex-native.pdf); what it changes, and why, is told right after
-section 1.
+Just open [tex.pdf](tex.pdf); there is no need to build it. There is also an edition with
+[mini-indexes](tex-twill.pdf). The go-native edition is [tex-native.pdf](tex-native.pdf); what it changes,
+and why, is told right after section 1.
 
 The commentary is in Korean, but the code keeps the original's structure and names (`get_next` becomes
 `getNext`), so you can follow it alongside *TeX: The Program*. Section numbers differ because long sections
@@ -51,13 +50,13 @@ make test       # go vet, story.tex against the real TeX, the TRIP test, for bot
 make regress    # compare the output of the go-native edition with the faithful one
 make fuzz       # the same comparison on random inputs
 make check      # count typesetting warnings in both documents (must be 0)
-make pdfs       # rebuild the five PDFs kept in the repository
+make pdfs       # rebuild the three PDFs kept in the repository
 ```
 
 A fix that belongs to both editions goes into `tex.gw`; a change for speed goes into `go-native.ch`. If you
-change a file used in typesetting (`tex.gw`, `go-native.ch`, `tex-deco.ch`, `tex.bux`, `go-native.bux`, and
-so on), run `make pdfs` before committing and commit the PDFs too. `make help` lists the other rules, and the
-comments in the `tests/` scripts describe the tests in detail (both in Korean).
+change a file used in typesetting (`tex.gw`, `go-native.ch`, `tex.bux`, `go-native.bux`, and so on), run
+`make pdfs` before committing and commit the PDFs too. `make help` lists the other rules, and the comments in
+the `tests/` scripts describe the tests in detail (both in Korean).
 
 ## Copyright and name
 

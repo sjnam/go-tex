@@ -3,8 +3,8 @@
 tex.go
 build/
 
-# make pdf: gweave와 luatex가 만든 것. 결과물 PDF(tex.pdf, tex-deco.pdf, tex-twill.pdf,
-# tex-twill-deco.pdf, tex-native.pdf)는 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs).
+# make pdf: gweave와 luatex가 만든 것. 결과물 PDF(tex.pdf, tex-twill.pdf, tex-native.pdf)는
+# 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs).
 # 교정용 tex-proof.pdf와 tex-native-twill.pdf는 두지 않는다.
 tex.tex
 tex.log
@@ -13,31 +13,19 @@ tex.ref
 tex.idx
 tex.scn
 
-# make deco: 액자를 두른 판
-tex-deco.tex
-tex-deco.log
-tex-deco.toc
-tex-deco.ref
-
 # make native-pdf: go-native 판
 tex-native.tex
 tex-native.log
 tex-native.toc
 tex-native.ref
 
-# make twill, make twill-deco: gtwill이 미니 색인을 붙인 판
+# make twill: gtwill이 미니 색인을 붙인 판
 tex-twill.tex
 tex-twill.log
 tex-twill.toc
 tex-twill.ref
 tex-twill.mref
 tex-twill.smref
-tex-twill-deco.tex
-tex-twill-deco.log
-tex-twill-deco.toc
-tex-twill-deco.ref
-tex-twill-deco.mref
-tex-twill-deco.smref
 
 # make native-twill: go-native 판에 미니 색인을 붙인 판
 tex-native-twill.tex
