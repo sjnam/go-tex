@@ -17,7 +17,11 @@
 #      |@<문자 |s|가 ...@>|는 이름 안의 |에서 끊기고(바깥 |...|를 떼어 쓴다),
 #      주석 속 |...| 안의 @t...@>도 짝을 어긋나게 한다.
 #
-#   tests/typeset-check.py            (저장소 맨 위에서, make pdf 다음에)
+#   tests/typeset-check.py                                    (make pdf 다음에)
+#   tests/typeset-check.py tex-native tex.gw go-native.ch     (make native-pdf 다음에)
+#
+# 첫 인자는 조판한 문서의 이름(\jobname)이고, 1과 2를 살필 원본 파일이 그 뒤에 온다.
+# 기본값은 tex와 tex.gw다. 위의 tex.gw, tex.tex, tex.pdf는 이 인자들을 따라 바뀐다.
 #
 # 걸린 것이 있으면 하나씩 찍고 1로 끝난다.
 import os
@@ -28,6 +32,8 @@ import sys
 
 top = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 os.chdir(top)
+job = sys.argv[1] if len(sys.argv) > 1 else "tex"
+sources = sys.argv[2:] or ["tex.gw"]
 found = []
 
 
@@ -35,50 +41,51 @@ def report(where, what):
     found.append(f"{where}: {what}")
 
 
-# 1과 2: tex.gw. 역빗금 문자 \\는 미리 지워 \\b 같은 것에 속지 않게 한다.
-src = open("tex.gw", encoding="utf-8").read().split("\n")
+# 1과 2: 원본 파일들. 역빗금 문자 \\는 미리 지워 \\b 같은 것에 속지 않게 한다.
 accent = re.compile(r"\\[`'\"=]|\\[uvHtcdb](?![A-Za-z])")
 webmac = re.compile(r"\\([LGIKRV])(?![A-Za-z])")
 dot_arg = re.compile(r"\\\.(\{(?:[^{}]|\{[^{}]*\})*\}|\\.|.)")
-for n, line in enumerate(src, 1):
-    if line.startswith("%"):
-        continue
-    plain = line.replace("\\\\", "")
-    for m in dot_arg.finditer(plain):
-        if accent.search(m.group(1)):
-            report(f"tex.gw:{n}", f"\\. 안의 악센트 매크로: {m.group(0)}")
-    code = line.lstrip().startswith(("\\def", "\\let"))
-    for m in webmac.finditer(plain):
-        if not code:
-            report(f"tex.gw:{n}", f"webmac에만 있던 매크로 \\{m.group(1)}")
+for name in sources:
+    src = open(name, encoding="utf-8").read().split("\n")
+    for n, line in enumerate(src, 1):
+        if line.startswith("%"):
+            continue
+        plain = line.replace("\\\\", "")
+        for m in dot_arg.finditer(plain):
+            if accent.search(m.group(1)):
+                report(f"{name}:{n}", f"\\. 안의 악센트 매크로: {m.group(0)}")
+        code = line.lstrip().startswith(("\\def", "\\let"))
+        for m in webmac.finditer(plain):
+            if not code:
+                report(f"{name}:{n}", f"webmac에만 있던 매크로 \\{m.group(1)}")
 
-# 3: tex.tex의 수 토큰
+# 3: 짜 놓은 .tex의 수 토큰
 number = re.compile(
     r"-?(\d+(\.\d+)?|\.\d+|0o[0-7]+|0x[0-9A-Fa-f]+|\d+\.\.\d+|\\.*)$")
-woven = open("tex.tex", encoding="utf-8").read().split("\n")
+woven = open(f"{job}.tex", encoding="utf-8").read().split("\n")
 for n, line in enumerate(woven, 1):
     for m in re.finditer(r"\\NU\{([^}]*)\}((\\W )?\\(ID|KW)\{)?", line):
         if not number.match(m.group(1)):
-            report(f"tex.tex:{n}", f"잘못 끊긴 수 \\NU{{{m.group(1)}}}")
+            report(f"{job}.tex:{n}", f"잘못 끊긴 수 \\NU{{{m.group(1)}}}")
         elif m.group(2):
-            report(f"tex.tex:{n}", f"수 바로 뒤의 식별자 \\NU{{{m.group(1)}}}")
+            report(f"{job}.tex:{n}", f"수 바로 뒤의 식별자 \\NU{{{m.group(1)}}}")
     for m in re.finditer(r"\\mathord\{\.\}\\NU\{(\.[^}]*)\}", line):
-        report(f"tex.tex:{n}", f"..이 소수점으로 읽힘 .\\NU{{{m.group(1)}}}")
+        report(f"{job}.tex:{n}", f"..이 소수점으로 읽힘 .\\NU{{{m.group(1)}}}")
     # 5: 한글 식별자
     for m in re.finditer(r"\\ID\{([^}]*[\uac00-\ud7a3][^}]*)\}", line):
-        report(f"tex.tex:{n}", f"코드로 조판된 산문 \\ID{{{m.group(1)}}}")
+        report(f"{job}.tex:{n}", f"코드로 조판된 산문 \\ID{{{m.group(1)}}}")
 
-# 4: tex.pdf의 텍스트
+# 4: PDF의 텍스트
 if shutil.which("pdftotext"):
-    text = subprocess.run(["pdftotext", "tex.pdf", "-"], capture_output=True,
+    text = subprocess.run(["pdftotext", f"{job}.pdf", "-"], capture_output=True,
                           text=True, check=True).stdout
     odd = re.compile(r"§\s*\?\?|\\(PB|ID|KW|NU)\b|@[<>]|[ŁłøØıȷ]")
     for page, body in enumerate(text.split("\f"), 1):
         for m in odd.finditer(body):
             around = body[max(0, m.start() - 20):m.end() + 20].replace("\n", " ")
-            report(f"tex.pdf {page}쪽", f"{m.group(0)!r} ...{around}...")
+            report(f"{job}.pdf {page}쪽", f"{m.group(0)!r} ...{around}...")
 else:
-    print("pdftotext가 없어 tex.pdf의 텍스트 검사는 건너뛴다")
+    print(f"pdftotext가 없어 {job}.pdf의 텍스트 검사는 건너뛴다")
 
 for f in found:
     print(f)

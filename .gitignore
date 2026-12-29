@@ -1,9 +1,11 @@
-# make build: gtangle이 뽑은 Go 소스와 실행 파일, 포맷 파일
+# make build, make native: gtangle이 뽑은 Go 소스와 실행 파일, 포맷 파일.
+# go-native 판은 build/native/에서 뽑고 빌드한다.
 tex.go
 build/
 
 # make pdf: gweave와 luatex가 만든 것. 결과물 PDF(tex.pdf, tex-deco.pdf, tex-twill.pdf,
-# tex-twill-deco.pdf)는 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs). 교정용 tex-proof.pdf는 두지 않는다.
+# tex-twill-deco.pdf, tex-native.pdf)는 누구나 바로 읽을 수 있게 저장소에 둔다(make pdfs).
+# 교정용 tex-proof.pdf와 tex-native-twill.pdf는 두지 않는다.
 tex.tex
 tex.log
 tex.toc
@@ -16,6 +18,12 @@ tex-deco.tex
 tex-deco.log
 tex-deco.toc
 tex-deco.ref
+
+# make native-pdf: go-native 판
+tex-native.tex
+tex-native.log
+tex-native.toc
+tex-native.ref
 
 # make twill, make twill-deco: gtwill이 미니 색인을 붙인 판
 tex-twill.tex
@@ -30,6 +38,15 @@ tex-twill-deco.toc
 tex-twill-deco.ref
 tex-twill-deco.mref
 tex-twill-deco.smref
+
+# make native-twill: go-native 판에 미니 색인을 붙인 판
+tex-native-twill.tex
+tex-native-twill.log
+tex-native-twill.toc
+tex-native-twill.ref
+tex-native-twill.mref
+tex-native-twill.smref
+tex-native-twill.pdf
 
 # make proof: gtwill -P가 만든 교정용 문서
 tex-proof.tex

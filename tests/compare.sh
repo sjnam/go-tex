@@ -3,22 +3,28 @@
 # 두 DVI를 DVItype으로 비교한다. DVI 머리의 날짜 주석은 빼고 비교한다.
 #
 #   tests/compare.sh story          (kpsewhich로 찾을 수 있는 문서 이름)
+#   tests/compare.sh -n story       go-native 판(build/native/tex)으로 조판한다
 #
-# 필요한 것: build/tex (make build), TeX Live의 tex, dvitype
+# 필요한 것: build/tex (make build) 또는 build/native/tex (make native), TeX Live의 tex, dvitype
 set -e
 
-DOC=${1:-story}
 TOP=$(cd "$(dirname "$0")/.." && pwd)
-OURS=$TOP/build/compare/ours
-REAL=$TOP/build/compare/real
+TEX=$TOP/build/tex
+WORK=$TOP/build/compare
+if [ "$1" = "-n" ]; then
+  TEX=$TOP/build/native/tex; WORK=$TOP/build/native/compare; shift
+fi
+DOC=${1:-story}
+OURS=$WORK/ours
+REAL=$WORK/real
 rm -rf "$OURS" "$REAL"; mkdir -p "$OURS" "$REAL"
 
 # 각자 plain 포맷을 만든다
-(cd "$OURS" && "$TOP/build/tex" -ini plain '\dump' </dev/null >/dev/null 2>&1)
+(cd "$OURS" && "$TEX" -ini plain '\dump' </dev/null >/dev/null 2>&1)
 (cd "$REAL" && tex -ini plain '\dump' </dev/null >/dev/null 2>&1)
 
 # 같은 문서를 조판한다
-(cd "$OURS" && "$TOP/build/tex" '&plain' "$DOC" '\end' </dev/null >/dev/null 2>&1) || true
+(cd "$OURS" && "$TEX" '&plain' "$DOC" '\end' </dev/null >/dev/null 2>&1) || true
 (cd "$REAL" && tex '&./plain' "$DOC" '\end' </dev/null >/dev/null 2>&1) || true
 
 dvitype "$OURS/$DOC.dvi" | grep -v "TeX output" | sed 1d > "$OURS/$DOC.typ"
